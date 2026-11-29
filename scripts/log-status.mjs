@@ -13,9 +13,9 @@
 // entries exist.
 //
 // Verdict rules match lib/feeds.js: a full closure event means
-// CLOSED, any other event with a posted restriction, a lane
-// closure, a weather posting, or a high severity posting means
-// RESTRICTED, otherwise OPEN. This corridor has no chain
+// CLOSED, any other posted event means RESTRICTED (the Nov 29,
+// 2026 tightening: keyword gating missed real postings),
+// otherwise OPEN. This corridor has no chain
 // controls, so no chain signature exists here. If both datasets
 // fail to answer, the logger exits quietly without writing
 // anything, because an unavailable read is not a status.
@@ -57,13 +57,11 @@ function classify(description, label) {
       /\b(?:northbound|southbound|north|south) (?:is )?closed\b/i.test(d) ||
       /full closure/i.test(l));
   if (full) return "CLOSED";
-  const restricted =
-    /lane[s]? closed|lanes blocked|lane blocked|shoulder closed|road work|construction|maintenance/i.test(d) ||
-    /WZ|work zone|construction/i.test(l) ||
-    /fog|snow|ice on|flooding|high wind/i.test(d) ||
-    /weather|snow|ice|fog|flood|wind|storm/i.test(l) ||
-    /restriction|advisory|variable speed|reduced speed/i.test(d);
-  return restricted ? "RESTRICTED" : "OPEN";
+  // Matches lib/feeds.js as tightened Nov 29, 2026: any posted
+  // in corridor event is at least RESTRICTED, whatever words it
+  // uses. A keyword gated read left the corridor OPEN on Nov 29,
+  // 2026 while VDOT was posting a congestion incident on it.
+  return "RESTRICTED";
 }
 
 async function fetchJson(url) {
