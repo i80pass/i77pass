@@ -3,7 +3,7 @@ frontend:
   phases:
     preBuild:
       commands:
-        - npm install --legacy-peer-deps
+        - npm install --legacy-peer-deps --no-audit --no-fund
     build:
       commands:
         # Amplify exposes console environment variables to the build container,
