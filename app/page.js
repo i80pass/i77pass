@@ -32,7 +32,7 @@ import { corridorStatusSentence } from "@/lib/verdict";
 import { webPageSchema, webSiteSchema, organizationSchema, faqSchema, roadConditionSchema, cameraListSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 export const metadata = {
   title: "I-77 Road Conditions Today: Fancy Gap, Virginia | i77pass.com",
   description:
@@ -209,3 +209,4 @@ export default async function HomePage() {
     </main>
   );
 }
+
