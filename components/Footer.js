@@ -37,6 +37,8 @@ const COLUMNS = [
       { label: "Get Storm Alerts", url: "/#storm-alerts" },
       { label: "Status History", url: "/status-history" },
       { label: "Privacy Policy", url: "/privacy" },
+      { label: "Contact Us", url: "/contact" },
+      { label: "Terms of Use", url: "/terms" },
       { label: "Sitemap", url: "/site-map" },
       { label: "Send us a Message", url: `mailto:${SITE.contactEmail}` },
     ],
