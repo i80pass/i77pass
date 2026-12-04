@@ -36,7 +36,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "I-77 Road Conditions Today: Fancy Gap, Virginia | i77pass.com",
   description:
-    "Is I-77 open over Fancy Gap? Live Interstate 77 conditions, fog status, closures, restrictions, and webcams from the North Carolina line to Hillsville, Virginia, updated from VDOT via 511 Virginia.",
+    "Live I-77 road conditions over Fancy Gap, Virginia: fog, closures, restrictions and webcams from the North Carolina line to Hillsville, from 511 Virginia.",
   alternates: { canonical: siteUrl("/") },
   openGraph: { title: "I-77 Road Conditions Today: Fancy Gap, Virginia | i77pass.com", description: "Live I-77 conditions, fog status, closures, restrictions, and webcams over Fancy Gap, Virginia, from VDOT via 511 Virginia.", images: ["/og-image.png"] },
 };
