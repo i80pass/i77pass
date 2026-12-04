@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 md:px-6 pb-16">
       <h1 className="text-display-lg-mobile md:text-display-lg text-on-surface pt-6">Privacy Policy</h1>
-      <p className="text-body-md text-secondary mt-2">Last Updated: November 25, 2026</p>
+      <p className="text-body-md text-secondary mt-2">Last Updated: December 4, 2026</p>
 
       <p className="text-body-md text-secondary leading-relaxed mt-6">
         At i77pass.com, we take your privacy seriously. This Privacy Policy explains how we collect, use, and
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
 
       <h2 className="text-headline-md font-bold text-on-surface mt-10 mb-3">2. Google AdSense and Advertising</h2>
       <p className="text-body-md text-secondary leading-relaxed mb-4">
-        i77pass.com uses Google AdSense to serve advertisements. This site may also serve advertisements through Mediavine. Google, as a third-party vendor, uses cookies to
+        i77pass.com uses Google AdSense to serve advertisements, and AdSense is the only advertising partner on this site. If we add another, we name it here before its ads run. Google, as a third-party vendor, uses cookies to
         serve ads on our site based on your prior visits to this website or other websites on the Internet.
       </p>
       <p className="text-body-md text-secondary leading-relaxed mb-4">
