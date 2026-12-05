@@ -43,7 +43,7 @@ const FAQS = [
   },
   {
     q: "What are the truck rules on the climb in winter?",
-    a: "They are set and published by VDOT, and this site reports them as published. Expect the variable speed limit to bind trucks first in fog, high profile vehicle advisories and restrictions in wind, and any temporary truck guidance during crash clearance or winter events. There is no truck chain tier to comply with, because Virginia has no chain tiers.",
+    a: "They are set and published by VDOT, and this site reports them as published. Truck rules come as VDOT posts them: variable speed limits, high profile vehicle advisories and wind restrictions, and temporary truck guidance during crash clearance or winter events. This site shows no chain tier for trucks and never invents one, and a sign posted on the road always outranks this site.",
   },
 ];
 

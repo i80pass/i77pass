@@ -49,7 +49,7 @@ const FAQS = [
   },
   {
     q: "What are the truck rules on the climb?",
-    a: "They are set and published by VDOT, and this site reports them as published. Expect the variable speed limit to bind trucks first in fog, high profile vehicle advisories and restrictions in wind (posted for this corridor as recently as the week this site launched), and any temporary truck guidance during crash clearance or winter events. Oversize and overweight loads follow Virginia's permit and routing rules and must not enter a section whose posted limits they cannot meet.",
+    a: "They are set and published by VDOT, and this site reports them as published. Truck rules on this road come as VDOT posts them: variable speed limits, high profile vehicle advisories and restrictions in wind, and temporary truck guidance during crash clearance or winter events. Oversize and overweight loads follow Virginia's permit and routing rules and must not enter a section whose posted limits they cannot meet.",
   },
 ];
 

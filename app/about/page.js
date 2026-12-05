@@ -50,8 +50,8 @@ export default function AboutPage() {
         </p>
         <h2 className="text-headline-sm text-on-surface">What this site will not do</h2>
         <p>
-          It will not invent a status. It will not post chain control tiers that Virginia does not have, or copy
-          a western system onto a road that runs on restrictions, advisories, and variable speed limits instead.
+          It will not invent a status. It will not invent chain control tiers, or copy a western system onto a road where
+          VDOT posts restrictions, advisories, and variable speed limits instead.
           It will not claim a camera exists where none is registered. And it will not hide its limits behind a
           green light. An honest STATUS UNAVAILABLE is worth more to a driver starting up a fogged grade than a
           confident, wrong OPEN.
