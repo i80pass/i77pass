@@ -96,7 +96,7 @@ export default async function FancyGapPage() {
       paras: [
         "Fancy Gap is where Interstate 77 climbs the Blue Ridge escarpment, the long wall where the Carolina Piedmont ends and the Appalachian plateau begins. South of the state line the land sits near 1,100 to 1,400 feet. Six miles later the road tops out near 2,800 feet, at a steady four percent grade, and the community of Fancy Gap sits on the crest where the interstate, US 52, and the Blue Ridge Parkway all cross.",
         "That wall of rock and air is the whole story. Everything this corridor is known for, the fog, the truck crawls, the brake smoke on the descent, the pileups, comes from putting a high speed, high volume interstate straight up the face of a mountain range instead of through a gap in it. Fancy Gap is called a gap, but the interstate does not thread a notch; it climbs the wall beside one.",
-        "The traffic climbing it is national, not local. I-77 is the Midwest's road to the Southeast, carrying about 40,000 vehicles a day past this point: Cleveland and Columbus to Charlotte and Columbia, Michigan to Florida, freight and snowbirds on the same six miles of grade. When this mountain stops, a route used by half the eastern seaboard stops with it.",
+        "The traffic climbing it is national, not local. I-77 is the Midwest's road to the Southeast: Cleveland and Columbus to Charlotte and Columbia, Michigan to Florida, freight and snowbirds on the same six miles of grade.",
       ],
     },
     {

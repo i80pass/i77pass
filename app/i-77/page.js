@@ -142,9 +142,7 @@ export default async function HighwayPage() {
             the Virginia miles are honest mountain interstate, tunnels at Big Walker and East River included.
             The 15 miles this site covers are the ones drivers remember: the climb up the Blue Ridge
             escarpment at Fancy Gap, where the road gains about 1,400 feet in six miles and the weather at the
-            top belongs to a different climate than the weather at the bottom. About 40,000 vehicles a day make
-            the climb, and there is no parallel interstate to absorb the
-            flow when it stops.
+            top belongs to a different climate than the weather at the bottom.
           </p>
         </div>
         <div>

@@ -9,6 +9,9 @@
 // FAQ said it is "usually the first part of the corridor to freeze".
 // Dec 4, 2026, 5:45 PM: the homepage, Fancy Gap, I-77 and segment copy said
 // (and the restrictions page) said "a quarter" of the traffic on the climb is trucks; no source we can cite.
+// Dec 4, 2026, 6:45 PM: "about 40,000 vehicles a day", "one of the longest
+// steady climbs on any interstate in Virginia", "half the eastern seaboard"
+// and a wind advisory "usually aimed at this segment" had no source we can cite.
 // Run: node tests/copy-sourced.test.mjs
 import { readFileSync } from "node:fs";
 let failures = 0;
@@ -18,7 +21,8 @@ const all = files.map((p) => readFileSync(new URL(`../${p}`, import.meta.url), "
 for (const re of [/often lifts within/i, /morning phenomenon/i, /more often than drivers expect/i, /for decades/i, /causes that most often/i,
   /you will meet most often/i, /usually the first part of the corridor to freeze/i,
   /\bquarter of\b[^.]{0,30}(traffic|trucks|vehicles)/i, /(traffic|commercial)[^.]{0,40}\bquarter\b/i,
-  /percent of (the )?[^.]{0,20}(traffic|vehicles) (is|are) trucks/i]) {
+  /percent of (the )?[^.]{0,20}(traffic|vehicles) (is|are) trucks/i,
+  /40,000 vehicles/i, /longest steady climb/i, /half the eastern seaboard/i, /usually aimed/i]) {
   check(`no unsourced claim ${re}`, !re.test(all));
 }
 check("no em or en dash", !/[\u2013\u2014]/.test(all));
