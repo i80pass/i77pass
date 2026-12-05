@@ -96,7 +96,7 @@ export default async function FancyGapPage() {
       paras: [
         "Fancy Gap is where Interstate 77 climbs the Blue Ridge escarpment, the long wall where the Carolina Piedmont ends and the Appalachian plateau begins. South of the state line the land sits near 1,100 to 1,400 feet. Six miles later the road tops out near 2,800 feet, at a steady four percent grade, and the community of Fancy Gap sits on the crest where the interstate, US 52, and the Blue Ridge Parkway all cross.",
         "That wall of rock and air is the whole story. Everything this corridor is known for, the fog, the truck crawls, the brake smoke on the descent, the pileups, comes from putting a high speed, high volume interstate straight up the face of a mountain range instead of through a gap in it. Fancy Gap is called a gap, but the interstate does not thread a notch; it climbs the wall beside one.",
-        "The traffic climbing it is national, not local. I-77 is the Midwest's road to the Southeast, carrying about 40,000 vehicles a day past this point, roughly a quarter of them trucks: Cleveland and Columbus to Charlotte and Columbia, Michigan to Florida, freight and snowbirds on the same six miles of grade. When this mountain stops, a route used by half the eastern seaboard stops with it.",
+        "The traffic climbing it is national, not local. I-77 is the Midwest's road to the Southeast, carrying about 40,000 vehicles a day past this point: Cleveland and Columbus to Charlotte and Columbia, Michigan to Florida, freight and snowbirds on the same six miles of grade. When this mountain stops, a route used by half the eastern seaboard stops with it.",
       ],
     },
     {
@@ -111,14 +111,14 @@ export default async function FancyGapPage() {
       h: "The pileup record",
       paras: [
         "Fancy Gap's crash history in fog is the worst on any corridor this network covers, and it is not close. In February 1997, about 56 vehicles piled up in fog on the climb. In September 2005, about 50. In November 2010, more than 70 vehicles crashed and two people died. On March 31, 2013, the worst morning of all: 18 separate crashes involving 96 vehicles, three deaths, in a fog bank on the mountain.",
-        "Read those numbers the way the drivers in them would want you to. These were not storms anyone could see coming from the valley. They were ordinary trips that met a white wall at interstate speed, in traffic where a quarter of the vehicles are trucks that cannot stop or swerve like cars. The pattern in every investigation is the same: speed for the visibility, following too close, and nowhere to go.",
+        "Read those numbers the way the drivers in them would want you to. These were not storms anyone could see coming from the valley. They were ordinary trips that met a white wall at interstate speed, in traffic shared with heavy trucks that cannot stop or swerve like cars. The pattern in every investigation is the same: speed for the visibility, following too close, and nowhere to go.",
         "This page is written the way it is because of that record. The verdict leads, the cameras sit directly under it, and the fog guidance does not hedge. If the summit cameras are white, the correct speed for the climb is the one on VDOT's variable signs, and the correct decision may be not to climb yet at all.",
       ],
     },
     {
       h: "Trucks on the grade",
       paras: [
-        "A quarter of the traffic on this climb is commercial, and the grade treats trucks and cars as different species. Northbound, loaded trucks slow to a crawl on the four percent, sometimes half the speed of the cars coming up behind them, which manufactures the closing speed that fills the crash reports. Southbound, the same trucks ride the descent on their brakes, and the runaway scenario is the one every driver on this road has imagined.",
+        "The grade treats trucks and cars as different species. Northbound, loaded trucks slow to a crawl on the four percent, sometimes half the speed of the cars coming up behind them, which manufactures the closing speed that fills the crash reports. Southbound, the same trucks ride the descent on their brakes, and the runaway scenario is the one every driver on this road has imagined.",
         "Wind is the second truck story. When VDOT posts a high profile vehicle advisory for this corridor, as it did for mile markers 0 to 10 in December 2022 and again in the week this site launched, it is aimed at empty and light trailers crossing the exposed upper climb, where gusts come over the crest with nothing to break them. If you are towing or driving anything tall and light, that advisory is written for you specifically.",
         "For car drivers, the practical rules are old ones: expect the truck ahead to be much slower than it looks on the climb, expect brake lights and heat shimmer on the descent, and never sit beside a truck in fog. The speed split on this mountain is a condition of the road, as real as the weather.",
       ],

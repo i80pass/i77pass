@@ -145,8 +145,8 @@ export default async function RestrictionsPage() {
         <p className="text-body-md text-secondary leading-relaxed">
           As published by the state, truck drivers should expect the variable speed limit to govern the climb in
           fog, high profile vehicle advisories and restrictions in wind, and any temporary truck guidance
-          posted during crash clearance, work zones, or winter events. A quarter of this corridor's traffic is
-          trucks, and a posted truck restriction on the grade affects every vehicle behind it, so this page
+          posted during crash clearance, work zones, or winter events. A posted truck restriction on the grade
+          affects every vehicle behind it, so this page
           states the affected direction and section plainly when a restriction is active.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">

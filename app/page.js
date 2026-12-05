@@ -66,7 +66,7 @@ export default async function HomePage() {
     },
     {
       q: "How steep and how long is the Fancy Gap climb?",
-      a: "About six miles at a near constant four percent grade, gaining roughly 1,400 feet from the North Carolina line to the top of the escarpment near Exit 8. It is one of the longest steady climbs on any interstate in Virginia, and about a quarter of the traffic climbing it is trucks.",
+      a: "About six miles at a near constant four percent grade, gaining roughly 1,400 feet from the North Carolina line to the top of the escarpment near Exit 8. It is one of the longest steady climbs on any interstate in Virginia.",
     },
     {
       q: "Do I need chains on I-77 in Virginia?",
@@ -169,7 +169,7 @@ export default async function HomePage() {
           <p className="text-body-md text-secondary leading-relaxed">
             Interstate 77 over Fancy Gap is the main line between the Midwest and the Southeast: Ohio and
             Cleveland traffic bound for Columbia, Charlotte, and Florida crosses the Blue Ridge here, about
-            40,000 vehicles a day, a quarter of them trucks. The crossing is a six mile climb at four percent,
+            40,000 vehicles a day. The crossing is a six mile climb at four percent,
             up the face of the escarpment from the North Carolina line to the plateau at Fancy Gap. This site
             exists to answer one question in plain language before you leave: is the mountain open, restricted,
             or closed today, and can you see where you are going when you get there. The verdict at the top of
