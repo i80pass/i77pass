@@ -73,7 +73,7 @@ export default async function HighwayPage() {
     },
     {
       q: "What is the elevation change on this stretch of I-77?",
-      a: "Our segment records put the road near 1,400 feet at the North Carolina line and near 2,800 feet at the top of the escarpment near Fancy Gap, Exit 8. It then rolls across the plateau to Hillsville, near 2,506 feet.",
+      a: "Our segment records put the road near 1,400 feet at the North Carolina line and near 2,800 feet at the top of the escarpment near Fancy Gap, Exit 8. It then rolls across the plateau to Hillsville.",
     },
     {
       q: "Does I-77 have chain controls in winter?",

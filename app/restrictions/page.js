@@ -1,7 +1,7 @@
 // Restrictions and winter traction page: the guide page behind
 // the /chains page, which carries the master's chain control
-// slot for this corridor. Virginia has no chain control system,
-// no chain laws, no chain tiers, and no traction checkpoints,
+// slot for this corridor. This page asserts no statewide chain law
+// (B-99, Dec 5, 2026) and never invents a chain tier;
 // so this page carries the corridor's restrictions and winter
 // traction rules in the state's own language. The copy states
 // the no chains fact plainly, explains how VDOT posting works
@@ -25,15 +25,15 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "I-77 Restrictions and Winter Traction: Fancy Gap, Virginia | i77pass.com",
   description:
-    "Are there chain laws on I-77 over Fancy Gap? No: Virginia posts restrictions, advisories, and variable speed limits instead. Fog and wind advisories, winter traction rules, and truck rules as published, explained plainly.",
+    "How restrictions work on I-77 over Fancy Gap: what VDOT posts through 511 Virginia, from fog and wind advisories to winter traction and truck rules, explained plainly.",
   alternates: { canonical: siteUrl("/restrictions") },
-  openGraph: { title: "I-77 Restrictions and Winter Traction | i77pass.com", description: "How restrictions work on I-77 over Fancy Gap: no chain laws, posted restrictions and advisories from VDOT via 511 Virginia.", images: ["/og-image.png"] },
+  openGraph: { title: "I-77 Restrictions and Winter Traction | i77pass.com", description: "How restrictions work on I-77 over Fancy Gap: posted restrictions and advisories from VDOT via 511 Virginia.", images: ["/og-image.png"] },
 };
 
 const FAQS = [
   {
-    q: "Are there chain laws or chain control on I-77 in Virginia?",
-    a: "No. Virginia does not run a chain control system on this corridor or anywhere else in the state. There are no chain laws, no chain tiers, and no traction checkpoints here. Virginia posts restrictions, advisories, variable speed limits, and closures instead, and that is the system this page reports.",
+    q: "Will this site show a chain requirement on I-77?",
+    a: "This site shows no chain tier for I-77 and never makes one up. Check the live status before you leave: whatever VDOT posts for this corridor through 511 Virginia, restrictions, advisories, variable speed limits or closures, appears here in VDOT's own words, and a posted sign on the road always outranks this site.",
   },
   {
     q: "What is the variable speed limit on the Fancy Gap climb?",
@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: "What are the winter traction rules on I-77 in Virginia?",
-    a: "Virginia's winter system runs on advisories and road condition reports, not chain tiers. VDOT treats and plows the climb, posts winter weather advisories and travel restrictions as conditions require, and can restrict travel to vehicles with appropriate traction during severe events. The practical rules are the state's: slow down, keep distance, and do not start the climb on worn tires in a posted winter event. This site reports VDOT's postings in the state's own language and never invents a traction tier.",
+    a: "VDOT's winter postings for I-77 come as advisories and road condition reports. VDOT treats and plows the climb, posts winter weather advisories and travel restrictions as conditions require, and can restrict travel to vehicles with appropriate traction during severe events. The practical rules are the state's: slow down, keep distance, and do not start the climb on worn tires in a posted winter event. This site reports VDOT's postings in the state's own language and never invents a traction tier.",
   },
   {
     q: "What are the truck rules on the climb?",
@@ -79,16 +79,15 @@ export default async function RestrictionsPage() {
         <VerdictBar seg={climb} fetchedAt={corridor.fetchedAt} label="The Fancy Gap climb current status" />
       </div>
       <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-5">
-        There are no chain laws on I-77 over Fancy Gap. Virginia posts restrictions, advisories, and variable speed limits instead, and on this climb VDOT's variable speed limits drop when fog comes down.
+        VDOT posts restrictions, advisories, and variable speed limits on I-77 over Fancy Gap, and on this climb VDOT's variable speed limits drop when fog comes down.
       </p>
 
       <section aria-label="How restrictions work on this corridor" className="mt-10 space-y-4">
         <h2 className="text-headline-sm text-on-surface">How restrictions work on this corridor</h2>
         <p className="text-body-md text-secondary leading-relaxed">
-          Virginia does not run this corridor like a western mountain pass. There is no chain control system on
-          I-77 over Fancy Gap. There are no chain laws, no chain tiers, and no traction checkpoints to explain
-          or to wait at. Do not look for them here, and do not bring chains expecting a posted chain requirement
-          for this stretch.
+          This site shows no chain tier for I-77 over Fancy Gap and never makes one up. What it reports is
+          what VDOT posts through 511 Virginia, in VDOT's own words, and a posted sign on the road always
+          outranks this page.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
           Instead, Virginia posts restrictions, advisories, and closures through VDOT and 511 Virginia. That is

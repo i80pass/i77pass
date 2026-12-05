@@ -95,7 +95,7 @@ export default async function FancyGapPage() {
     },
     {
       q: "Are there chain requirements at Fancy Gap?",
-      a: "No. Virginia has no chain control system and no chain law for this road. In winter, VDOT posts advisories, treats and plows the climb, lowers speeds, and restricts or closes the road when conditions require it. The restrictions page on this site explains the postings in plain language.",
+      a: "Check the live status on this page before you leave. In winter, VDOT posts advisories, treats and plows the climb, lowers speeds, and restricts or closes the road when conditions require it. The restrictions page on this site explains the postings in plain language.",
     },
     ...(climbRecord.length
       ? [{ q: "How often is the Fancy Gap climb restricted or closed?", a: `${climbRecord.map((r) => r.lines.join(" ")).join(" ")} This is history from our own log of the VDOT feed, not the status right now.` }]
@@ -135,7 +135,7 @@ export default async function FancyGapPage() {
     {
       h: "Winter at Fancy Gap",
       paras: [
-        "Virginia has no chain law on I-77. In winter VDOT plows and treats the climb, posts advisories and lowered speeds, and restricts or closes the road when it decides conditions require it. Each of those postings appears on this page as VDOT writes it, and the restrictions page explains what each one means for your drive.",
+        "In winter VDOT plows and treats the climb, posts advisories and lowered speeds, and restricts or closes the road when it decides conditions require it. Each of those postings appears on this page as VDOT writes it, and the restrictions page explains what each one means for your drive.",
       ],
     },
   ];

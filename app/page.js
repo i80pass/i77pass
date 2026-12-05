@@ -6,8 +6,8 @@
 // directly under the verdict under the camera count rule, then
 // the one line answer sentence and the segment status stack in
 // the editorial flow, restrictions in the slot the master
-// reserves for chain controls (named exception: Virginia has no
-// chain control system, so the slot carries restrictions and
+// reserves for chain controls (named exception: this site shows
+// no chain tier for I-77 and asserts no state law, so the slot carries restrictions and
 // advisories in the state's own language), road conditions,
 // weather, storm alerts, editorial, and FAQs. Nothing sits
 // between the corridor bar and the verdict box. ISR revalidate
@@ -70,7 +70,7 @@ export default async function HomePage() {
     },
     {
       q: "Do I need chains on I-77 in Virginia?",
-      a: "No. Virginia does not run a chain control system, and there are no chain laws, chain tiers, or traction checkpoints on this corridor. In winter weather Virginia posts advisories, speed reductions, and restrictions instead, and closes the road when it has to. See the restrictions and winter traction page for how the system works.",
+      a: "Check the live status at the top of this page before you leave. In winter weather VDOT posts advisories, speed reductions, and restrictions, and closes the road when it has to; each appears here in VDOT's own words, and a posted sign always outranks this site. See the restrictions and winter traction page for how the system works.",
     },
     {
       q: "Where are the cameras on I-77 over Fancy Gap?",
@@ -131,8 +131,7 @@ export default async function HomePage() {
       <section aria-label="Restrictions and advisories on I-77" className="mt-10">
         <h2 className="text-headline-sm text-on-surface mb-2">Restrictions and advisories on I-77</h2>
         <p className="text-body-md text-secondary leading-relaxed">
-          Virginia does not run chain controls. There are no checkpoints, no chain tiers, and no law that
-          requires you to carry chains for this drive. What the state posts instead are restrictions,
+          This site shows no chain tier for I-77 and never makes one up. What VDOT posts are restrictions,
           advisories, and closures: variable speed limits that drop when the fog comes down, wind advisories
           for high profile vehicles on the climb, winter advisories and treatment reports, and full closures
           when a crash or a storm shuts the mountain. Read the{" "}

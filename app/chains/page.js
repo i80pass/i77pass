@@ -2,10 +2,9 @@
 // the guide crosslink, the speakable live status paragraph, the
 // live segment list, and the questions drivers ask. The content
 // is Virginia's real winter traction system, stated honestly:
-// Virginia runs no chain control program, there are no chain
-// laws, chain tiers, or traction checkpoints on this corridor or
-// anywhere in the state, and this page never invents one. What
-// the page reports live is what VDOT posts instead: restrictions,
+// this page asserts no statewide law (B-99, Dec 5, 2026: "no chain
+// laws anywhere in the state" was unsourced) and never invents a
+// chain tier. What the page reports live is what VDOT posts: restrictions,
 // advisories, variable speed limits, and closures, segment by
 // segment, from the same corridor read as the verdict.
 
@@ -24,18 +23,18 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Chains Required on I-77? I-77 Chain Control Today | i77pass.com",
   description:
-    "Are chains required on I-77 over Fancy Gap today? No: Virginia runs no chain control program and posts restrictions, advisories, and variable speed limits instead. Live segment status and the winter traction rules, explained plainly.",
+    "Are chains required on I-77 over Fancy Gap today? Live segment status from VDOT via 511 Virginia: restrictions, advisories, variable speed limits and closures, in VDOT's own words, and how to read them.",
   alternates: { canonical: siteUrl("/chains") },
-  openGraph: { title: "I-77 Chain Control Today | i77pass.com", description: "No chain controls exist on I-77 in Virginia. Live restrictions, advisories, and winter traction status for the Fancy Gap corridor, from VDOT via 511 Virginia.", images: ["/og-image.png"] },
+  openGraph: { title: "I-77 Chain Control Today | i77pass.com", description: "Live restrictions, advisories, and winter traction status for the Fancy Gap corridor, from VDOT via 511 Virginia.", images: ["/og-image.png"] },
 };
 
 const FAQS = [
   {
     q: "Are chains required on I-77 over Fancy Gap today?",
-    a: "No, and they never are in the chain control sense. Virginia does not run a chain control system on this corridor or anywhere else in the state: no chain laws, no chain tiers, no traction checkpoints. What can be posted today is in the live list on this page: restrictions, advisories, variable speed limits, and closures, in VDOT's own language.",
+    a: "Check the live list on this page before you leave. What can be posted today is in the live list on this page: restrictions, advisories, variable speed limits, and closures, in VDOT's own language.",
   },
   {
-    q: "What does Virginia post instead of chain controls?",
+    q: "What does VDOT post on I-77 in winter weather?",
     a: "Restrictions, advisories, and closures, posted event by event through VDOT and 511 Virginia. On this climb the signature posting is the variable speed limit, which drops when fog cuts visibility. In winter, VDOT posts winter weather advisories, treatment and plow reports, and travel restrictions as conditions require, and closes the mountain when it has to.",
   },
   {
@@ -85,8 +84,8 @@ export default async function ChainsPage() {
 
       <div className="mt-4 mb-8 max-w-[820px]">
         <p className="speakable-status text-body-md text-secondary leading-relaxed">
-          {sentence} Virginia does not run a chain control program, so no chain controls are ever posted on
-          this corridor: there are no chain laws, no chain tiers, and no traction checkpoints. Every segment
+          {sentence} This page shows what VDOT posts for I-77 through 511 Virginia: restrictions, advisories,
+          variable speed limits and closures, each in VDOT's own words. Every segment
           on I-77, with the restrictions and advisories VDOT posts instead, is in the live list below.
         </p>
         <p className="text-body-md text-secondary leading-relaxed mt-2">
@@ -108,13 +107,13 @@ export default async function ChainsPage() {
         </div>
       </section>
 
-      <section aria-label="What Virginia does instead of chain control" className="mt-10 space-y-4">
-        <h2 className="text-headline-sm text-on-surface">What Virginia does instead of chain control</h2>
+      <section aria-label="What VDOT posts on I-77" className="mt-10 space-y-4">
+        <h2 className="text-headline-sm text-on-surface">What VDOT posts on I-77</h2>
         <p className="text-body-md text-secondary leading-relaxed">
           Western passes run on chain tiers: posted levels that tell you when to chain up and what your
-          vehicle needs to proceed. Virginia never adopted that system. On I-77 over Fancy Gap there is
-          nothing to chain up for, no checkpoint to stop at, and no tier to decode. If a website or a sign
-          anywhere suggests a chain requirement for this corridor, it is describing some other state's road.
+          vehicle needs to proceed. This site shows no chain tier for I-77, and it never makes one up. If
+          VDOT posts a restriction on this corridor, it appears in the live list above in VDOT's own words,
+          and a posted sign on the road always outranks this page.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
           The system here is postings. VDOT watches the climb with cameras and road weather sensors, and
@@ -124,8 +123,7 @@ export default async function ChainsPage() {
           event with a place and a time, and the live list above is those postings, segment by segment.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
-          The winter judgment the chain tiers make for you out west stays with you here. The plateau segments
-          freeze first and hold snow longest, and a posted winter event on this corridor deserves the same
+          The winter judgment the chain tiers make for you out west stays with you here. A posted winter event on this corridor deserves the same
           respect as a chain tier: slow down, keep distance, and let the plows and the fog decide your timing.
           The standing rule is the network's rule everywhere: believe the stricter of the forecast and the
           cameras.
