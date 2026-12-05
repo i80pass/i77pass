@@ -227,8 +227,8 @@ export default async function HomePage() {
         <div>
           <h2 className="text-headline-sm text-on-surface mb-2">One mountain, one answer</h2>
           <p className="text-body-md text-secondary leading-relaxed">
-            Interstate 77 over Fancy Gap is the main line between the Midwest and the Southeast: Ohio and
-            Cleveland traffic bound for Columbia, Charlotte, and Florida crosses the Blue Ridge here. The crossing is a climb up the face of the escarpment from the North Carolina line to the plateau at Fancy Gap. This site
+            Interstate 77 runs from Cleveland, Ohio, to Columbia, South Carolina, and in Virginia it crosses the
+            Blue Ridge at Fancy Gap. The crossing is a climb up the face of the escarpment from the North Carolina line to the plateau at Fancy Gap. This site
             exists to answer one question in plain language before you leave: is the mountain open, restricted,
             or closed today, and can you see where you are going when you get there. The verdict at the top of
             this page is built from the official VDOT feed, with the corridor&apos;s cameras, current
@@ -238,10 +238,9 @@ export default async function HomePage() {
         <div>
           <h2 className="text-headline-sm text-on-surface mb-2">Why this mountain needs a check every time</h2>
           <p className="text-body-md text-secondary leading-relaxed">
-            Most interstates only need checking in a storm. Fancy Gap needs checking in every season, because
-            its hazard is fog, and fog here does not follow the calendar. On March 31, 2013, 95 vehicles were involved in 17 crashes in fog near Fancy Gap. Add wind advisories for high profile vehicles, winter storms on the
-            plateau, and crash closures on a grade where trucks and cars run at very
-            different speeds, and the habit writes itself: check the verdict, read the summit cameras, then
+            Fog is the hazard behind this corridor's best known crash: on March 31, 2013, 95 vehicles were involved in 17 crashes in fog near Fancy Gap.
+            VDOT also posts wind advisories for high profile vehicles, winter weather postings and crash closures
+            on this grade, and each appears on this page in VDOT's own words when it is posted. Before every trip: check the verdict, read the summit cameras, then
             decide whether to climb, wait at Exit 1 or Exit 8, or plan around the mountain. Driving the whole
             route? The{" "}
             <Link href="/mount-airy-to-hillsville" className="text-primary font-semibold hover:underline">Mount Airy to Hillsville route page</Link>{" "}

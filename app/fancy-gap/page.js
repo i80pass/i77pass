@@ -18,7 +18,8 @@ import JsonLd from "@/components/JsonLd";
 import { getCorridor } from "@/lib/feeds";
 import { getPointWeather } from "@/lib/weather";
 import { SEGMENTS } from "@/lib/segments";
-import { camerasForSegment } from "@/lib/cameras";
+import { camerasForSegment, CAMERAS } from "@/lib/cameras";
+import { fancyGapGuide } from "@/lib/fancy-gap-guide";
 import { liveStatusSentence } from "@/lib/verdict";
 import { getHistoryEntries } from "@/lib/history";
 import { segmentSpells, segmentRecordSentences, formatSpellTime } from "@/lib/segment-record";
@@ -76,6 +77,7 @@ export default async function FancyGapPage() {
   const cameraMileposts = climbCameras.map((c) => c.milepost).filter((m) => Number.isFinite(m));
   const topCameras = cameraMileposts.filter((m) => m >= 7).map((m) => `milepost ${m}`);
 
+  const guide = fancyGapGuide(CAMERAS, SEGMENTS);
   const faqs = [
     {
       q: "Is I-77 open over Fancy Gap today?",
@@ -83,7 +85,7 @@ export default async function FancyGapPage() {
     },
     {
       q: "How do I know if Fancy Gap is foggy right now?",
-      a: `Look at the cameras at the top of the climb${topCameras.length ? `, ${topCameras.join(" and ")}` : ""}. They are the highest cameras between the state line and Exit 8 in VDOT's list. If those frames are white or grey, visibility at the top is poor. VDOT's variable speed signs on the climb are the second signal: a lowered posted speed is VDOT's own call on conditions ahead.`,
+      a: `Look at the cameras at the top of the climb${topCameras.length ? `, ${topCameras.join(" and ")}` : ""}. They are the last cameras on the climb in VDOT's list, the nearest to Exit 8. If those frames are white or grey, visibility at the top is poor. VDOT's variable speed signs on the climb are the second signal: a lowered posted speed is VDOT's own call on conditions ahead.`,
     },
     {
       q: "What should I do if the climb is fogged in?",
@@ -100,6 +102,7 @@ export default async function FancyGapPage() {
     ...(climbRecord.length
       ? [{ q: "How often is the Fancy Gap climb restricted or closed?", a: `${climbRecord.map((r) => r.lines.join(" ")).join(" ")} This is history from our own log of the VDOT feed, not the status right now.` }]
       : []),
+    ...guide.faqs,
   ];
 
   const sections = [
@@ -132,6 +135,7 @@ export default async function FancyGapPage() {
         "Northbound, check the top cameras at or before Exit 1. Southbound, check them at Exit 14 before the descent. Exit 8 is the place to get off and wait in either direction.",
       ],
     },
+    ...guide.sections,
     {
       h: "Winter at Fancy Gap",
       paras: [

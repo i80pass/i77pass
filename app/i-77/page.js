@@ -77,7 +77,7 @@ export default async function HighwayPage() {
     },
     {
       q: "Does I-77 have chain controls in winter?",
-      a: "No. Virginia runs no chain control system, on this corridor or anywhere else. The state posts restrictions, advisories, variable speed limits, and closures, and this site reports those posts in the state's own language. There are no chain tiers here, and this site will never post one.",
+      a: "This site shows no chain tier for I-77 and never makes one up. On this corridor VDOT posts restrictions, advisories, variable speed limits, and closures, and this site reports those posts in the state's own language.",
     },
     {
       q: "Where does I-77 enter Virginia?",
