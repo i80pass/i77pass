@@ -24,7 +24,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Mount Airy to Hillsville Drive: I-77 Conditions, Cameras, and Time | i77pass.com",
   description:
-    "The Mount Airy to Hillsville drive on Interstate 77: live status for all three segments, Fancy Gap climb cameras, weather at both ends, and what to expect on the drive over the Blue Ridge.",
+    "The Mount Airy to Hillsville drive on I-77: live status for all three segments, Fancy Gap climb cameras, and weather at both ends.",
   alternates: { canonical: siteUrl("/mount-airy-to-hillsville") },
   openGraph: { title: "Mount Airy to Hillsville Drive | i77pass.com", description: "Live I-77 status for the full Mount Airy to Hillsville drive, segment by segment.", images: ["/og-image.png"] },
 };

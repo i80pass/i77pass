@@ -23,7 +23,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "I-77 Live Camera Feed: Fancy Gap, Virginia | i77pass.com",
   description:
-    "The live I-77 camera feed: VDOT stills in driving order from the North Carolina line to Hillsville, grouped by segment and concentrated on the Fancy Gap climb, with the corridor's current status from VDOT via 511 Virginia.",
+    "VDOT camera stills on I-77 in driving order from the North Carolina line to Hillsville, grouped by segment, with the corridor's current status.",
   alternates: { canonical: siteUrl("/live-feed") },
   openGraph: { title: "I-77 Live Camera Feed | i77pass.com", description: "VDOT cameras on I-77 in driving order, with live corridor status.", images: ["/og-image.png"] },
 };

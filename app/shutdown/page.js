@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "I-77 Shutdown Today: Is I-77 Closed at Fancy Gap? | i77pass.com",
   description:
-    "Is I-77 closed today at Fancy Gap? Shutdown and closure status for Interstate 77 over Fancy Gap, Virginia, from VDOT posts via 511 Virginia, with the corridor's closure history and what to do.",
+    "I-77 closure status over Fancy Gap, Virginia, from VDOT posts via 511 Virginia, with the corridor's closure history and what to do when it shuts.",
   alternates: { canonical: siteUrl("/shutdown") },
   openGraph: { title: "I-77 Shutdown and Closures Today | i77pass.com", description: "Is I-77 closed today? Shutdown and closure status for I-77 over Fancy Gap, Virginia, from VDOT via 511 Virginia.", images: ["/og-image.png"] },
 };

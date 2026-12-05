@@ -23,7 +23,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Chains Required on I-77? I-77 Chain Control Today | i77pass.com",
   description:
-    "Are chains required on I-77 over Fancy Gap today? Live segment status from VDOT via 511 Virginia: restrictions, advisories, variable speed limits and closures, in VDOT's own words, and how to read them.",
+    "Live I-77 segment status over Fancy Gap from VDOT via 511 Virginia: restrictions, advisories, variable speed limits and closures, and how to read them.",
   alternates: { canonical: siteUrl("/chains") },
   openGraph: { title: "I-77 Chain Control Today | i77pass.com", description: "Live restrictions, advisories, and winter traction status for the Fancy Gap corridor, from VDOT via 511 Virginia.", images: ["/og-image.png"] },
 };
