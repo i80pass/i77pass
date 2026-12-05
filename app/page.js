@@ -61,8 +61,8 @@ export default async function HomePage() {
       a: `${sentence} The verdict box at the top of this page is built from VDOT events on Interstate 77 between the North Carolina line and Hillsville and refreshes every few minutes. On this mountain, open is only half the answer: check the cameras for fog before you climb.`,
     },
     {
-      q: "Why is Fancy Gap so foggy?",
-      a: "Moist air from the North Carolina Piedmont is pushed up the Blue Ridge escarpment and cools into cloud right at road level near the top of the climb. The fog is local: Mount Airy and Hillsville can be clear while the summit is white. A forecast cannot settle it. The cameras near mileposts 7 to 9 can.",
+      q: "How do I check for fog on Fancy Gap?",
+      a: "Look at the cameras, not a forecast. VDOT has cameras along the whole climb, from milepost 0.1 at the state line to 8.7 past Fancy Gap, and each one has its own page here. When VDOT signs on the corridor carry a message, it shows in the signs section of this page, word for word from the feed.",
     },
     {
       q: "How long is the Fancy Gap climb?",
@@ -179,8 +179,8 @@ export default async function HomePage() {
           <h2 className="text-headline-sm text-on-surface mb-2">Why this mountain needs a check every time</h2>
           <p className="text-body-md text-secondary leading-relaxed">
             Most interstates only need checking in a storm. Fancy Gap needs checking in every season, because
-            its hazard is fog, and fog here does not follow the calendar. On March 31, 2013, 95 vehicles were involved in 17 crashes in fog near Fancy Gap. Add wind advisories for high profile vehicles, winter storms that hit the
-            plateau hours before the valley, and crash closures on a grade where trucks and cars run at very
+            its hazard is fog, and fog here does not follow the calendar. On March 31, 2013, 95 vehicles were involved in 17 crashes in fog near Fancy Gap. Add wind advisories for high profile vehicles, winter storms on the
+            plateau, and crash closures on a grade where trucks and cars run at very
             different speeds, and the habit writes itself: check the verdict, read the summit cameras, then
             decide whether to climb, wait at Exit 1 or Exit 8, or plan around the mountain. Driving the whole
             route? The{" "}
