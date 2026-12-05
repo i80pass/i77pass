@@ -20,6 +20,6 @@ check("description under 155 characters", desc.length > 0 && desc.length < 155, 
 check("H1 names the search", /I-77 Fancy Gap Cameras/.test(page));
 check("no unsourced lag line", !/itself information/.test(page));
 check("ad slot below the cameras", page.indexOf("<AdSlot") > firstCard);
-check("no em or en dash", !/[–—]/.test(page));
+check("no em or en dash", !/[\u2013\u2014]/.test(page));
 if (failures) { console.error(`\n${failures} check(s) failed`); process.exit(1); }
 console.log("\nAll checks passed");

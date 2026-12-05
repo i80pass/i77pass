@@ -39,7 +39,7 @@ for (const p of partners) {
 check("Google ad cookies and the opt out explained", /uses cookies to/.test(privacy) && /adssettings\.google\.com/.test(privacy));
 check("only partner stated", /only advertising partner/.test(privacy));
 check("last updated date shown", /Last Updated: December 4, 2026/.test(privacy));
-check("no em or en dash", !/[–—]/.test(privacy));
+check("no em or en dash", !/[\u2013\u2014]/.test(privacy));
 
 if (failures) { console.error(`\n${failures} check(s) failed`); process.exit(1); }
 console.log("\nAll checks passed");

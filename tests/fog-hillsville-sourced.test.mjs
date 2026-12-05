@@ -18,6 +18,6 @@ for (const re of [/third of the year/i, /worst on any corridor this network cove
 }
 check("Hillsville to Fancy Gap distance by exit numbers kept", /About six miles on I-77, Exit 14 to Exit 8/.test(all));
 check("2013 pileup fact kept", /18 crashes involving 96 vehicles/.test(all));
-check("no em or en dash", !/[–—]/.test(all));
+check("no em or en dash", !/[\u2013\u2014]/.test(all));
 if (failures) { console.error(`\n${failures} check(s) failed`); process.exit(1); }
 console.log("\nAll checks passed");

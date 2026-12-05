@@ -26,6 +26,8 @@ import { getBlockWeather } from "@/lib/weather";
 import { SEGMENTS, getSegment } from "@/lib/segments";
 import { camerasForSegment } from "@/lib/cameras";
 import { liveStatusSentence } from "@/lib/verdict";
+import { getHistoryEntries } from "@/lib/history";
+import { segmentSpells, segmentRecordSentences, formatSpellTime } from "@/lib/segment-record";
 import { webPageSchema, faqSchema, roadConditionSchema, cameraListSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
@@ -36,11 +38,24 @@ export function generateStaticParams() {
   return SEGMENTS.map((s) => ({ slug: s.slug }));
 }
 
+// Titles for the searches these segments answer, built from our
+// segment record (Dec 4, 2026 build outs). Other segments keep the
+// default title.
+const TITLES = {
+  "fancy-gap-to-hillsville": "Hillsville VA Road Conditions on I-77 Today",
+  "state-line-to-lambsburg": "I-77 at the NC Virginia Line: Road Conditions Today",
+};
+const H1S = {
+  "fancy-gap-to-hillsville": "Hillsville, VA Road Conditions on I-77",
+  "state-line-to-lambsburg": "I-77 Road Conditions at the NC Virginia Line",
+};
+const pageTitle = (seg) => `${TITLES[seg.slug] || `I-77 ${seg.name} Road Conditions Today`} | i77pass.com`;
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const seg = getSegment(slug);
   if (!seg) return {};
-  const title = `I-77 ${seg.name} Road Conditions Today | i77pass.com`;
+  const title = pageTitle(seg);
   const description = `Is I-77 open between ${seg.name}? Live conditions, closures, restrictions, and webcams for Interstate 77, Virginia mileposts ${seg.mpFrom} to ${seg.mpTo}, from VDOT via 511 Virginia.`;
   return {
     title,
@@ -78,16 +93,24 @@ export default async function SegmentPage({ params }) {
   const weather = await getBlockWeather(WEATHER_POINTS);
   const stations = corridor.stations.filter((s) => s.segmentKey === meta.key);
   const allSegments = SEGMENTS.map((s) => corridor.segments[s.key]);
-  const faqs = meta.faqs.map((f, i) =>
-    i === 0 ? { q: f.q, a: `${sentence} ${f.a}` } : f
-  );
+  const log = getHistoryEntries(1000);
+  const spells = log.enabled ? segmentSpells(log.entries, meta.slug) : [];
+  const recordLines = log.enabled ? segmentRecordSentences(log.entries, meta.name, meta.slug) : [];
+  const recentSpells = spells.slice(-8).reverse();
+  const recordFaq = recordLines.length
+    ? [{ q: `What does our log show for ${meta.name}?`, a: `${recordLines.join(" ")} This is history from our own hourly log of the VDOT feed, not the status right now; the bar at the top of this page carries the live answer.` }]
+    : [];
+  const faqs = [
+    ...meta.faqs.map((f, i) => (i === 0 ? { q: f.q, a: `${sentence} ${f.a}` } : f)),
+    ...recordFaq,
+  ];
   const [midLat, midLon] = MIDPOINTS[meta.key] || [35.85, -83.0];
 
   return (
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: `/segments/${meta.slug}`, title: `I-77 ${meta.name} Road Conditions Today | i77pass.com`, description: meta.intro, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: `/segments/${meta.slug}`, title: pageTitle(meta), description: meta.intro, dateModified: corridor.fetchedAt.toISOString() }),
           roadConditionSchema({ path: `/segments/${meta.slug}`, name: `Interstate 77 Road Conditions, ${meta.name}`, seg, dateModified: corridor.fetchedAt.toISOString() }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
@@ -100,7 +123,7 @@ export default async function SegmentPage({ params }) {
         ]}
       />
       <h1 className="text-display-lg-mobile md:text-display-lg text-on-surface pt-6">
-        I-77 Road Conditions: {meta.name}
+        {H1S[meta.slug] || `I-77 Road Conditions: ${meta.name}`}
       </h1>
       <div className="mt-4">
         <VerdictBar seg={seg} fetchedAt={corridor.fetchedAt} />
@@ -144,6 +167,28 @@ export default async function SegmentPage({ params }) {
           <Link href="/mount-airy-to-hillsville" className="text-primary font-semibold hover:underline">Mount Airy to Hillsville route page</Link>.
         </p>
       </section>
+
+      {recordLines.length > 0 && (
+        <section aria-label="Our record for this segment" className="mt-10">
+          <h2 className="text-headline-sm text-on-surface mb-2">Our record for {meta.name}</h2>
+          <p className="text-body-md text-secondary leading-relaxed">{recordLines.join(" ")}</p>
+          {recentSpells.length > 0 && (
+            <ul className="mt-3 space-y-2">
+              {recentSpells.map((s) => (
+                <li key={s.from} className="rounded-2xl border border-outline-variant/40 bg-white p-3 text-sm text-secondary">
+                  <span className="font-bold text-on-surface">{s.status}</span>{" "}
+                  {s.until
+                    ? `from ${formatSpellTime(s.from)} until ${formatSpellTime(s.until)}`
+                    : `from ${formatSpellTime(s.from)}, still the last logged state`}
+                </li>
+              ))}
+            </ul>
+          )}
+          <p className="text-xs text-secondary mt-2">
+            History from our hourly log of the VDOT feed, newest first, the last {recentSpells.length} shown. It is not the status right now: the bar at the top is. The full corridor record is on the <Link href="/alerts" className="text-primary font-semibold hover:underline">I-77 alerts page</Link>.
+          </p>
+        </section>
+      )}
 
       <RoadConditionsCheck corridor={corridor} />
 
