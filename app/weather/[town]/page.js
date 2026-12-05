@@ -73,7 +73,7 @@ export default async function TownWeatherPage({ params }) {
         {town.name} Weather
       </h1>
       <p className="text-sm text-secondary mt-2">
-        On I-77: {town.exitLabel} · Elevation {town.elevationLabel}
+        On I-77: {town.exitLabel}{town.elevationLabel ? ` · Elevation ${town.elevationLabel}` : ""}
       </p>
 
       <div className="mt-4">

@@ -164,7 +164,7 @@ export default async function HighwayPage() {
                     <Link href={`/segments/${s.slug}`} className="text-primary font-semibold hover:underline">{s.name}</Link>
                   </td>
                   <td className="py-2 pr-3">{s.mpFrom} to {s.mpTo}</td>
-                  <td className="py-2 pr-3">{s.elevFromFt.toLocaleString("en-US")} to {s.elevToFt.toLocaleString("en-US")} ft</td>
+                  <td className="py-2 pr-3">{s.elevToFt != null ? `${s.elevFromFt.toLocaleString("en-US")} to ${s.elevToFt.toLocaleString("en-US")} ft` : `${s.elevFromFt.toLocaleString("en-US")} ft at the south end`}</td>
                   <td className="py-2">{camerasForSegment(s.key).length}</td>
                 </tr>
               ))}

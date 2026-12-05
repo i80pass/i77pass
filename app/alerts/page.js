@@ -46,7 +46,15 @@ const FAQS = [
   },
   {
     q: "Does Virginia post chain control alerts for I-77?",
-    a: "No, because Virginia has no chain controls. Alerts here are closures, restrictions, advisories, fog and wind postings, crashes, weather events, and message sign text, the things VDOT actually posts. See the restrictions page for how the system works.",
+    a: "This page shows no chain tier and never invents one. Alerts here are what VDOT posts through 511 Virginia: closures, restrictions, advisories, fog and wind postings, crashes, weather events, and message sign text. If a sign on the road says otherwise, the sign wins. See the chains page for what we know and what we do not.",
+  },
+  {
+    q: "Why is traffic stopped on I-77 south today?",
+    a: "Look at the live rows on this page first. Each one is a VDOT posting with its direction, milepost and the state's own sentence, so a southbound crash at a named milepost shows as exactly that. If the rows are empty and the bar reads OPEN, VDOT had nothing posted when we last read the feed; a crash can stop traffic minutes before it is posted, so check the cameras for the segment you are about to drive.",
+  },
+  {
+    q: "Does a closed lane mean I-77 is closed?",
+    a: "No. A lane or shoulder closure, a work zone, or a ramp closure shows here as RESTRICTED. CLOSED is reserved for postings that close the road, a whole direction, or all lanes. Both mean slow down and expect a stop; only CLOSED means you cannot get through.",
   },
 ];
 
@@ -173,6 +181,43 @@ export default async function AlertsPage() {
             Our status log has no entries to show right now, so this page has no record to report.
           </p>
         )}
+      </section>
+
+      <section aria-label="Why traffic stops on I-77" className="mt-10">
+        <h2 className="text-headline-sm text-on-surface mb-3">Why traffic stops on I-77 today, and how to read it here</h2>
+        <div className="space-y-3 text-body-md text-on-surface leading-relaxed">
+          <p>
+            Many searches that reach this page ask why traffic is stopped. The live rows above answer the why in
+            VDOT&apos;s own words: each posting carries a direction (Northbound or Southbound, read from the route label
+            the state publishes), a milepost when VDOT gives one, and the public sentence 511 Virginia shows. A crash,
+            a disabled vehicle, a work zone, or a weather event each reads differently, so the row tells you what kind of
+            stop you are in, not only that there is one.
+          </p>
+          <p>
+            We sort each posting into the segment its mileposts fall in. Virginia mileposts 0 to 4.5 are the North
+            Carolina line to Lambsburg, where Exit 1 at VA 620 is the first Virginia exit. Mileposts 4.5 to 9 are the
+            Lambsburg to Fancy Gap climb, with Exit 8 at US 52 and the Blue Ridge Parkway at the top. Mileposts 9 to 15
+            run across the plateau to Exit 14 at Hillsville, US 58 and US 221. A southbound backup near milepost 7 and
+            one near milepost 13 are different problems with different ways around them, and the segment rows keep them
+            apart.
+          </p>
+          <p>
+            The words matter. RESTRICTED means VDOT has something posted on that segment that narrows or slows the road: a
+            lane or shoulder closed, a work zone, fog, a reduced or variable speed limit, or an advisory. A ramp closure
+            counts as a restriction on the segment, not a closed interstate. CLOSED appears only when the posting closes
+            the road, a whole direction, or all lanes. STATUS UNAVAILABLE means the feed did not answer or our data is
+            too old to trust, and it never means the road is fine.
+          </p>
+          <p>
+            Message signs are read from the same 511 host. A blank sign is left off; a sign with text shows here as
+            the state wrote it. Our status log starts on November 25, 2026, and the record
+            below counts how often each segment moved off OPEN. A posting can lag a fresh crash by minutes, so before
+            you commit to the climb, open the{" "}
+            <Link href="/live-feed" className="text-primary font-semibold hover:underline">live camera feed</Link> for
+            the segment ahead, and compare all three on the{" "}
+            <Link href="/compare" className="text-primary font-semibold hover:underline">segment comparison</Link>.
+          </p>
+        </div>
       </section>
 
       <FaqBlock faqs={faqs} />

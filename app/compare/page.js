@@ -87,7 +87,7 @@ export default async function ComparePage() {
         {SEGMENTS.map((meta) => {
           const seg = corridor.segments[meta.key];
           const cams = camerasForSegment(meta.key);
-          const gain = meta.elevToFt - meta.elevFromFt;
+          const gain = meta.elevToFt != null && meta.elevFromFt != null ? meta.elevToFt - meta.elevFromFt : null;
           return (
             <article key={meta.key} className="rounded-2xl border border-outline-variant/40 bg-white p-5 flex flex-col">
               <span className={`self-start px-3 py-1.5 rounded-full text-xs font-black tracking-wide ${CHIP[String(seg.rank)] || CHIP["-1"]}`}>
@@ -102,11 +102,11 @@ export default async function ComparePage() {
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-secondary">Elevation span</dt>
-                  <dd className="font-semibold text-on-surface">{meta.elevFromFt.toLocaleString("en-US")} to {meta.elevToFt.toLocaleString("en-US")} ft</dd>
+                  <dd className="font-semibold text-on-surface">{meta.elevToFt != null ? `${meta.elevFromFt.toLocaleString("en-US")} to ${meta.elevToFt.toLocaleString("en-US")} ft` : `${meta.elevFromFt.toLocaleString("en-US")} ft at the south end`}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-secondary">Elevation change, driving north</dt>
-                  <dd className="font-semibold text-on-surface">{gain >= 0 ? "+" : ""}{gain.toLocaleString("en-US")} ft</dd>
+                  <dd className="font-semibold text-on-surface">{gain == null ? "Not listed" : `${gain >= 0 ? "+" : ""}${gain.toLocaleString("en-US")} ft`}</dd>
                 </div>
                 <div className="flex justify-between gap-3">
                   <dt className="text-secondary">Cameras</dt>

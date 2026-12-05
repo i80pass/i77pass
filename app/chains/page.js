@@ -39,7 +39,7 @@ const FAQS = [
   },
   {
     q: "Should I carry chains over Fancy Gap in winter?",
-    a: "No Virginia rule requires you to carry them for this drive, and there is no checkpoint where anyone will ask. Carrying chains or driving on proper winter tires is still a reasonable personal choice for the plateau segments in a posted winter storm, where snow that is rain at the state line collects at 2,500 to 2,800 feet. What the state requires is simpler: obey the posted restrictions and the variable speed limit, and do not start the climb on worn tires in a winter event.",
+    a: "No Virginia rule requires you to carry them for this drive, and there is no checkpoint where anyone will ask. Carrying chains or driving on proper winter tires is still a reasonable personal choice for the plateau segments in a posted winter storm, where snow that is rain at the state line collects on the plateau, near 2,800 feet at Fancy Gap. What the state requires is simpler: obey the posted restrictions and the variable speed limit, and do not start the climb on worn tires in a winter event.",
   },
   {
     q: "What are the truck rules on the climb in winter?",
