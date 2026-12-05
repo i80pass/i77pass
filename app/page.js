@@ -29,6 +29,8 @@ import { getBlockWeather } from "@/lib/weather";
 import { SEGMENTS } from "@/lib/segments";
 import { camerasForSegment, CAMERA_COUNT } from "@/lib/cameras";
 import { corridorStatusSentence } from "@/lib/verdict";
+import { directionSummary, camerasByDirection, DIRECTION_NOTES, directionFaqs } from "@/lib/home-direction";
+import { CAMERAS } from "@/lib/cameras";
 import { webPageSchema, webSiteSchema, organizationSchema, faqSchema, roadConditionSchema, cameraListSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
@@ -54,8 +56,11 @@ export default async function HomePage() {
   const combined = { ...corridor.combined, name: "North Carolina Line to Hillsville", statusLine: corridor.combined.statusWord === "STATUS UNAVAILABLE" ? segments[0].statusLine : `Interstate 77, North Carolina line to Hillsville: ${corridor.combined.statusWord.toLowerCase()} based on the worst segment right now.` };
   const sentence = corridorStatusSentence(corridor, segments);
   const climbCameras = camerasForSegment(2);
+  const dirLine = directionSummary(corridor);
+  const camGroups = camerasByDirection(CAMERAS);
 
   const faqs = [
+    ...directionFaqs(dirLine, camGroups),
     {
       q: "Is I-77 open over Fancy Gap right now?",
       a: `${sentence} The verdict box at the top of this page is built from VDOT events on Interstate 77 between the North Carolina line and Hillsville and refreshes every few minutes. On this mountain, open is only half the answer: check the cameras for fog before you climb.`,
@@ -127,6 +132,62 @@ export default async function HomePage() {
       </section>
 
       <RoadConditionsCheck corridor={corridor} />
+
+      <section aria-label="I-77 northbound and southbound" className="mt-10">
+        <h2 className="text-headline-sm text-on-surface mb-2">I-77 north and south: which side is moving</h2>
+        <p className="text-body-md text-on-surface font-semibold leading-relaxed">{dirLine}</p>
+        {DIRECTION_NOTES.map((p, i) => (
+          <p key={i} className="text-body-md text-secondary leading-relaxed mt-3">{p}</p>
+        ))}
+        <div className="grid md:grid-cols-2 gap-6 mt-4">
+          <div>
+            <h3 className="font-bold text-on-surface mb-2">Northbound cameras, climbing toward Hillsville</h3>
+            <ul className="text-sm space-y-1">
+              {camGroups.north.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/cameras/${c.slug}`} className="text-primary hover:underline">Milepost {c.milepost}</Link>
+                  <span className="text-secondary">, near {c.nearestTown}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-bold text-on-surface mb-2">Southbound cameras, descending toward Mount Airy</h3>
+            <ul className="text-sm space-y-1">
+              {camGroups.south.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/cameras/${c.slug}`} className="text-primary hover:underline">Milepost {c.milepost}</Link>
+                  <span className="text-secondary">, near {c.nearestTown}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        {camGroups.other.length > 0 && (
+          <p className="text-sm text-secondary mt-3">
+            Not labelled for one side:{" "}
+            {camGroups.other.map((c, i) => (
+              <span key={c.slug}>
+                {i > 0 ? ", " : ""}
+                <Link href={`/cameras/${c.slug}`} className="text-primary hover:underline">{c.name.replace(/^I-77 at /, "")}</Link>
+              </span>
+            ))}
+            .
+          </p>
+        )}
+        <p className="text-body-md text-secondary leading-relaxed mt-3">
+          The split is uneven by stretch. On the climb between Lambsburg and Fancy Gap, VDOT labels{" "}
+          {camGroups.north.filter((c) => c.segment === 2).length} cameras Northbound and{" "}
+          {camGroups.south.filter((c) => c.segment === 2).length} Southbound, so a southbound driver coming off the
+          plateau sees fewer frames of the grade from that side. Between Fancy Gap and Hillsville the count is{" "}
+          {camGroups.north.filter((c) => c.segment === 3).length} Northbound and{" "}
+          {camGroups.south.filter((c) => c.segment === 3).length} Southbound. Every camera links to its own page with
+          the current VDOT still and its neighbours up and down the road. Of the frames without a side label, the
+          milepost 0.1 camera is the first view north of the state line, and VDOT labels the milepost 2.7 camera
+          Median, set between the two carriageways near Lambsburg rather than on either one. Treat those two as
+          shared evidence: useful whichever way you travel, decisive for neither.
+        </p>
+      </section>
 
       <section aria-label="Restrictions and advisories on I-77" className="mt-10">
         <h2 className="text-headline-sm text-on-surface mb-2">Restrictions and advisories on I-77</h2>
