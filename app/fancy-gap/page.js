@@ -102,7 +102,7 @@ export default async function FancyGapPage() {
     {
       h: "The fog, and why it owns this mountain",
       paras: [
-        "By VDOT's account, repeated in the corridor's own travel press, Fancy Gap is fogged in roughly a third of the year. The mechanism is simple and relentless: moist air from the Piedmont is pushed against the escarpment, rises, cools, and condenses into cloud at exactly the elevation of the upper climb. The road does not pass through weather here; it climbs into a cloud that is being manufactured against the mountainside.",
+        "Fog is the hazard Fancy Gap is known for. The mechanism is simple and relentless: moist air from the Piedmont is pushed against the escarpment, rises, cools, and condenses into cloud at exactly the elevation of the upper climb. The road does not pass through weather here; it climbs into a cloud that is being manufactured against the mountainside.",
         "The fog is hyper local, which is what makes it dangerous. Wytheville can be clear, Mount Airy can be in sunshine, Hillsville can be merely grey, and milepost 7 can be white. A forecast for any town on either side will lie to you about the summit on the days that matter most. The only honest instruments are the cameras bolted to the climb itself and the variable speed signs VDOT lowers when its own sensors and operators see the bank form.",
         "VDOT built that variable speed limit system for this one climb, and it exists because the state's engineers concluded that no fixed speed limit and no warning sign could keep up with visibility that can fall from a mile to a car length inside one curve.",
       ],
@@ -110,7 +110,7 @@ export default async function FancyGapPage() {
     {
       h: "The pileup record",
       paras: [
-        "Fancy Gap's crash history in fog is the worst on any corridor this network covers, and it is not close. In February 1997, about 56 vehicles piled up in fog on the climb. In September 2005, about 50. In November 2010, more than 70 vehicles crashed and two people died. On March 31, 2013, the worst morning of all: 18 separate crashes involving 96 vehicles, three deaths, in a fog bank on the mountain.",
+        "Fancy Gap has a long record of crashes in fog. In February 1997, about 56 vehicles piled up in fog on the climb. In September 2005, about 50. In November 2010, more than 70 vehicles crashed and two people died. On March 31, 2013, the worst morning of all: 18 separate crashes involving 96 vehicles, three deaths, in a fog bank on the mountain.",
         "Read those numbers the way the drivers in them would want you to. These were not storms anyone could see coming from the valley. They were ordinary trips that met a white wall at interstate speed, in traffic shared with heavy trucks that cannot stop or swerve like cars. The pattern in every investigation is the same: speed for the visibility, following too close, and nowhere to go.",
         "This page is written the way it is because of that record. The verdict leads, the cameras sit directly under it, and the fog guidance does not hedge. If the summit cameras are white, the correct speed for the climb is the one on VDOT's variable signs, and the correct decision may be not to climb yet at all.",
       ],

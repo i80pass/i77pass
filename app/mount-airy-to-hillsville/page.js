@@ -158,7 +158,7 @@ export default async function RoutePage() {
           <p className="text-body-md text-secondary leading-relaxed">
             The drive north from Mount Airy starts as a Piedmont trip: a Surry County city of antique shops and
             Andy Griffith fame, full services, and mild weather at about 1,100 feet. I-74 and I-77 bring you to
-            the state line in about ten minutes, past Cana's produce stands to Lambsburg at Exit 1. Nothing
+            the state line, past Cana's produce stands to Lambsburg at Exit 1. Nothing
             about this stretch warns you about the mountain, which is the point of checking before it: the
             summit can be in a white fog bank while Mount Airy sits in sunshine. Fuel up here, check the
             verdict and the cameras here, and treat Exit 1 as the last free decision.
@@ -183,8 +183,8 @@ export default async function RoutePage() {
           <p className="text-body-md text-secondary leading-relaxed">
             North of Exit 8 the road leaves the escarpment edge and crosses the Blue Ridge plateau: rolling
             farmland, long views, and weather that belongs to the mountains, colder and windier than either
-            valley. Hillsville, at Exit 14 about 6 miles on by the exit numbers, is the Carroll County seat, with full services
-            and the corridor's hospital. If you have come up through fog, resist relaxing completely at the
+            valley. Hillsville, at Exit 14 about 6 miles on by the exit numbers, is the Carroll County seat, with fuel, food
+            and lodging. If you have come up through fog, resist relaxing completely at the
             summit: the plateau has its own fog in the dips and its own ice in winter.
           </p>
         </div>

@@ -35,7 +35,7 @@ export default function AboutPage() {
         <p>
           i77pass.com exists for one climb: Interstate 77 from the North Carolina line to Hillsville, Virginia,
           15 miles whose middle is the Fancy Gap ascent of the Blue Ridge, the climb up the
-          escarpment face, fogged in roughly a third of the year. The site splits that drive into three segments
+          escarpment face, where fog forms at road level. The site splits that drive into three segments
           at the places the drive genuinely changes, and it reads every segment live from the source the state
           itself uses: VDOT, published through 511 Virginia.
         </p>

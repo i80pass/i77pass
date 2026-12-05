@@ -62,7 +62,7 @@ export default async function HomePage() {
     },
     {
       q: "Why is Fancy Gap so foggy?",
-      a: "Moist air from the North Carolina Piedmont is pushed up the Blue Ridge escarpment and cools into cloud right at road level near the top of the climb. By VDOT's account the mountain is fogged in roughly a third of the year, and the fog is hyper local: Mount Airy and Hillsville can be clear while the summit is white. A forecast cannot settle it. The cameras near mileposts 7 to 9 can.",
+      a: "Moist air from the North Carolina Piedmont is pushed up the Blue Ridge escarpment and cools into cloud right at road level near the top of the climb. The fog is local: Mount Airy and Hillsville can be clear while the summit is white. A forecast cannot settle it. The cameras near mileposts 7 to 9 can.",
     },
     {
       q: "How long is the Fancy Gap climb?",
@@ -179,10 +179,8 @@ export default async function HomePage() {
           <h2 className="text-headline-sm text-on-surface mb-2">Why this mountain needs a check every time</h2>
           <p className="text-body-md text-secondary leading-relaxed">
             Most interstates only need checking in a storm. Fancy Gap needs checking in every season, because
-            its hazard is fog, and fog here does not follow the calendar. The mountain is fogged in roughly a
-            third of the year, the fog forms at the top while the ends of the corridor sit in sunshine, and it
-            has produced the worst pileup record on any corridor this network covers, up to 96 vehicles in a
-            single morning in 2013. Add wind advisories for high profile vehicles, winter storms that hit the
+            its hazard is fog, and fog here does not follow the calendar. Fog can form at the top while the ends of the corridor sit in sunshine, and
+            it has caused the climb's worst pileups, 96 vehicles in a single morning in 2013. Add wind advisories for high profile vehicles, winter storms that hit the
             plateau hours before the valley, and crash closures on a grade where trucks and cars run at very
             different speeds, and the habit writes itself: check the verdict, read the summit cameras, then
             decide whether to climb, wait at Exit 1 or Exit 8, or plan around the mountain. Driving the whole
