@@ -1,6 +1,6 @@
 // The Fancy Gap page: the flagship place page for the mountain
 // itself, owning the "Fancy Gap road conditions" and "Fancy Gap
-// fog" query cluster. Verdict first, built from the two climb
+// fog" query cluster (Dec 4, 2026 build out: our log, sourced copy). Verdict first, built from the two climb
 // segments, cameras directly under the verdict, the mountain's
 // own editorial in six sections (original writing for this
 // corridor), events, weather, storm alerts, and FAQs.
@@ -20,16 +20,18 @@ import { getPointWeather } from "@/lib/weather";
 import { SEGMENTS } from "@/lib/segments";
 import { camerasForSegment } from "@/lib/cameras";
 import { liveStatusSentence } from "@/lib/verdict";
+import { getHistoryEntries } from "@/lib/history";
+import { segmentSpells, segmentRecordSentences, formatSpellTime } from "@/lib/segment-record";
 import { webPageSchema, faqSchema, roadConditionSchema, cameraListSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Fancy Gap Road Conditions: I-77 Fog, Closures, and Cameras | i77pass.com",
+  title: "Fancy Gap Road Conditions on I-77 Today | i77pass.com",
   description:
-    "Fancy Gap, Virginia on I-77: live fog status, closures, restrictions, and all the climb cameras from the North Carolina line to the summit, updated from VDOT via 511 Virginia.",
+    "Live I-77 status over Fancy Gap, VA from VDOT, every climb camera from the NC line to Exit 8, and our own log of restrictions on the climb.",
   alternates: { canonical: siteUrl("/fancy-gap") },
-  openGraph: { title: "Fancy Gap Road Conditions | i77pass.com", description: "Live I-77 fog status, closures, and cameras at Fancy Gap, Virginia, from VDOT via 511 Virginia.", images: ["/og-image.png"] },
+  openGraph: { title: "Fancy Gap Road Conditions on I-77 Today | i77pass.com", description: "Live I-77 status, closures, and climb cameras at Fancy Gap, Virginia, from VDOT via 511 Virginia.", images: ["/og-image.png"] },
 };
 
 const WEATHER_POINTS = [
@@ -66,6 +68,13 @@ export default async function FancyGapPage() {
   const climbSegments = SEGMENTS.filter((s) => s.key === 1 || s.key === 2).map((s) => corridor.segments[s.key]);
   const climbCameras = [...camerasForSegment(1), ...camerasForSegment(2)];
   const sentence = liveStatusSentence({ ...mountain, name: "Fancy Gap" });
+  const climbMeta = SEGMENTS.filter((s) => s.key === 1 || s.key === 2);
+  const log = getHistoryEntries(1000);
+  const climbRecord = log.enabled
+    ? climbMeta.map((s) => ({ slug: s.slug, name: s.name, lines: segmentRecordSentences(log.entries, s.name, s.slug), spells: segmentSpells(log.entries, s.slug).slice(-4).reverse() })).filter((r) => r.lines.length > 0)
+    : [];
+  const cameraMileposts = climbCameras.map((c) => c.milepost).filter((m) => Number.isFinite(m));
+  const topCameras = cameraMileposts.filter((m) => m >= 7).map((m) => `milepost ${m}`);
 
   const faqs = [
     {
@@ -74,69 +83,59 @@ export default async function FancyGapPage() {
     },
     {
       q: "How do I know if Fancy Gap is foggy right now?",
-      a: "Look at the cameras, not the forecast. The cameras at mileposts 7.5 and 8.7 sit in the fog bank's home territory. If those frames are white or grey, the top of the climb is in cloud whatever the valley forecast says. VDOT's variable speed signs on the climb are the second signal: a lowered posted speed means VDOT is seeing conditions you have not reached yet.",
+      a: `Look at the cameras at the top of the climb${topCameras.length ? `, ${topCameras.join(" and ")}` : ""}. They are the highest cameras between the state line and Exit 8 in VDOT's list. If those frames are white or grey, visibility at the top is poor. VDOT's variable speed signs on the climb are the second signal: a lowered posted speed is VDOT's own call on conditions ahead.`,
     },
     {
       q: "What should I do if the climb is fogged in?",
-      a: "You have three honest options. Wait at the bottom (Lambsburg and Cana on the south side, Hillsville on the north) until the cameras clear. Take US 52, the old Fancy Gap Highway, slowly, knowing it is a two lane mountain road that fogs too. Or reroute entirely via I-81 and I-26 or I-40, which adds hours. What the pileup record argues against is climbing into a white bank at full speed and hoping.",
+      a: "You have three choices. Wait off the interstate at Exit 1, Exit 8 or Exit 14 until the cameras clear. Take US 52, a two lane mountain road, slowly. Or take another route. Whatever you choose, the posted speed on VDOT's variable signs is the legal limit on the climb.",
     },
     {
       q: "What is the detour if Fancy Gap closes?",
-      a: "There is no short detour. The interstate level reroute runs I-81 to I-26 (or I-40) far to the west and south, adding hours, which is why closures here strand so much traffic in Hillsville and Mount Airy. For a short closure, waiting at Exit 8 or Exit 14 is usually the better play. Follow VDOT's posted detour rather than improvising on mountain roads in the weather that closed the interstate.",
+      a: "VDOT posts a detour with each full closure, and it appears in the event text on this page when the feed carries it. Follow the posted detour rather than improvising on mountain roads in the weather that closed the interstate. US 52 runs parallel between Cana, Fancy Gap and Hillsville, but it is a two lane road.",
     },
     {
       q: "Are there chain requirements at Fancy Gap?",
       a: "No. Virginia has no chain control system and no chain law for this road. In winter, VDOT posts advisories, treats and plows the climb, lowers speeds, and restricts or closes the road when conditions require it. The restrictions page on this site explains the postings in plain language.",
     },
+    ...(climbRecord.length
+      ? [{ q: "How often is the Fancy Gap climb restricted or closed?", a: `${climbRecord.map((r) => r.lines.join(" ")).join(" ")} This is history from our own log of the VDOT feed, not the status right now.` }]
+      : []),
   ];
 
   const sections = [
     {
-      h: "A climb up the face of the Blue Ridge",
+      h: "Where Fancy Gap is on I-77",
       paras: [
-        "Fancy Gap is where Interstate 77 climbs the Blue Ridge escarpment, the long wall where the Carolina Piedmont ends and the Appalachian plateau begins. Our segment records put the road near 1,400 feet at the North Carolina line and near 2,800 feet at Exit 8, and the community of Fancy Gap sits on the crest where the interstate, US 52, and the Blue Ridge Parkway all cross.",
-        "That wall of rock and air is the whole story. Everything this corridor is known for, the fog, the truck crawls, the brake smoke on the descent, the pileups, comes from putting a high speed, high volume interstate straight up the face of a mountain range instead of through a gap in it. Fancy Gap is called a gap, but the interstate does not thread a notch; it climbs the wall beside one.",
-        "The traffic climbing it is national, not local. I-77 is the Midwest's road to the Southeast: Cleveland and Columbus to Charlotte and Columbia, Michigan to Florida, freight and snowbirds on the same grade.",
+        "Fancy Gap is in Carroll County, Virginia, where Interstate 77 climbs the Blue Ridge escarpment north of the North Carolina line. Virginia numbers its I-77 exits by milepost from that line, so Exit 1 is Lambsburg, Exit 8 is Fancy Gap and Exit 14 is Hillsville.",
+        "Our segment records put the road near 1,400 feet at the state line and near 2,800 feet at Exit 8. At Exit 8, I-77 meets US 52 and crosses the Blue Ridge Parkway near Parkway milepost 199.5.",
+        `VDOT lists ${climbCameras.length} cameras on the climb from the state line to Exit 8${cameraMileposts.length ? `, from milepost ${cameraMileposts[0]} to milepost ${cameraMileposts[cameraMileposts.length - 1]}` : ""}. They are the strip under the status bar on this page, in driving order.`,
       ],
     },
     {
-      h: "The fog, and why it owns this mountain",
+      h: "Fog and the variable speed signs",
       paras: [
-        "Fog is the hazard Fancy Gap is known for. The mechanism is simple and relentless: moist air from the Piedmont is pushed against the escarpment, rises, cools, and condenses into cloud at exactly the elevation of the upper climb. The road does not pass through weather here; it climbs into a cloud that is being manufactured against the mountainside.",
-        "The fog is hyper local, which is what makes it dangerous. Wytheville can be clear, Mount Airy can be in sunshine, Hillsville can be merely grey, and milepost 7 can be white. A forecast for any town on either side will lie to you about the summit on the days that matter most. The only honest instruments are the cameras bolted to the climb itself and the variable speed signs VDOT lowers when its own sensors and operators see the bank form.",
-        "VDOT built that variable speed limit system for this one climb, and it exists because the state's engineers concluded that no fixed speed limit and no warning sign could keep up with visibility that can fall from a mile to a car length inside one curve.",
-      ],
-    },
-    {
-      h: "The pileup record",
-      paras: [
-        "Fancy Gap has a long record of crashes in fog. In February 1997, about 56 vehicles piled up in fog on the climb. In September 2005, about 50. In November 2010, more than 70 vehicles crashed and two people died. On March 31, 2013, the worst morning of all: 18 separate crashes involving 96 vehicles, three deaths, in a fog bank on the mountain.",
-        "Read those numbers the way the drivers in them would want you to. These were not storms anyone could see coming from the valley. They were ordinary trips that met a white wall at interstate speed, in traffic shared with heavy trucks that cannot stop or swerve like cars. The pattern in every investigation is the same: speed for the visibility, following too close, and nowhere to go.",
-        "This page is written the way it is because of that record. The verdict leads, the cameras sit directly under it, and the fog guidance does not hedge. If the summit cameras are white, the correct speed for the climb is the one on VDOT's variable signs, and the correct decision may be not to climb yet at all.",
+        "On March 31, 2013, 95 vehicles were involved in 17 separate crashes within about a one mile span of I-77 near Fancy Gap, in fog, as Virginia State Police reported the next day. Three people died.",
+        "VDOT runs a variable speed limit system on the climb. The signs lower the posted speed when visibility drops, and the number on the sign is the legal limit. If the top cameras are white, drive to the sign or wait at an exit until the frames clear.",
       ],
     },
     {
       h: "Trucks on the grade",
       paras: [
-        "The grade treats trucks and cars as different species. Northbound, loaded trucks slow to a crawl on the climb, sometimes half the speed of the cars coming up behind them, which manufactures the closing speed that fills the crash reports. Southbound, the same trucks ride the descent on their brakes, and the runaway scenario is the one every driver on this road has imagined.",
-        "Wind is the second truck story. When VDOT posts a high profile vehicle advisory for this corridor, as it did for mile markers 0 to 10 in December 2022 and again in the week this site launched, it is aimed at empty and light trailers crossing the exposed upper climb, where gusts come over the crest with nothing to break them. If you are towing or driving anything tall and light, that advisory is written for you specifically.",
-        "For car drivers, the practical rules are old ones: expect the truck ahead to be much slower than it looks on the climb, expect brake lights and heat shimmer on the descent, and never sit beside a truck in fog. The speed split on this mountain is a condition of the road, as real as the weather.",
+        "Northbound, loaded trucks slow on the climb while cars hold interstate speed, so expect slow trucks ahead and do not sit beside one in poor visibility. Southbound, trucks descend on their brakes from Exit 8 to the state line.",
+        "When VDOT posts a high profile vehicle advisory for wind on this corridor, it shows in the events list on this page with VDOT's own wording and time.",
       ],
     },
     {
-      h: "Getting off the mountain: Exits 1, 8, and 14",
+      h: "Exits 1, 8 and 14",
       paras: [
-        "The climb has exactly three doors. Exit 1 at Lambsburg is the last easy turn back at the foot. Exit 8 at Fancy Gap is the summit door: US 52, the Blue Ridge Parkway, fuel, food, and a community that has been hosting mountain travelers since long before the interstate. Exit 14 at Hillsville is the plateau door, with full services and the county seat. Between Exit 1 and Exit 8 there is nothing: no exit, no services, no shoulder worth the name in places.",
-        "Those three exits are the corridor's decision points, and this site is organized around them. Southbound, Hillsville is where you check the summit cameras before starting down. Northbound, Lambsburg is where you check them before starting up. Exit 8 is the pressure valve in the middle, the place to get off and wait when the bank is sitting on the climb, with US 52 as a slow surface alternative in either direction.",
-        "Waiting is a real option here. The cameras on this page show when the fog on the climb clears, and a crash closure ends when the crash is cleared. The towns at the three exits are places to wait off the interstate; joining them is a strategy, not a defeat.",
+        "The climb has three exits. Exit 1 at Lambsburg is the last exit before the grade northbound. Exit 8 at Fancy Gap has US 52, the Blue Ridge Parkway, fuel and food. Exit 14 at Hillsville has fuel, food and lodging. Between Exit 1 and Exit 8 there is no exit.",
+        "Northbound, check the top cameras at or before Exit 1. Southbound, check them at Exit 14 before the descent. Exit 8 is the place to get off and wait in either direction.",
       ],
     },
     {
-      h: "The seasons on Fancy Gap",
+      h: "Winter at Fancy Gap",
       paras: [
-        "Winter is the second season here: plateau snow and ice that arrive hours before the valley sees anything, wind that drifts the top segment, and the standing pattern of rain at the state line turning to snow by Exit 8. Virginia answers with plows, treatment, advisories, and restrictions rather than chain controls, and the restrictions page explains how to read each posting.",
-        "Summer is the volume season: vacation traffic to and from Florida, Blue Ridge Parkway travelers crossing at Exit 8, and afternoon storms that can drop visibility on the climb almost as fast as fog. Fall brings the Parkway's leaf traffic and the first fog heavy months. Spring brings the snowbird return north and, as March 2013 proved, some of the worst fog mornings of the year.",
-        "There is no off season on this mountain, which is the honest summary of the corridor. The check before you climb habit is a twelve month habit, and it takes about thirty seconds: verdict, cameras, then go.",
+        "Virginia has no chain law on I-77. In winter VDOT plows and treats the climb, posts advisories and lowered speeds, and restricts or closes the road when it decides conditions require it. Each of those postings appears on this page as VDOT writes it, and the restrictions page explains what each one means for your drive.",
       ],
     },
   ];
@@ -165,7 +164,7 @@ export default async function FancyGapPage() {
         cameras={climbCameras}
         priorityFirst
         heading="Fancy Gap webcams, the climb"
-        sub="VDOT cameras from the state line to the summit, in driving order. The frames at mileposts 7.5 and 8.7 are the fog report. Still images from 511 Virginia, credited to VDOT."
+        sub="VDOT cameras from the state line to Exit 8, in driving order. The last frames are the top of the climb. Still images from 511 Virginia, credited to VDOT."
         seeAllHref="/cameras"
         emptyText="No cameras are listed for the climb yet. The verdict above comes from the VDOT event feed and does not depend on the cameras."
       />
@@ -189,11 +188,37 @@ export default async function FancyGapPage() {
           events={mountain.events}
           emptyText={
             corridor.ok
-              ? "VDOT posts no events on the climb right now. Fog can still form faster than any posting; read the cameras."
+              ? "VDOT posts no events on the climb right now. Check the cameras for visibility before you climb."
               : "No VDOT events can be shown right now, because the live feed is not answering."
           }
         />
       </section>
+
+      {climbRecord.length > 0 && (
+        <section aria-label="Our record for the Fancy Gap climb" className="mt-10">
+          <h2 className="text-headline-sm text-on-surface mb-2">Our record for the Fancy Gap climb</h2>
+          {climbRecord.map((r) => (
+            <div key={r.slug} className="mb-4">
+              <p className="text-body-md text-secondary leading-relaxed">{r.lines.join(" ")}</p>
+              {r.spells.length > 0 && (
+                <ul className="mt-2 space-y-2">
+                  {r.spells.map((s) => (
+                    <li key={s.from} className="rounded-2xl border border-outline-variant/40 bg-white p-3 text-sm text-secondary">
+                      <span className="font-bold text-on-surface">{s.status}</span>{" "}
+                      {s.until ? `from ${formatSpellTime(s.from)} until ${formatSpellTime(s.until)}` : `from ${formatSpellTime(s.from)}, still the last logged state`}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+          <p className="text-xs text-secondary mt-2">
+            History from our hourly log of the VDOT feed, newest first. It is not the status right now: the bar at the top is. Each segment&apos;s full record is on its page:{" "}
+            <Link href="/segments/state-line-to-lambsburg" className="text-primary font-semibold hover:underline">state line to Lambsburg</Link> and{" "}
+            <Link href="/segments/lambsburg-to-fancy-gap" className="text-primary font-semibold hover:underline">Lambsburg to Fancy Gap</Link>.
+          </p>
+        </section>
+      )}
 
       <WeatherStrip points={weather} />
 

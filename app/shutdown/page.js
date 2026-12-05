@@ -51,7 +51,7 @@ export default async function ShutdownPage() {
     },
     {
       q: "Why does I-77 shut down at Fancy Gap?",
-      a: "Fog pileups first: the climb's record includes crashes of about 56 vehicles in 1997, 50 in 2005, more than 70 in 2010, and 96 vehicles in 18 crashes in March 2013. Winter storms shut it when the plateau ices faster than crews can treat it. Serious crashes on the grade shut a direction while they clear, because there is little shoulder to move them to. Work zones close lanes on a schedule VDOT posts in advance.",
+      a: "Fog pileups first: on March 31, 2013, 95 vehicles were involved in 17 separate crashes in fog near Fancy Gap, as Virginia State Police reported. Winter storms shut it when the plateau ices faster than crews can treat it. Serious crashes on the grade shut a direction while they clear, because there is little shoulder to move them to. Work zones close lanes on a schedule VDOT posts in advance.",
     },
     {
       q: "What is the detour when I-77 is shut down at Fancy Gap?",
@@ -139,10 +139,9 @@ export default async function ShutdownPage() {
       <section aria-label="Why I-77 shuts down at Fancy Gap" className="mt-10 space-y-4">
         <h2 className="text-headline-sm text-on-surface">Why I-77 shuts down at Fancy Gap</h2>
         <p className="text-body-md text-secondary leading-relaxed">
-          Fog is the historic cause. The pileup record on this climb (about 56 vehicles in February 1997, 50 in
-          September 2005, more than 70 with two deaths in November 2010, and 96 vehicles in 18 crashes with
-          three deaths on March 31, 2013) is a record of mornings when traffic met a fog bank at speed and the
-          road filled with wreckage faster than it could be cleared. A multi vehicle pileup on a mountain
+          Fog is the historic cause. On March 31, 2013, 95 vehicles were involved in 17 separate crashes
+          within about a one mile span near Fancy Gap, in fog, and three people died, as Virginia State
+          Police reported the next day. A multi vehicle pileup on a mountain
           grade with limited shoulders is an hours long closure by physics, not by anyone's choice.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">

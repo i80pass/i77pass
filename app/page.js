@@ -75,12 +75,12 @@ export default async function HomePage() {
     {
       q: "Where are the cameras on I-77 over Fancy Gap?",
       a: CAMERA_COUNT
-        ? `VDOT lists ${CAMERA_COUNT} cameras on this corridor between mileposts 0.1 and 15, and every camera has its own page on this site. Stills are VDOT images served live from the agency feed and credited to VDOT. The densest coverage is on the climb itself, mileposts 4.3 to 8.7, where the fog sits.`
+        ? `VDOT lists ${CAMERA_COUNT} cameras on this corridor between mileposts 0.1 and 15, and every camera has its own page on this site. Stills are VDOT images served live from the agency feed and credited to VDOT. The densest coverage is on the climb itself, mileposts 4.3 to 8.7.`
         : "The corridor cameras are published by VDOT through 511 Virginia, and this site hot links the stills with credit to VDOT, never rehosting them.",
     },
     {
       q: "What is the worst thing that has happened on this climb?",
-      a: "Fog pileups. About 56 vehicles crashed in February 1997, 50 in September 2005, and more than 70 in November 2010. On March 31, 2013, 96 vehicles were involved in 18 crashes in fog on the climb, and three people died. That record is why this page leads with a verdict and cameras instead of a forecast.",
+      a: "A fog pileup. On March 31, 2013, 95 vehicles were involved in 17 separate crashes within about a one mile span of I-77 near Fancy Gap, in fog, as Virginia State Police reported the next day. Three people died. That record is why this page leads with a verdict and cameras instead of a forecast.",
     },
   ];
 
@@ -179,8 +179,7 @@ export default async function HomePage() {
           <h2 className="text-headline-sm text-on-surface mb-2">Why this mountain needs a check every time</h2>
           <p className="text-body-md text-secondary leading-relaxed">
             Most interstates only need checking in a storm. Fancy Gap needs checking in every season, because
-            its hazard is fog, and fog here does not follow the calendar. Fog can form at the top while the ends of the corridor sit in sunshine, and
-            it has caused the climb's worst pileups, 96 vehicles in a single morning in 2013. Add wind advisories for high profile vehicles, winter storms that hit the
+            its hazard is fog, and fog here does not follow the calendar. On March 31, 2013, 95 vehicles were involved in 17 crashes in fog near Fancy Gap. Add wind advisories for high profile vehicles, winter storms that hit the
             plateau hours before the valley, and crash closures on a grade where trucks and cars run at very
             different speeds, and the habit writes itself: check the verdict, read the summit cameras, then
             decide whether to climb, wait at Exit 1 or Exit 8, or plan around the mountain. Driving the whole
