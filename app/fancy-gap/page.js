@@ -78,7 +78,7 @@ export default async function FancyGapPage() {
     },
     {
       q: "What should I do if the climb is fogged in?",
-      a: "You have three honest options. Wait at the bottom (Lambsburg and Cana on the south side, Hillsville on the north) until the cameras clear; the fog often lifts within an hour or two of sunrise. Take US 52, the old Fancy Gap Highway, slowly, knowing it is a two lane mountain road that fogs too. Or reroute entirely via I-81 and I-26 or I-40, which adds hours. What the pileup record argues against is climbing into a white bank at full speed and hoping.",
+      a: "You have three honest options. Wait at the bottom (Lambsburg and Cana on the south side, Hillsville on the north) until the cameras clear. Take US 52, the old Fancy Gap Highway, slowly, knowing it is a two lane mountain road that fogs too. Or reroute entirely via I-81 and I-26 or I-40, which adds hours. What the pileup record argues against is climbing into a white bank at full speed and hoping.",
     },
     {
       q: "What is the detour if Fancy Gap closes?",
@@ -128,7 +128,7 @@ export default async function FancyGapPage() {
       paras: [
         "The climb has exactly three doors. Exit 1 at Lambsburg is the last easy turn back at the foot. Exit 8 at Fancy Gap is the summit door: US 52, the Blue Ridge Parkway, fuel, food, and a community that has been hosting mountain travelers since long before the interstate. Exit 14 at Hillsville is the plateau door, with full services and the county seat. Between Exit 1 and Exit 8 there is nothing: no exit, no services, no shoulder worth the name in places.",
         "Those three exits are the corridor's decision points, and this site is organized around them. Southbound, Hillsville is where you check the summit cameras before starting down. Northbound, Lambsburg is where you check them before starting up. Exit 8 is the pressure valve in the middle, the place to get off and wait when the bank is sitting on the climb, with US 52 as a slow surface alternative in either direction.",
-        "Waiting works here more often than drivers expect. The worst fog is a morning phenomenon, formed overnight and burned off or blown off within a few hours. A closure for a crash is measured in hours, not days. The towns at the three exits have absorbed waiting drivers for decades; joining them is a strategy, not a defeat.",
+        "Waiting is a real option here. The cameras on this page show when the fog on the climb clears, and a crash closure ends when the crash is cleared. The towns at the three exits are places to wait off the interstate; joining them is a strategy, not a defeat.",
       ],
     },
     {

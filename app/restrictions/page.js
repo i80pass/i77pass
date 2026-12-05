@@ -79,7 +79,7 @@ export default async function RestrictionsPage() {
         <VerdictBar seg={climb} fetchedAt={corridor.fetchedAt} label="The Fancy Gap climb current status" />
       </div>
       <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-5">
-        There are no chain laws on I-77 over Fancy Gap. Virginia posts restrictions, advisories, and variable speed limits instead, and on this climb the posting you will meet most often is a speed limit that drops when the fog comes down.
+        There are no chain laws on I-77 over Fancy Gap. Virginia posts restrictions, advisories, and variable speed limits instead, and on this climb VDOT's variable speed limits drop when fog comes down.
       </p>
 
       <section aria-label="How restrictions work on this corridor" className="mt-10 space-y-4">
@@ -114,8 +114,8 @@ export default async function RestrictionsPage() {
           An advisory warns that conditions are hazardous or changing, without a full closure: fog advisories,
           winter weather advisories, crash delay notices. In winter, advisories arrive with VDOT's treatment
           and plow reports for the climb and, in severe events, travel restrictions. An advisory on this
-          mountain deserves to be taken seriously, because fog and winter weather are the two causes that most
-          often turn a slow climb into a stopped one.
+          mountain deserves to be taken seriously, because fog and winter weather can each turn a
+          slow climb into a stopped one.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
           A closure is a full stop. When VDOT closes the mountain, there is no short detour: through traffic
