@@ -38,7 +38,7 @@ const WEATHER_POINTS = [
 
 const DRIVE_NOTES = {
   1: "Leave Mount Airy northbound and the Piedmont lets go quickly: a short run to the state line, then Cana and Lambsburg farmland with the escarpment wall filling the windshield. Fuel and food are easy in Mount Airy and scarce on the mountain, so sort both out before the line.",
-  2: "The climb itself. Six miles of four percent, trucks crawling up and riding brakes down, the variable speed signs, and the fog bank's home ground between mileposts 5 and 9. Exit 8 at the top is the first door since Exit 1. Whatever the summit cameras show is what you are driving into.",
+  2: "The climb itself. The climb to Exit 8, trucks crawling up and riding brakes down, the variable speed signs, and the fog bank's home ground between mileposts 5 and 9. Exit 8 at the top is the first door since Exit 1. Whatever the summit cameras show is what you are driving into.",
   3: "Across the top. The plateau run from Fancy Gap to Hillsville is rolling farmland at 2,500 feet and change, easier driving with its own weather: first to freeze in winter, windy in every season. Hillsville at Exit 14 ends the corridor with full services.",
 };
 
@@ -70,7 +70,7 @@ export default async function RoutePage() {
     },
     {
       q: "Which direction is harder, up or down?",
-      a: "They are hard differently. Northbound is the climb: slow trucks, wide speed differences, engines working. Southbound is the descent: six miles of braking, runaway risk for heavy vehicles, and the same fog at the top. Both directions share the fog bank, which does not care which way you are pointed.",
+      a: "They are hard differently. Northbound is the climb: slow trucks, wide speed differences, engines working. Southbound is the descent: miles of braking, runaway risk for heavy vehicles, and the same fog at the top. Both directions share the fog bank, which does not care which way you are pointed.",
     },
     {
       q: "What is the Blue Ridge Parkway connection on this drive?",
@@ -167,7 +167,7 @@ export default async function RoutePage() {
         <div>
           <h2 className="text-headline-sm text-on-surface mb-2">The climb itself</h2>
           <p className="text-body-md text-secondary leading-relaxed">
-            From the state line the road gains about 1,400 feet in six miles at a near constant four percent.
+            From the state line the road climbs to Exit 8 at Fancy Gap, about 8 miles by the exit numbers.
             Trucks slow to a crawl northbound and ride their brakes southbound; cars run at full speed; the
             closing speeds are the widest on the corridor. Somewhere around milepost 5 the climb enters the
             fog's home ground, where moist Piedmont air condenses against the escarpment, and VDOT's variable
@@ -183,10 +183,9 @@ export default async function RoutePage() {
           <p className="text-body-md text-secondary leading-relaxed">
             North of Exit 8 the road leaves the escarpment edge and crosses the Blue Ridge plateau: rolling
             farmland, long views, and weather that belongs to the mountains, colder and windier than either
-            valley. Six miles brings you to Hillsville at Exit 14, the Carroll County seat, with full services
+            valley. Hillsville, at Exit 14 about 6 miles on by the exit numbers, is the Carroll County seat, with full services
             and the corridor's hospital. If you have come up through fog, resist relaxing completely at the
-            summit: the plateau has its own fog in the dips and its own ice in winter, and it is the first part
-            of the corridor to freeze.
+            summit: the plateau has its own fog in the dips and its own ice in winter.
           </p>
         </div>
         <div>
@@ -195,7 +194,7 @@ export default async function RoutePage() {
             Everything on this page reads in reverse for the Hillsville to Mount Airy drive. The segment pages
             do not change with direction, because VDOT's events carry their own direction when the state posts
             one, and the segment verdicts cover both directions of the same pavement. Southbound drivers meet
-            the descent instead of the climb: six miles down at four percent, brakes hot, trucks slow, and the
+            the descent instead of the climb: brakes hot, trucks slow, and the
             fog bank waiting at the top before any of it. The{" "}
             <Link href="/compare" className="text-primary font-semibold hover:underline">segment comparison</Link>{" "}
             is the fastest way to see where today&apos;s problem sits before you join it.

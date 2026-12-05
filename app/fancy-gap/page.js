@@ -94,9 +94,9 @@ export default async function FancyGapPage() {
     {
       h: "A climb up the face of the Blue Ridge",
       paras: [
-        "Fancy Gap is where Interstate 77 climbs the Blue Ridge escarpment, the long wall where the Carolina Piedmont ends and the Appalachian plateau begins. South of the state line the land sits near 1,100 to 1,400 feet. Six miles later the road tops out near 2,800 feet, at a steady four percent grade, and the community of Fancy Gap sits on the crest where the interstate, US 52, and the Blue Ridge Parkway all cross.",
+        "Fancy Gap is where Interstate 77 climbs the Blue Ridge escarpment, the long wall where the Carolina Piedmont ends and the Appalachian plateau begins. Our segment records put the road near 1,400 feet at the North Carolina line and near 2,800 feet at Exit 8, and the community of Fancy Gap sits on the crest where the interstate, US 52, and the Blue Ridge Parkway all cross.",
         "That wall of rock and air is the whole story. Everything this corridor is known for, the fog, the truck crawls, the brake smoke on the descent, the pileups, comes from putting a high speed, high volume interstate straight up the face of a mountain range instead of through a gap in it. Fancy Gap is called a gap, but the interstate does not thread a notch; it climbs the wall beside one.",
-        "The traffic climbing it is national, not local. I-77 is the Midwest's road to the Southeast: Cleveland and Columbus to Charlotte and Columbia, Michigan to Florida, freight and snowbirds on the same six miles of grade.",
+        "The traffic climbing it is national, not local. I-77 is the Midwest's road to the Southeast: Cleveland and Columbus to Charlotte and Columbia, Michigan to Florida, freight and snowbirds on the same grade.",
       ],
     },
     {
@@ -104,7 +104,7 @@ export default async function FancyGapPage() {
       paras: [
         "By VDOT's account, repeated in the corridor's own travel press, Fancy Gap is fogged in roughly a third of the year. The mechanism is simple and relentless: moist air from the Piedmont is pushed against the escarpment, rises, cools, and condenses into cloud at exactly the elevation of the upper climb. The road does not pass through weather here; it climbs into a cloud that is being manufactured against the mountainside.",
         "The fog is hyper local, which is what makes it dangerous. Wytheville can be clear, Mount Airy can be in sunshine, Hillsville can be merely grey, and milepost 7 can be white. A forecast for any town on either side will lie to you about the summit on the days that matter most. The only honest instruments are the cameras bolted to the climb itself and the variable speed signs VDOT lowers when its own sensors and operators see the bank form.",
-        "VDOT spent about 7.5 million dollars on that variable speed limit system for this one climb, an extraordinary investment for six miles of road, and it exists because the state's engineers concluded that no fixed speed limit and no warning sign could keep up with visibility that can fall from a mile to a car length inside one curve.",
+        "VDOT built that variable speed limit system for this one climb, and it exists because the state's engineers concluded that no fixed speed limit and no warning sign could keep up with visibility that can fall from a mile to a car length inside one curve.",
       ],
     },
     {
@@ -118,7 +118,7 @@ export default async function FancyGapPage() {
     {
       h: "Trucks on the grade",
       paras: [
-        "The grade treats trucks and cars as different species. Northbound, loaded trucks slow to a crawl on the four percent, sometimes half the speed of the cars coming up behind them, which manufactures the closing speed that fills the crash reports. Southbound, the same trucks ride the descent on their brakes, and the runaway scenario is the one every driver on this road has imagined.",
+        "The grade treats trucks and cars as different species. Northbound, loaded trucks slow to a crawl on the climb, sometimes half the speed of the cars coming up behind them, which manufactures the closing speed that fills the crash reports. Southbound, the same trucks ride the descent on their brakes, and the runaway scenario is the one every driver on this road has imagined.",
         "Wind is the second truck story. When VDOT posts a high profile vehicle advisory for this corridor, as it did for mile markers 0 to 10 in December 2022 and again in the week this site launched, it is aimed at empty and light trailers crossing the exposed upper climb, where gusts come over the crest with nothing to break them. If you are towing or driving anything tall and light, that advisory is written for you specifically.",
         "For car drivers, the practical rules are old ones: expect the truck ahead to be much slower than it looks on the climb, expect brake lights and heat shimmer on the descent, and never sit beside a truck in fog. The speed split on this mountain is a condition of the road, as real as the weather.",
       ],

@@ -142,7 +142,7 @@ export default async function ShutdownPage() {
           Fog is the historic cause. The pileup record on this climb (about 56 vehicles in February 1997, 50 in
           September 2005, more than 70 with two deaths in November 2010, and 96 vehicles in 18 crashes with
           three deaths on March 31, 2013) is a record of mornings when traffic met a fog bank at speed and the
-          road filled with wreckage faster than it could be cleared. A multi vehicle pileup on a four percent
+          road filled with wreckage faster than it could be cleared. A multi vehicle pileup on a mountain
           grade with limited shoulders is an hours long closure by physics, not by anyone's choice.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">

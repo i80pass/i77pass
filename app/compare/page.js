@@ -58,7 +58,7 @@ export default async function ComparePage() {
     },
     {
       q: "Which segment climbs the most?",
-      a: "Lambsburg to Fancy Gap climbs about 900 feet in its four and a half miles, and the two climb segments together gain about 1,400 feet from the state line to the summit. That climb is why fog, truck speed splits, and brake heat rule the middle of this drive.",
+      a: "Lambsburg to Fancy Gap, mileposts 4.5 to 9. Our segment records put Lambsburg near 1,900 feet and Fancy Gap near 2,800 feet, the biggest change of the three segments. That climb is why fog, truck speed splits, and brake heat rule the middle of this drive.",
     },
   ];
 
@@ -137,7 +137,7 @@ export default async function ComparePage() {
           If the red or amber sits in the middle card, the problem is the climb, and no departure time fixes
           fog, only waiting or rerouting does. If it sits in the first or last card, the problem is an approach or
           the plateau, and it may clear before you reach it. The elevation change column is the weather story in one
-          number: the segments that climb 1,400 feet into the cloud base are the ones where fog lives.
+          number: the segments that climb toward Fancy Gap are the ones where fog lives.
         </p>
       </section>
 

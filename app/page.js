@@ -65,8 +65,8 @@ export default async function HomePage() {
       a: "Moist air from the North Carolina Piedmont is pushed up the Blue Ridge escarpment and cools into cloud right at road level near the top of the climb. By VDOT's account the mountain is fogged in roughly a third of the year, and the fog is hyper local: Mount Airy and Hillsville can be clear while the summit is white. A forecast cannot settle it. The cameras near mileposts 7 to 9 can.",
     },
     {
-      q: "How steep and how long is the Fancy Gap climb?",
-      a: "About six miles at a near constant four percent grade, gaining roughly 1,400 feet from the North Carolina line to the top of the escarpment near Exit 8.",
+      q: "How long is the Fancy Gap climb?",
+      a: "The climb runs from milepost 0 at the North Carolina line to Exit 8 at Fancy Gap, about 8 miles by the exit numbers. Our segment records put the road near 1,400 feet at the state line and near 2,800 feet at Fancy Gap.",
     },
     {
       q: "Do I need chains on I-77 in Virginia?",
@@ -168,8 +168,7 @@ export default async function HomePage() {
           <h2 className="text-headline-sm text-on-surface mb-2">One mountain, one answer</h2>
           <p className="text-body-md text-secondary leading-relaxed">
             Interstate 77 over Fancy Gap is the main line between the Midwest and the Southeast: Ohio and
-            Cleveland traffic bound for Columbia, Charlotte, and Florida crosses the Blue Ridge here. The crossing is a six mile climb at four percent,
-            up the face of the escarpment from the North Carolina line to the plateau at Fancy Gap. This site
+            Cleveland traffic bound for Columbia, Charlotte, and Florida crosses the Blue Ridge here. The crossing is a climb up the face of the escarpment from the North Carolina line to the plateau at Fancy Gap. This site
             exists to answer one question in plain language before you leave: is the mountain open, restricted,
             or closed today, and can you see where you are going when you get there. The verdict at the top of
             this page is built from the official VDOT feed, with the corridor&apos;s cameras, current

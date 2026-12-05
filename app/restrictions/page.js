@@ -96,8 +96,8 @@ export default async function RestrictionsPage() {
           and each one asks something different of you.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
-          The variable speed limit is this corridor's signature restriction. VDOT spent about 7.5 million
-          dollars on the system for this climb because fog here can cut visibility to near zero faster than any
+          The variable speed limit is this corridor's signature restriction. VDOT built the
+          system for this climb because fog here can cut visibility to near zero faster than any
           fixed limit can describe. When the signs lower the speed, that is the legal limit, and it is also
           VDOT telling you what the upper mountain looks like before you get there. Treat a dropped limit as a
           fog report, not a suggestion.

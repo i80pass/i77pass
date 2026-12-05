@@ -65,7 +65,7 @@ export default async function HighwayPage() {
     },
     {
       q: "What is the elevation change on this stretch of I-77?",
-      a: "The road climbs about 1,400 feet in six miles, from roughly 1,400 feet at the North Carolina line to about 2,800 feet at the top of the escarpment near Fancy Gap, then rolls across the plateau to Hillsville at about 2,506 feet. That climb, at a steady four percent grade, is the whole story of this corridor.",
+      a: "Our segment records put the road near 1,400 feet at the North Carolina line and near 2,800 feet at the top of the escarpment near Fancy Gap, Exit 8. It then rolls across the plateau to Hillsville, near 2,506 feet. That climb is the whole story of this corridor.",
     },
     {
       q: "Does I-77 have chain controls in winter?",
@@ -141,7 +141,7 @@ export default async function HighwayPage() {
             for Charlotte, Columbia, and Florida funnels through two states of mountains to get there. Most of
             the Virginia miles are honest mountain interstate, tunnels at Big Walker and East River included.
             The 15 miles this site covers are the ones drivers remember: the climb up the Blue Ridge
-            escarpment at Fancy Gap, where the road gains about 1,400 feet in six miles and the weather at the
+            escarpment at Fancy Gap, where the weather at the
             top belongs to a different climate than the weather at the bottom.
           </p>
         </div>

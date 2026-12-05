@@ -16,15 +16,23 @@ import { SEGMENTS } from "@/lib/segments";
 import { corridorStatusSentence } from "@/lib/verdict";
 import { webPageSchema, faqSchema, roadConditionSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
+import { getHistoryEntries } from "@/lib/history";
+import { summarizeLog, recordSentences } from "@/lib/alerts-record";
+import Link from "next/link";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "I-77 Alerts and Closures Today | i77pass.com",
+  title: "Is I-77 Open? Alerts and Closures Today | i77pass.com",
   description:
-    "Current I-77 alerts, closures, and restrictions from VDOT via 511 Virginia: corridor wide alerts, every posted event, message sign text, and segment by segment closure status, North Carolina line to Hillsville.",
+    "Live I-77 status from VDOT via 511 Virginia, North Carolina line to Hillsville: closures, posted events, message signs, and our own status record.",
   alternates: { canonical: siteUrl("/alerts") },
   openGraph: { title: "I-77 Alerts and Closures | i77pass.com", description: "Live I-77 alerts and closures from VDOT via 511 Virginia.", images: ["/og-image.png"] },
+};
+
+const IS_OPEN_FAQ = {
+  q: "Is I-77 open at Fancy Gap?",
+  a: "The bar at the top of this page answers that from VDOT's live feed, segment by segment, from the North Carolina line to Hillsville. It reads OPEN, RESTRICTED or CLOSED from what VDOT posts, and STATUS UNAVAILABLE when the feed does not answer. Missing data is never shown as open.",
 };
 
 const FAQS = [
@@ -44,6 +52,14 @@ const FAQS = [
 
 export default async function AlertsPage() {
   const corridor = await getCorridor();
+  const { entries } = getHistoryEntries(5000);
+  const record = summarizeLog(entries, SEGMENTS);
+  const recordLines = recordSentences(record);
+  const faqs = [IS_OPEN_FAQ];
+  if (record) {
+    faqs.push({ q: "Has I-77 closed at Fancy Gap recently?", a: recordLines.join(" ") });
+  }
+  faqs.push(...FAQS);
   const segments = SEGMENTS.map((s) => corridor.segments[s.key]);
   const combined = {
     ...corridor.combined,
@@ -65,11 +81,11 @@ export default async function AlertsPage() {
             { name: "Home", path: "/" },
             { name: "Alerts and Closures", path: "/alerts" },
           ]),
-          faqSchema(FAQS),
+          faqSchema(faqs),
         ]}
       />
       <h1 className="text-display-lg-mobile md:text-display-lg text-on-surface pt-6">
-        I-77 Alerts and Closures
+        Is I-77 Open? Alerts and Closures
       </h1>
       <div className="mt-4">
         <VerdictBar seg={combined} fetchedAt={corridor.fetchedAt} label="Interstate 77 current status" />
@@ -138,7 +154,28 @@ export default async function AlertsPage() {
         </div>
       </section>
 
-      <FaqBlock faqs={FAQS} />
+      <section aria-label="Our I-77 record" className="mt-10">
+        <h2 className="text-headline-sm text-on-surface mb-3">Our I-77 record</h2>
+        {record ? (
+          <div className="rounded-2xl border border-outline-variant/40 bg-white p-5 space-y-2">
+            {recordLines.map((line) => (
+              <p key={line} className="text-body-md text-on-surface leading-relaxed">{line}</p>
+            ))}
+            <p className="text-body-md text-secondary leading-relaxed">
+              Our logger reads VDOT&apos;s feed and writes a line each time a segment&apos;s status changes. RESTRICTED
+              means VDOT had an event posted on that segment, from a crash to a work zone, not that the road was shut.
+              This is what our logger saw, not a full list of every VDOT posting. Every line is on the{" "}
+              <Link href="/status-history" className="text-primary font-semibold hover:underline">status history page</Link>.
+            </p>
+          </div>
+        ) : (
+          <p className="text-body-md text-secondary leading-relaxed">
+            Our status log has no entries to show right now, so this page has no record to report.
+          </p>
+        )}
+      </section>
+
+      <FaqBlock faqs={faqs} />
 
       <div className="mt-10">
         <StormAlerts />
