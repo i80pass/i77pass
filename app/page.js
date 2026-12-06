@@ -197,7 +197,9 @@ export default async function HomePage() {
           for high profile vehicles on the climb, winter advisories and treatment reports, and full closures
           when a crash or a storm shuts the mountain. Read the{" "}
           <Link href="/restrictions" className="text-primary font-semibold hover:underline">restrictions and winter traction page</Link>{" "}
-          before a trip to learn how to read each posting.
+          before a trip to learn how to read each posting, and the{" "}
+          <Link href="/chains" className="text-primary font-semibold hover:underline">I-77 chain control page</Link>{" "}
+          for what VDOT has posted on the mountain right now.
         </p>
       </section>
 
