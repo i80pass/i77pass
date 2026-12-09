@@ -15,6 +15,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import VerdictBar from "@/components/VerdictBar";
 import { cameraSrc } from "@/components/CameraCard";
+import CamImg from "@/components/CamImg";
 import FaqBlock from "@/components/FaqBlock";
 import JsonLd from "@/components/JsonLd";
 import { getCorridor } from "@/lib/feeds";
@@ -109,13 +110,13 @@ export default async function CameraPage({ params }) {
 
       <figure className="mt-6 rounded-2xl overflow-hidden border border-outline-variant/40 bg-white shadow-sm">
         {cameraSrc(cam) ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
+          <CamImg
             src={cameraSrc(cam)}
             alt={`${cam.location} webcam on Interstate 77${cam.nearestMilepostMarker != null ? `, near milepost marker ${cam.nearestMilepostMarker}` : ""}`}
             width={1280}
             height={960}
-            className="w-full aspect-[4/3] object-cover bg-surface-container"
+            priority
+            agency="VDOT"
           />
         ) : (
           <div className="w-full aspect-[4/3] bg-surface-container flex flex-col items-center justify-center gap-2 px-6 text-center">

@@ -14,7 +14,8 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const page = readFileSync(join(root, "app/i-77/page.js"), "utf8");
 const home = readFileSync(join(root, "app/page.js"), "utf8");
 const strip = readFileSync(join(root, "components/CameraStrip.js"), "utf8");
-const card = readFileSync(join(root, "components/CameraCard.js"), "utf8");
+// PARITY Dec 9: the img now lives in components/CamImg.js (error fallback); the card passes priority through.
+const card = readFileSync(join(root, "components/CameraCard.js"), "utf8") + readFileSync(join(root, "components/CamImg.js"), "utf8");
 let failures = 0;
 const check = (n, ok) => { console.log(`${ok ? "PASS" : "FAIL"} ${n}`); if (!ok) failures++; };
 check("/i-77 strip asks for the eager lead still", /<CameraStrip[^>]*\bpriorityFirst\b/s.test(page));

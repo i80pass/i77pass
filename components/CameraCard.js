@@ -16,6 +16,7 @@
 // printed only when the snapshot carries them, never guessed.
 
 import Link from "next/link";
+import CamImg from "@/components/CamImg";
 
 export function cameraSrc(cam) {
   if (!cam.imageUrl) return null;
@@ -33,15 +34,11 @@ export default function CameraCard({ cam, priority = false }) {
     <div className="group relative rounded-2xl overflow-hidden bg-white border border-outline-variant/40 shadow-sm hover:shadow-md transition-shadow">
       <Link href={`/cameras/${cam.slug}`} className="block">
         {src ? (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
+          <CamImg
             src={src}
-            alt={`${cam.location} webcam on Interstate 40${cam.nearestMilepostMarker != null ? `, near milepost marker ${cam.nearestMilepostMarker}` : ""}`}
-            width={640}
-            height={480}
-            loading={priority ? "eager" : "lazy"}
-            fetchPriority={priority ? "high" : "auto"}
-            className="w-full aspect-[4/3] object-cover bg-surface-container"
+            alt={`${cam.location} webcam on Interstate 77${cam.nearestMilepostMarker != null ? `, near milepost marker ${cam.nearestMilepostMarker}` : ""}`}
+            priority={priority}
+            agency="VDOT"
           />
         ) : (
           <span className="w-full aspect-[4/3] bg-surface-container flex flex-col items-center justify-center gap-1.5 px-4 text-center">

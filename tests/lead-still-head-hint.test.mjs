@@ -35,7 +35,8 @@ const awaitAt = body.indexOf("await ");
 check("homepage hints the climb strip's first camera before its first await", hintAt > 0 && awaitAt > hintAt);
 check("homepage strip still leads with climbCameras and priorityFirst", /const climbCameras = camerasForSegment\(2\);/.test(body) && /<CameraStrip\s+cameras=\{climbCameras\}\s+priorityFirst/.test(body));
 
-const card = read("components/CameraCard.js");
+// PARITY Dec 9: the img now lives in components/CamImg.js (error fallback); the card passes priority through.
+const card = read("components/CameraCard.js") + read("components/CamImg.js");
 check("card URL rule unchanged (10 minute bucket)", /const bucket = Math\.floor\(Date\.now\(\) \/ 600_000\);\s*return `\$\{cam\.imageUrl\}\?v=\$\{bucket\}`;/.test(card));
 check("first card still eager and high priority", /loading=\{priority \? "eager" : "lazy"\}/.test(card) && /fetchPriority=\{priority \? "high" : "auto"\}/.test(card));
 

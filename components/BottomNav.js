@@ -16,7 +16,11 @@ function BottomNavContent() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const region = searchParams.get("region") || "I-77";
-  const regionParam = `?region=${encodeURIComponent(region)}`;
+  // Plain paths (PARITY, Dec 9, 2026, B-145): no page on this site reads
+  // ?region=, so every menu tap made a duplicate URL that Google indexed
+  // (i77pass /alerts?region=I-77 had 82 impressions). The default region
+  // now links plain paths, as on i80pass; another region keeps it.
+  const regionParam = region === "I-77" ? "" : `?region=${encodeURIComponent(region)}`;
 
   const isActive = (path) => pathname === path;
 

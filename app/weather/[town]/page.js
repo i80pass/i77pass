@@ -158,7 +158,7 @@ export default async function TownWeatherPage({ params }) {
           <Link href={`/segments/${segMeta.slug}`} className="text-primary font-semibold hover:underline">
             {segMeta.name}
           </Link>{" "}
-          segment of Interstate 40, mileposts {segMeta.mpTo} to {segMeta.mpFrom} in driving order.
+          segment of Interstate 77, mileposts {segMeta.mpTo} to {segMeta.mpFrom} in driving order.
         </p>
       </section>
 
