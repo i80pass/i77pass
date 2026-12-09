@@ -114,6 +114,7 @@ export default async function HighwayPage() {
 
       <CameraStrip
         cameras={CAMERAS}
+        priorityFirst
         heading="I-77 webcams"
         sub={CAMERA_COUNT ? `${CAMERA_COUNT} VDOT cameras on the corridor, in driving order. The full set, grouped by segment, is on the cameras page.` : "VDOT cameras on the corridor, in driving order. The full set, grouped by segment, is on the cameras page."}
         seeAllHref="/cameras"
