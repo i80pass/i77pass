@@ -1,6 +1,6 @@
-import { Inter } from "next/font/google";
 import localFont from "next/font/local";
 import Script from "next/script";
+import AfterLcp from "@/components/AfterLcp";
 import Header from "@/components/Header";
 import CorridorNav from "@/components/CorridorNav";
 import BottomNav from "@/components/BottomNav";
@@ -8,7 +8,23 @@ import Footer from "@/components/Footer";
 import { SITE } from "@/lib/site-config";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
+// SPEED (Dec 8, 2026, port of i80pass and 395live): Inter comes from our
+// own cut file, not next/font/google. Google's file is the whole variable
+// font (latin, weights 100 to 900, 48,256 bytes), preloaded at high
+// priority on every page beside the CSS and the largest element. No text
+// here is drawn under weight 400, so pass-network-ops/tools/inter-cut.py
+// limited the axis to 400 to 900 from the same Google Fonts Inter: same
+// glyphs and outlines, 38,068 bytes. Same variable, swap and a metric
+// matched Arial fallback, so nothing moves. License: app/fonts/INTER-OFL.txt.
+// Guarded by tests/inter-font-cut.test.mjs.
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-400-900.woff2",
+  variable: "--font-inter",
+  weight: "400 900",
+  display: "swap",
+  preload: true,
+  adjustFontFallback: "Arial",
+});
 
 // SUBSETTED icon font carried over from the i80pass master (about
 // 17 KB of glyphs). Do NOT replace it with the full Material
@@ -61,7 +77,7 @@ export default function RootLayout({ children }) {
             the preconnect into the document head. */}
         <link rel="preconnect" href="https://snapshot.vdotcameras.com" />
         {gaId && (
-          <>
+          <AfterLcp>
             <Script src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`} strategy="lazyOnload" />
             <Script id="ga-init" strategy="lazyOnload">{`
               window.dataLayer = window.dataLayer || [];
@@ -69,7 +85,7 @@ export default function RootLayout({ children }) {
               gtag('js', new Date());
               gtag('config', '${gaId}');
             `}</Script>
-          </>
+          </AfterLcp>
         )}
         {adsenseId && (
           <Script

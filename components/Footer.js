@@ -9,6 +9,7 @@
 // and lists all other network sites including thruwaypass, i40pass, whitepasslive, and rogerspasslive.
 
 import Link from "next/link";
+import { NEIGHBORS, NETWORK, networkUrl } from "@/lib/network";
 import { SITE, NETWORK_SITES } from "@/lib/site-config";
 
 const linkCls = "text-sm text-slate-600 hover:text-slate-900 transition-colors py-0.5 block";
@@ -62,7 +63,6 @@ function FooterLink({ href, children }) {
 }
 
 export default function Footer() {
-  const network = NETWORK_SITES.map((d) => d);
   return (
     <footer className="mt-20 pb-24 md:pb-0" style={{ background: "#eef0f2" }}>
       <div className="max-w-5xl mx-auto px-6 pt-12 pb-6">
@@ -104,19 +104,16 @@ export default function Footer() {
       </div>
       <div className="max-w-5xl mx-auto px-6 pb-8">
         <div className="border-t border-slate-300/60 pt-5">
-          <p className="text-center text-[11px] font-bold uppercase tracking-[0.13em] text-slate-400 mb-3">Our pass network</p>
-          <div className="grid grid-cols-2 gap-x-8 max-w-[318px] mx-auto">
-            {network.map((d, i) => (
-              <a
-                key={d}
-                href={`https://${d}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`block text-[13px] leading-5 py-1.5 text-slate-500 hover:text-slate-700 transition-colors border-b border-slate-400/20 ${i >= network.length - (network.length % 2 === 0 ? 2 : 1) ? "border-b-0" : ""}`}
-              >
-                {d}
+          <p className="text-center text-[11px] font-bold uppercase tracking-[0.13em] text-slate-400 mb-3">Also in the East</p>
+          <div className="max-w-[318px] mx-auto">
+            {NEIGHBORS.map((n) => (
+              <a key={n.host} href={networkUrl(n.host)} className="block text-[13px] leading-5 py-1.5 text-slate-500 hover:text-slate-700 transition-colors border-b border-slate-400/20">
+                {n.host}: {n.label}
               </a>
             ))}
+            <Link href="/network" className="block text-[13px] leading-5 py-1.5 text-slate-500 hover:text-slate-700 transition-colors">
+              One of {NETWORK.length} road status sites
+            </Link>
           </div>
         </div>
       </div>
