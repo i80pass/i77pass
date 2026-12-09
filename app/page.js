@@ -33,6 +33,7 @@ import { directionSummary, camerasByDirection, DIRECTION_NOTES, directionFaqs } 
 import { CAMERAS } from "@/lib/cameras";
 import { webPageSchema, webSiteSchema, organizationSchema, faqSchema, roadConditionSchema, cameraListSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
+import { hintLeadStill } from "@/lib/lead-still-hint";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -51,6 +52,9 @@ const WEATHER_POINTS = [
 ];
 
 export default async function HomePage() {
+  // SPEED (Dec 9, 2026): preload the hero strip's lead still before the
+  // live reads (lib/lead-still-hint.js); the strip below is unchanged.
+  hintLeadStill(camerasForSegment(2)[0]);
   const [corridor, weather] = await Promise.all([getCorridor(), getBlockWeather(WEATHER_POINTS)]);
   const segments = SEGMENTS.map((s) => corridor.segments[s.key]);
   const combined = { ...corridor.combined, name: "North Carolina Line to Hillsville", statusLine: corridor.combined.statusWord === "STATUS UNAVAILABLE" ? segments[0].statusLine : `Interstate 77, North Carolina line to Hillsville: ${corridor.combined.statusWord.toLowerCase()} based on the worst segment right now.` };
