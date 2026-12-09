@@ -65,6 +65,7 @@ export default function PrivacyPage() {
         We use Google Analytics to understand how visitors use the site, in aggregate: which pages are read,
         roughly where readers are, and whether the site worked on their device. Analytics data is not sold, and
         it is not used to identify individual visitors.
+        {" "}To stop Google Analytics from counting your visits on any site, install the{" "}<a href="https://tools.google.com/dlpage/gaoptout" className="text-primary underline hover:opacity-75">Google Analytics opt out browser add-on</a>.
       </p>
 
       <h2 className="text-headline-md font-bold text-on-surface mt-10 mb-3">4. Third Party Data Sources</h2>

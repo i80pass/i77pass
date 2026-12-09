@@ -8,6 +8,7 @@
 
 import Link from "next/link";
 import { SITE, siteUrl } from "@/lib/site-config";
+import { LEGAL_LEAD, LEGAL_MIDDLE, LEGAL_END } from "@/lib/legal-terms";
 
 export const metadata = {
   title: "Terms of Use | i77pass.com",
@@ -20,7 +21,7 @@ export default function TermsPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 md:px-6 pb-16">
       <h1 className="text-display-lg-mobile md:text-display-lg text-on-surface pt-6">Terms of Use</h1>
-      <p className="text-body-md text-secondary mt-2">Last Updated: December 2, 2026</p>
+      <p className="text-body-md text-secondary mt-2">Last Updated: December 8, 2026</p>
 
       <p className="text-body-md text-secondary leading-relaxed mt-6">
         These terms are short on purpose. The one that matters most for a conditions site is in the second
@@ -32,6 +33,14 @@ export default function TermsPage() {
         .
       </p>
 
+      {LEGAL_LEAD.map((s) => (
+        <div key={s.heading}>
+          <h2 className="text-headline-md font-bold text-on-surface mt-10 mb-3">{s.heading}</h2>
+          {s.body.map((t, i) => (
+            <p key={i} className="text-body-md text-secondary leading-relaxed">{t}</p>
+          ))}
+        </div>
+      ))}
       <h2 className="text-headline-md font-bold text-on-surface mt-10 mb-3">1. Using This Site</h2>
       <p className="text-body-md text-secondary leading-relaxed">
         i77pass.com is a free road conditions site for drivers on Interstate 77 in Virginia, from the North
@@ -78,6 +87,23 @@ export default function TermsPage() {
         , which is part of these terms. These terms may be updated as the site changes; the version on this
         page is the current one, and continuing to use the site after an update means accepting it.
       </p>
+
+      {LEGAL_MIDDLE.map((s) => (
+        <div key={s.heading}>
+          <h2 className="text-headline-md font-bold text-on-surface mt-10 mb-3">{s.heading}</h2>
+          {s.body.map((t, i) => (
+            <p key={i} className="text-body-md text-secondary leading-relaxed">{t}</p>
+          ))}
+        </div>
+      ))}
+      {LEGAL_END.map((s) => (
+        <div key={s.heading}>
+          <h2 className="text-headline-md font-bold text-on-surface mt-10 mb-3">{s.heading}</h2>
+          {s.body.map((t, i) => (
+            <p key={i} className="text-body-md text-secondary leading-relaxed">{t}</p>
+          ))}
+        </div>
+      ))}
     </main>
   );
 }
