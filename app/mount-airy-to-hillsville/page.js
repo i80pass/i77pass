@@ -22,7 +22,7 @@ import { SITE, siteUrl } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "Mount Airy to Hillsville Drive: I-77 Conditions, Cameras, and Time | i77pass.com",
+  title: "Mount Airy to Hillsville on I-77: Conditions Today | i77pass.com",
   description:
     "The Mount Airy to Hillsville drive on I-77: live status for all three segments, Fancy Gap climb cameras, and weather at both ends.",
   alternates: { canonical: siteUrl("/mount-airy-to-hillsville") },

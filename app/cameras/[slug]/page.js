@@ -40,12 +40,20 @@ function cameraPlace(cam) {
   return (cam.location || "").replace(/^I-77 at /, "") || cam.location;
 }
 
+// SEO sprint D (Dec 10, 2026): titles named only a milepost ("Milepost 13.2,
+// Northbound Webcam on I-77"), while drivers search by town. The registry's
+// nearest town (every camera is within 3.3 miles of it) now closes the title.
+function cameraTitle(cam) {
+  const near = cam.nearestTown && cam.nearestTownMiles != null && cam.nearestTownMiles <= 5 ? ` near ${cam.nearestTown}` : "";
+  return `${cameraPlace(cam)} Webcam on I-77${near} | i77pass.com`;
+}
+
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const cam = getCamera(slug);
   if (!cam) return {};
-  const title = `${cameraPlace(cam)} Webcam on I-77 | i77pass.com`;
-  const description = `${cam.location} webcam on Interstate 77${cam.nearestMilepostMarker != null ? ` near milepost marker ${cam.nearestMilepostMarker}` : ""}, ${cam.segmentName} segment. Live VDOT still from 511 Virginia, with the segment's current status.`;
+  const title = cameraTitle(cam);
+  const description = `${cam.location} webcam${cam.nearestTown ? ` near ${cam.nearestTown}` : ""}, ${cam.segmentName}. Live VDOT still via 511 Virginia with the segment's status.`;
   return {
     title,
     description,
@@ -78,7 +86,7 @@ export default async function CameraPage({ params }) {
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: `/cameras/${cam.slug}`, title: `${cameraPlace(cam)} Webcam on I-77 | i77pass.com`, description: cam.caption, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: `/cameras/${cam.slug}`, title: cameraTitle(cam), description: cam.caption, dateModified: corridor.fetchedAt.toISOString() }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Cameras", path: "/cameras" },

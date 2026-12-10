@@ -13,7 +13,7 @@ import { LEGAL_LEAD, LEGAL_MIDDLE, LEGAL_END } from "@/lib/legal-terms";
 export const metadata = {
   title: "Terms of Use | i77pass.com",
   description:
-    "Terms of use for i77pass.com: I-77 conditions data comes from VDOT via 511 Virginia and is provided as is with no guarantee, posted signs and officers always govern, and the site is not an official source.",
+    "Terms of use for i77pass.com: VDOT data via 511 Virginia is provided as is, posted signs and officers always govern, and this is not an official source.",
   alternates: { canonical: siteUrl("/terms") },
 };
 

@@ -31,7 +31,7 @@ export async function generateMetadata({ params }) {
   const town = getTown(slug);
   if (!town) return {};
   const title = `${town.name} Weather and I-77 Conditions | i77pass.com`;
-  const description = `National Weather Service forecast for ${town.name}: current conditions, hourly forecast, and 7 day outlook, with the live I-77 status for the ${getSegment(town.segmentSlug)?.name} segment.`;
+  const description = `National Weather Service forecast for ${town.name}: now, hourly and 7 days, with live I-77 status for ${getSegment(town.segmentSlug)?.name}.`;
   return {
     title,
     description,

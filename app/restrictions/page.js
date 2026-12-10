@@ -23,9 +23,9 @@ import { siteUrl } from "@/lib/site-config";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
-  title: "I-77 Restrictions and Winter Traction: Fancy Gap, Virginia | i77pass.com",
+  title: "I-77 Restrictions and Winter Traction at Fancy Gap | i77pass.com",
   description:
-    "How restrictions work on I-77 over Fancy Gap: what VDOT posts through 511 Virginia, from fog and wind advisories to winter traction and truck rules, explained plainly.",
+    "How restrictions work on I-77 over Fancy Gap: what VDOT posts through 511 Virginia, from fog and wind advisories to winter traction and truck rules.",
   alternates: { canonical: siteUrl("/restrictions") },
   openGraph: { title: "I-77 Restrictions and Winter Traction | i77pass.com", description: "How restrictions work on I-77 over Fancy Gap: posted restrictions and advisories from VDOT via 511 Virginia.", images: ["/og-image.png"] },
 };

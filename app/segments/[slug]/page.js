@@ -56,7 +56,7 @@ export async function generateMetadata({ params }) {
   const seg = getSegment(slug);
   if (!seg) return {};
   const title = pageTitle(seg);
-  const description = `Is I-77 open between ${seg.name}? Live conditions, closures, restrictions, and webcams for Interstate 77, Virginia mileposts ${seg.mpFrom} to ${seg.mpTo}, from VDOT via 511 Virginia.`;
+  const description = `Live I-77 conditions, closures, restrictions and webcams, ${seg.name}, Virginia mileposts ${seg.mpFrom} to ${seg.mpTo}, from VDOT via 511 Virginia.`;
   return {
     title,
     description,

@@ -11,7 +11,7 @@ export const revalidate = 60;
 export const metadata = {
   title: "About i77pass.com: I-77 Conditions from VDOT | i77pass.com",
   description:
-    "i77pass.com is an independent traveller information site for Interstate 77 over Fancy Gap, Virginia, built on VDOT data via 511 Virginia and National Weather Service forecasts, by Bright Red Design.",
+    "i77pass.com is an independent site for I-77 over Fancy Gap, Virginia, built on VDOT data via 511 Virginia and National Weather Service forecasts.",
   alternates: { canonical: siteUrl("/about") },
   openGraph: { title: "About i77pass.com", description: "What i77pass.com is, where its data comes from, and what it will not do.", images: ["/og-image.png"] },
 };
