@@ -8,6 +8,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import VerdictBar from "@/components/VerdictBar";
+import CameraStrip from "@/components/CameraStrip";
+import { camerasForSegment } from "@/lib/cameras";
 import FaqBlock from "@/components/FaqBlock";
 import JsonLd from "@/components/JsonLd";
 import { getCorridor } from "@/lib/feeds";
@@ -52,6 +54,10 @@ export default async function TownWeatherPage({ params }) {
   const town = getTown(slug);
   if (!town) notFound();
   const segMeta = getSegment(town.segmentSlug);
+  // LAYOUT.md type 9 (PARITY, Dec 9, 2026): the segment cameras sit straight
+  // under the bar, camera rule in CameraStrip (five or fewer all, else three
+  // plus SEE ALL WEBCAMS); the answer line and the forecast follow them.
+  const cameras = segMeta ? camerasForSegment(segMeta.key) : [];
   const [corridor, weather] = await Promise.all([getCorridor(), getTownWeather(town)]);
   const seg = corridor.segments[segMeta.key];
   const others = TOWNS.filter((t) => t.slug !== town.slug);
@@ -79,6 +85,11 @@ export default async function TownWeatherPage({ params }) {
       <div className="mt-4">
         <VerdictBar seg={seg} fetchedAt={corridor.fetchedAt} label={`${segMeta.name} current status`} />
       </div>
+      <CameraStrip
+        cameras={cameras}
+        heading={`I-77 webcams, ${segMeta.name}`}
+        seeAllHref={"/cameras"}
+      />
       <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-5">
         {weather?.current
           ? `Right now in ${town.name} it is ${Math.round(weather.current.tempF)}°F and ${weather.current.shortForecast.toLowerCase()}, with the live I-77 status for the ${segMeta.name} segment in the banner above.`
