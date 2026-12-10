@@ -7,6 +7,8 @@ import Link from "next/link";
 import VerdictBar from "@/components/VerdictBar";
 import SegmentRow from "@/components/SegmentRow";
 import CameraStrip from "@/components/CameraStrip";
+import CameraTour from "@/components/CameraTour";
+import { cameraSrc } from "@/components/CameraCard";
 import WeatherStrip from "@/components/WeatherStrip";
 import FaqBlock from "@/components/FaqBlock";
 import StormAlerts from "@/components/StormAlerts";
@@ -77,6 +79,15 @@ export default async function RoutePage() {
       a: "The Parkway crosses I-77 at Fancy Gap, near Parkway milepost 199.5, reached from Exit 8. It is a beautiful connection and a slow one: Parkway speeds are mostly 45 mph and it closes its own sections in winter weather. Do not treat it as an interstate detour.",
     },
   ];
+
+  const tourCameras = [...new Map(SEGMENTS.flatMap((m) => camerasForSegment(m.key)).map((c) => [c.registryId ?? c.slug, c])).entries()].map(([key, c]) => ({
+    key,
+    location: c.location,
+    nearestMilepostMarker: c.nearestMilepostMarker,
+    elevationFt: c.elevationFt,
+    imageUrl: c.imageUrl,
+    still: cameraSrc(c),
+  }));
 
   return (
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
@@ -149,6 +160,11 @@ export default async function RoutePage() {
           </div>
         );
       })}
+
+      {/* Camera Tour like the i80pass homepage: every camera in the
+          segment camera blocks above, in driving order, deduplicated; the
+          still is the grid's own URL. */}
+      <CameraTour cameras={tourCameras} />
 
       <AdSlot slot="belowCameras" />
 

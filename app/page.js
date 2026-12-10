@@ -18,6 +18,8 @@ import Link from "next/link";
 import VerdictBar from "@/components/VerdictBar";
 import SegmentRow from "@/components/SegmentRow";
 import CameraStrip from "@/components/CameraStrip";
+import CameraTour from "@/components/CameraTour";
+import { cameraSrc } from "@/components/CameraCard";
 import RoadConditionsCheck from "@/components/RoadConditionsCheck";
 import WeatherBlock from "@/components/WeatherBlock";
 import FaqBlock from "@/components/FaqBlock";
@@ -60,6 +62,14 @@ export default async function HomePage() {
   const combined = { ...corridor.combined, name: "North Carolina Line to Hillsville", statusLine: corridor.combined.statusWord === "STATUS UNAVAILABLE" ? segments[0].statusLine : `Interstate 77, North Carolina line to Hillsville: ${corridor.combined.statusWord.toLowerCase()} based on the worst segment right now.` };
   const sentence = corridorStatusSentence(corridor, segments);
   const climbCameras = camerasForSegment(2);
+  const tourCameras = [...new Map(climbCameras.map((c) => [c.registryId ?? c.slug, c])).entries()].map(([key, c]) => ({
+    key,
+    location: c.location,
+    nearestMilepostMarker: c.nearestMilepostMarker,
+    elevationFt: c.elevationFt,
+    imageUrl: c.imageUrl,
+    still: cameraSrc(c),
+  }));
   const dirLine = directionSummary(corridor);
   const camGroups = camerasByDirection(CAMERAS);
 
@@ -119,6 +129,9 @@ export default async function HomePage() {
         seeAllHref="/cameras"
         emptyText="No cameras are listed for this part of the corridor yet. The verdict above comes from the VDOT event feed and does not depend on the cameras."
       />
+      {/* Camera Tour like i80pass: every homepage camera in driving
+          order, deduplicated; the still is the grid's own URL. */}
+      <CameraTour cameras={tourCameras} />
 
       {/* Ad slot 1 of 2: below the webcams. Renders nothing until
           AdSense is activated (the AdSlot gate). */}

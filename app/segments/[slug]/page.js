@@ -15,6 +15,8 @@ import VerdictBar from "@/components/VerdictBar";
 import SegmentRow from "@/components/SegmentRow";
 import EventsList from "@/components/EventsList";
 import CameraStrip from "@/components/CameraStrip";
+import CameraTour from "@/components/CameraTour";
+import { cameraSrc } from "@/components/CameraCard";
 import RoadConditionsCheck from "@/components/RoadConditionsCheck";
 import WeatherBlock from "@/components/WeatherBlock";
 import FaqBlock from "@/components/FaqBlock";
@@ -106,6 +108,15 @@ export default async function SegmentPage({ params }) {
   ];
   const [midLat, midLon] = MIDPOINTS[meta.key] || [35.85, -83.0];
 
+  const tourCameras = [...new Map(cameras.map((c) => [c.registryId ?? c.slug, c])).entries()].map(([key, c]) => ({
+    key,
+    location: c.location,
+    nearestMilepostMarker: c.nearestMilepostMarker,
+    elevationFt: c.elevationFt,
+    imageUrl: c.imageUrl,
+    still: cameraSrc(c),
+  }));
+
   return (
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
@@ -139,6 +150,10 @@ export default async function SegmentPage({ params }) {
         seeAllHref="/cameras"
         emptyText="No cameras are listed on this segment yet. The camera inventory for this corridor is pulled from the 511 Virginia registry. This page will never dress up another segment's camera as one of its own."
       />
+      {/* Camera Tour like the i80pass homepage: every camera in the
+          camera block above, in driving order, deduplicated; the still is
+          the grid's own URL. */}
+      <CameraTour cameras={tourCameras} />
 
       <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-10">{sentence}</p>
       <p className="text-body-md text-secondary leading-relaxed mt-3">{meta.intro}</p>

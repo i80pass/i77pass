@@ -10,6 +10,8 @@ import VerdictBar from "@/components/VerdictBar";
 import SegmentRow from "@/components/SegmentRow";
 import EventsList from "@/components/EventsList";
 import CameraStrip from "@/components/CameraStrip";
+import CameraTour from "@/components/CameraTour";
+import { cameraSrc } from "@/components/CameraCard";
 import WeatherStrip from "@/components/WeatherStrip";
 import FaqBlock from "@/components/FaqBlock";
 import StormAlerts from "@/components/StormAlerts";
@@ -144,6 +146,15 @@ export default async function FancyGapPage() {
     },
   ];
 
+  const tourCameras = [...new Map(climbCameras.map((c) => [c.registryId ?? c.slug, c])).entries()].map(([key, c]) => ({
+    key,
+    location: c.location,
+    nearestMilepostMarker: c.nearestMilepostMarker,
+    elevationFt: c.elevationFt,
+    imageUrl: c.imageUrl,
+    still: cameraSrc(c),
+  }));
+
   return (
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
@@ -172,6 +183,11 @@ export default async function FancyGapPage() {
         seeAllHref="/cameras"
         emptyText="No cameras are listed for the climb yet. The verdict above comes from the VDOT event feed and does not depend on the cameras."
       />
+
+      {/* Camera Tour like the i80pass homepage: every camera in the
+          camera block above, in driving order, deduplicated; the still is
+          the grid's own URL. */}
+      <CameraTour cameras={tourCameras} />
 
       <AdSlot slot="belowCameras" />
 
