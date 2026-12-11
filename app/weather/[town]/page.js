@@ -1,3 +1,8 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live road status read. The Check current conditions card takes the
+// status banner's place; the forecast stays. Saved and revalidated
+// every 30 minutes. Notes below describe the original build.
+//
 // Town weather page: National Weather Service forecast for the
 // town, an hourly strip, a 7 day list, the nearest segment's live
 // status banner, and a genuinely local paragraph written for that
@@ -7,19 +12,18 @@
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import VerdictBar from "@/components/VerdictBar";
+import CheckConditions from "@/components/CheckConditions";
 import CameraStrip from "@/components/CameraStrip";
 import { camerasForSegment } from "@/lib/cameras";
 import FaqBlock from "@/components/FaqBlock";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
 import { getTownWeather } from "@/lib/weather";
 import { TOWNS, getTown } from "@/lib/towns";
 import { getSegment } from "@/lib/segments";
 import { webPageSchema, faqSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
 import { siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -58,8 +62,7 @@ export default async function TownWeatherPage({ params }) {
   // under the bar, camera rule in CameraStrip (five or fewer all, else three
   // plus SEE ALL WEBCAMS); the answer line and the forecast follow them.
   const cameras = segMeta ? camerasForSegment(segMeta.key) : [];
-  const [corridor, weather] = await Promise.all([getCorridor(), getTownWeather(town)]);
-  const seg = corridor.segments[segMeta.key];
+  const weather = await getTownWeather(town);
   const others = TOWNS.filter((t) => t.slug !== town.slug);
 
   return (
@@ -83,7 +86,7 @@ export default async function TownWeatherPage({ params }) {
       </p>
 
       <div className="mt-4">
-        <VerdictBar seg={seg} fetchedAt={corridor.fetchedAt} label={`${segMeta.name} current status`} />
+        <CheckConditions road={segMeta.roadName} />
       </div>
       <CameraStrip
         cameras={cameras}
@@ -92,8 +95,8 @@ export default async function TownWeatherPage({ params }) {
       />
       <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-5">
         {weather?.current
-          ? `Right now in ${town.name} it is ${Math.round(weather.current.tempF)}°F and ${weather.current.shortForecast.toLowerCase()}, with the live I-77 status for the ${segMeta.name} segment in the banner above.`
-          : `The National Weather Service forecast for ${town.name} is unavailable right now. The live I-77 status for the ${segMeta.name} segment is in the banner above.`}
+          ? `The latest National Weather Service reading for ${town.name} is ${Math.round(weather.current.tempF)}°F and ${weather.current.shortForecast.toLowerCase()}. For I-77 road conditions on the ${segMeta.name} segment, check the official report linked above.`
+          : `The National Weather Service forecast for ${town.name} is unavailable on this read. For I-77 road conditions on the ${segMeta.name} segment, check the official report linked above.`}
       </p>
 
       {weather ? (
@@ -155,8 +158,8 @@ export default async function TownWeatherPage({ params }) {
         <section aria-label="Forecast unavailable" className="mt-8">
           <p className="text-body-md text-secondary leading-relaxed rounded-2xl border border-outline-variant/40 bg-white p-5">
             The National Weather Service forecast for {town.name} did not answer on this read. No forecast is
-            shown rather than a stale or invented one. The segment status above is live, and the forecast block
-            returns on the next refresh.
+            shown rather than a stale or invented one. For road conditions, check 511 Virginia, linked above;
+            the forecast block returns on the next refresh.
           </p>
         </section>
       )}
@@ -190,7 +193,7 @@ export default async function TownWeatherPage({ params }) {
 
       <FaqBlock faqs={town.faqs} />
 
-      <p className="text-xs text-secondary mt-10">Forecasts: National Weather Service. Road status: VDOT via 511 Virginia.</p>
+      <p className="text-xs text-secondary mt-10">Forecasts: National Weather Service. Road conditions: check 511 Virginia, VDOT&apos;s official report.</p>
     </main>
   );
 }

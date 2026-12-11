@@ -17,10 +17,12 @@ function check(name, ok, detail) {
 const src = readFileSync(join(root, "app", "weather", "[town]", "page.js"), "utf8");
 const body = src.slice(src.indexOf("return ("));
 const at = (re) => { const m = body.match(re); return m ? m.index : -1; };
-const h1 = at(/<h1[\s>]/), bar = at(/<VerdictBar/), cam = at(/<CameraStrip/);
+// Dormant mode (Tracy, Dec 11, 2026): the Check current conditions card
+// takes the status bar's place.
+const h1 = at(/<h1[\s>]/), bar = at(/<CheckConditions/), cam = at(/<CameraStrip/);
 const answer = at(/className="answer-first/), current = at(/aria-label="Current conditions"/);
 const hourly = at(/aria-label="Hourly forecast"/), days = at(/aria-label="7 day forecast"/);
-check("one verdict bar", body.split("<VerdictBar").length - 1 === 1, "count");
+check("one conditions card", body.split("<CheckConditions").length - 1 === 1, "count");
 check("bar after H1", h1 > -1 && bar > h1, `h1 ${h1}, bar ${bar}`);
 check("cameras after bar", cam > bar, `bar ${bar}, cameras ${cam}`);
 const between = body.slice(body.indexOf("/>", bar) + 2, cam);

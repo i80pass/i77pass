@@ -1,3 +1,8 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live status read. The Check current conditions card takes the status
+// bar's place. Saved and revalidated every 30 minutes. Notes below
+// describe the original build.
+//
 // Cameras index for the whole site, in the master's layout:
 // H1, the speakable live status line, one grid of every camera
 // on the corridor in driving order, and the "Which camera
@@ -8,17 +13,14 @@
 // snapshot, refreshed by script from the live registry.
 
 import CameraCard from "@/components/CameraCard";
-import VerdictBar from "@/components/VerdictBar";
+import CheckConditions from "@/components/CheckConditions";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
-import { SEGMENTS } from "@/lib/segments";
 import { CAMERAS, CAMERA_COUNT } from "@/lib/cameras";
-import { corridorStatusSentence } from "@/lib/verdict";
 import { webPageSchema, cameraListSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 
 export const metadata = {
   title: "I-77 Cameras and Webcams Live: Fancy Gap, Virginia | i77pass.com",
@@ -35,17 +37,13 @@ const CAMERA_GROUPS = [1, 2, 3].map((n) => {
   return cams.length ? { n, name: cams[0].segmentName, from: cams[0].milepost, to: cams[cams.length - 1].milepost, cams } : null;
 }).filter(Boolean);
 
-export default async function CamerasIndexPage() {
-  const corridor = await getCorridor();
-  const segments = SEGMENTS.map((s) => corridor.segments[s.key]);
-  const sentence = corridorStatusSentence(corridor, segments);
-  const combined = { ...corridor.combined, name: "North Carolina Line to Hillsville", statusLine: corridor.combined.statusWord === "STATUS UNAVAILABLE" ? segments[0].statusLine : `Interstate 77, North Carolina line to Hillsville: ${corridor.combined.statusWord.toLowerCase()} based on the worst segment right now.` };
+export default function CamerasIndexPage() {
 
   return (
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: "/cameras", title: metadata.title, description: metadata.description, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: "/cameras", title: metadata.title, description: metadata.description }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Cameras", path: "/cameras" },
@@ -56,7 +54,7 @@ export default async function CamerasIndexPage() {
       <h1 className="text-display-lg-mobile md:text-display-lg text-on-surface pt-6 mb-4">
         I-77 Fancy Gap Cameras
       </h1>
-      <VerdictBar seg={combined} fetchedAt={corridor.fetchedAt} label="Interstate 77 current status" />
+      <CheckConditions road="I-77 over Fancy Gap" />
 
       {CAMERA_GROUPS.map((g) => (
         <section key={g.n} aria-label={`${g.name} cameras`} className="mt-6">
@@ -73,13 +71,12 @@ export default async function CamerasIndexPage() {
 
       <AdSlot slot="belowCameras" />
 
-      <p className="text-body-md text-secondary leading-relaxed mt-8">{sentence}</p>
-      <p className="text-body-md text-secondary leading-relaxed mt-2">
+      <p className="text-body-md text-secondary leading-relaxed mt-8">
         Every VDOT camera on I-77 over Fancy Gap, in driving order from the North Carolina line: the
         state line cameras first, then the climb, where the cameras sit closest together, then the plateau
         run to Hillsville.{" "}
         {CAMERA_COUNT ? `${CAMERA_COUNT} cameras in all. ` : ""}Tap any camera for its own page, with what
-        the view shows and the segment's current status.
+        the view shows and the facts about where it stands.
       </p>
 
       <section aria-label="Which camera should I check first?" className="mt-12">
@@ -95,14 +92,13 @@ export default async function CamerasIndexPage() {
             Then read the climb as a sequence. The cameras at mileposts 4.9 to 6.6 show the grade steepening
             and the truck traffic sorting itself out; the state line cameras at mileposts 0.1 to 4.3 show
             what you are leaving; the plateau cameras from milepost 9.7 to 15 show the run into Hillsville.
-            A still is enough to judge traffic and, above all, visibility, and each camera page carries its
-            segment's live verdict beside the picture, because the verdict comes from the VDOT event feed,
-            not from the images.
+            A still is enough to judge traffic and, above all, visibility. Whether the road is open is
+            VDOT's call, posted on 511 Virginia, and a picture alone cannot tell you that.
           </p>
           <p className="text-body-md text-secondary leading-relaxed">
             The stills are VDOT images served live from the agency feed on every view and credited to VDOT.
             This site hot links them and never stores or rehosts camera image files. Check the time on a
-            frame: if a summit camera looks stale, go by the verdict, not the picture.
+            frame: if a summit camera looks stale, go by 511 Virginia, not the picture.
           </p>
         </div>
       </section>

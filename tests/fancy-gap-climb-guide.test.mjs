@@ -25,7 +25,9 @@ if (mod) {
   const text = [...g.sections.flatMap((s) => [s.h, ...s.paras]), ...g.faqs.flatMap((q) => [q.q, q.a])].join(" ");
   check("southbound top read names 7.5 and 8.7", /highest southbound side camera on the climb is at milepost 6\.2/.test(text) && /mileposts 7\.5 and 8\.7/.test(text));
   check("rise computed from segment records", /a rise of about 1,400 feet/.test(text));
-  check("fail closed sentence", /STATUS UNAVAILABLE instead of open/.test(text));
+  // Dormant mode (Tracy, Dec 11, 2026): the page shows no status bar, so the
+  // fail closed sentence now tells the driver to treat a missing report as unknown.
+  check("fail closed sentence", /treat the road as unknown, not open/.test(text) && !/STATUS UNAVAILABLE/.test(text));
   const words = text.split(/\s+/).filter(Boolean);
   const distinct = new Set(words.map((w) => w.toLowerCase().replace(/[^a-z0-9.,]/g, "")));
   check("at least 300 new words", words.length >= 300, String(words.length));

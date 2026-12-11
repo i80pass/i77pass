@@ -6,7 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { webPageSchema, breadcrumbSchema, organizationSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
-export const revalidate = 60;
+export const revalidate = 1800;
 
 export const metadata = {
   title: "About i77pass.com: I-77 Conditions from VDOT | i77pass.com",
@@ -36,25 +36,26 @@ export default function AboutPage() {
           i77pass.com exists for one climb: Interstate 77 from the North Carolina line to Hillsville, Virginia,
           15 miles whose middle is the Fancy Gap ascent of the Blue Ridge, the climb up the
           escarpment face, where fog forms at road level. The site splits that drive into three segments
-          at the places the drive genuinely changes, and it reads every segment live from the source the state
-          itself uses: VDOT, published through 511 Virginia.
+          at the places the drive genuinely changes. Since December 11, 2026, it no longer shows a live road
+          status: for whether the road is open, it sends you to the source the state itself uses, VDOT,
+          published through 511 Virginia.
         </p>
         <h2 className="text-headline-sm text-on-surface">Where the data comes from</h2>
         <p>
-          Road conditions, closures, restrictions, and message signs come from VDOT via the published 511
-          Virginia data, the same datasets the state&apos;s own map renders. Cameras are VDOT cameras,
+          Road conditions, closures, restrictions, and message signs are VDOT&apos;s, posted on 511 Virginia,
+          and this site links there rather than repeating them. Cameras are VDOT cameras,
           inventoried from the 511 Virginia camera registry and shown as the agency&apos;s own stills, hot
           linked and credited on every page, never stored or rehosted here. Forecasts come from the National
-          Weather Service office in Blacksburg. Elevations are published town and road figures. When the feed
-          has nothing to say, the page says that, in words, rather than filling the space with a guess.
+          Weather Service office in Blacksburg. Elevations are published town and road figures. Our own log of
+          what the VDOT feed showed is kept as a dated history that ends on December 11, 2026.
         </p>
         <h2 className="text-headline-sm text-on-surface">What this site will not do</h2>
         <p>
           It will not invent a status. It will not invent chain control tiers, or copy a western system onto a road where
           VDOT posts restrictions, advisories, and variable speed limits instead.
           It will not claim a camera exists where none is registered. And it will not hide its limits behind a
-          green light. An honest STATUS UNAVAILABLE is worth more to a driver starting up a fogged grade than a
-          confident, wrong OPEN.
+          green light: it shows no road status of its own, so it can never show the road open when VDOT has
+          it closed.
         </p>
         <h2 className="text-headline-sm text-on-surface">Who runs it</h2>
         <p>
@@ -64,7 +65,7 @@ export default function AboutPage() {
           listed at the bottom of every page. It is not affiliated with VDOT or 511 Virginia. For road
           emergencies, call 911. For the official word,{" "}
           <a href="https://511.vdot.virginia.gov/" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold hover:underline">511 Virginia</a>{" "}
-          is the source this site reads, and it should be yours too when the two ever disagree.
+          is the source to check before every drive.
         </p>
         <p>
           Corrections and questions:{" "}

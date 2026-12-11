@@ -17,19 +17,20 @@ const body = src.slice(src.lastIndexOf("return (\n    <"));
 const at = (re) => { const m = body.match(re); return m ? m.index : -1; };
 const lastAt = (re) => { let i = -1; for (const m of body.matchAll(re)) i = m.index; return i; };
 const h1 = at(/<h1[\s>]/);
-const verdict = at(/<VerdictBar\b/);
+// Dormant mode (Tracy, Dec 11, 2026): the Check current conditions card
+// takes the verdict bar's place and the storm alert signup is gone.
+const verdict = at(/<CheckConditions\b/);
 const firstCam = at(/<CameraStrip\b/);
 const lastCam = lastAt(/<CameraStrip\b/g);
 const tours = body.split("<CameraTour").length - 1;
 const tour = at(/<CameraTour\b/);
 const ad = at(/<AdSlot slot="belowCameras"/);
-const storm = at(/<StormAlerts\b/);
-check("H1 before the verdict bar", h1 > -1 && verdict > h1, `h1 ${h1}, verdict ${verdict}`);
-check("verdict bar before the first camera strip", verdict > -1 && firstCam > verdict, `verdict ${verdict}, camera ${firstCam}`);
+check("H1 before the conditions card", h1 > -1 && verdict > h1, `h1 ${h1}, verdict ${verdict}`);
+check("conditions card before the first camera strip", verdict > -1 && firstCam > verdict, `verdict ${verdict}, camera ${firstCam}`);
 check("exactly one CameraTour", tours === 1, `count ${tours}`);
 check("CameraTour after the last camera strip", tour > -1 && tour > lastCam, `tour ${tour}, last camera ${lastCam}`);
 check("CameraTour before the belowCameras ad", tour > -1 && ad > tour, `tour ${tour}, ad ${ad}`);
-check("StormAlerts after the belowCameras ad", ad > -1 && storm > ad, `ad ${ad}, storm ${storm}`);
+check("no storm alert signup (dormant)", !/<StormAlerts\b/.test(body), "StormAlerts still rendered");
 const compPath = join(root, "components", "CameraTour.js");
 const comp = existsSync(compPath) ? readFileSync(compPath, "utf8") : "";
 check("components/CameraTour.js exists", comp.length > 0, "missing");

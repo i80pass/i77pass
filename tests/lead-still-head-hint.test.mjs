@@ -26,7 +26,8 @@ check("/i-77 layout hints CAMERAS[0], the strip's first card", /hintLeadStill\(C
 check("/i-77 layout awaits nothing and renders only its children", !/async|await/.test(layout) && /return children;\s*\}\s*$/.test(layout));
 const i77 = strip(read("app/i-77/page.js"));
 check("/i-77 strip still leads with CAMERAS and priorityFirst", /<CameraStrip\s+cameras=\{CAMERAS\}\s+priorityFirst/.test(i77));
-check("/i-77 verdict bar still above the cameras", i77.indexOf("<VerdictBar") > 0 && i77.indexOf("<CameraStrip") > i77.indexOf("<VerdictBar"));
+// Dormant mode (Tracy, Dec 11, 2026): the conditions card replaced the verdict bar.
+check("/i-77 conditions card still above the cameras", i77.indexOf("<CheckConditions") > 0 && i77.indexOf("<CameraStrip") > i77.indexOf("<CheckConditions"));
 
 const home = strip(read("app/page.js"));
 const body = home.slice(home.indexOf("export default async function HomePage"));

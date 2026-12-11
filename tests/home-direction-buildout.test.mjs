@@ -17,9 +17,11 @@ const dash = /[\u2013\u2014]/;
 const libPath = join(root, "lib/home-direction.js");
 check("lib/home-direction.js exists", existsSync(libPath));
 const page = readFileSync(join(root, "app/page.js"), "utf8");
-check("homepage renders the direction section", page.includes("which side is moving") && page.includes("{dirLine}"));
+// Dormant mode (Tracy, Dec 11, 2026): the homepage no longer renders the
+// live direction line; the camera lists and the FAQs stay.
+check("homepage renders the direction section", page.includes("the cameras for each side") && !page.includes("{dirLine}"));
 check("homepage renders both camera lists", page.includes("camGroups.north.map") && page.includes("camGroups.south.map"));
-check("homepage FAQs include the direction FAQs", page.includes("...directionFaqs(dirLine, camGroups)"));
+check("homepage FAQs include the direction FAQs", page.includes("...directionFaqs(camGroups)"));
 check("no dash characters on the page", !dash.test(page));
 check("removed claims stay out", !/2,506|no chain controls|does not require chains anywhere/i.test(page));
 
@@ -46,7 +48,8 @@ if (existsSync(libPath)) {
     { direction: "", isFullClosure: false },
   ] } });
   check("counts each side and closures", /3 events/.test(mixed) && /2 southbound, 1 of them a closure/.test(mixed) && /1 with no direction named/.test(mixed) && !/northbound/.test(mixed), mixed);
-  const faqs = m.directionFaqs(mixed, g);
+  const faqs = m.directionFaqs(g);
+  check("side FAQ sends the driver to 511 Virginia", /check 511 Virginia/i.test(faqs[0].a) && !/STATUS UNAVAILABLE/.test(faqs[0].a), faqs[0].a);
   check("camera FAQ counts match the registry", faqs[1].a.includes(`${g.north.length} cameras labelled Northbound`) && faqs[1].a.includes(`${g.south.length} labelled Southbound`));
   check("video FAQ count matches cameras with a stream", faqs[3].a.includes(`${cams.filter((c) => c.videoUrl).length} cameras`));
   const segs = readFileSync(join(root, "lib/segments.js"), "utf8");

@@ -106,7 +106,7 @@ async function main() {
     c.caption = `${c.name} webcam on Interstate 77, near milepost marker ${mpLabel}, ${c.segmentName} segment. Still image from VDOT via 511 Virginia.`;
     const about1 = `The ${c.name} camera is camera ${i + 1} of ${n} on this corridor's registry snapshot, standing on the ${c.segmentName} segment of Interstate 77, near milepost marker ${mpLabel}. The nearest town is ${c.nearestTown}, about ${c.nearestTownMiles} miles away by milepost. The still above is published by the Virginia Department of Transportation through 511 Virginia and is served live from the agency feed on every view; this site hot links it with credit and never stores or rehosts camera image files.`;
     const about2 = c.imageUrl
-      ? "Read this frame together with the segment status banner on this page. On this mountain the camera is the fog report: if the frame is white or grey, visibility on the climb is gone at this milepost whatever the forecast said. The banner carries the segment's live verdict from the state event feed, which is the word on closures and restrictions."
+      ? "Read this frame together with the official report on 511 Virginia, linked at the top of this page. On this mountain the camera is the fog report: if the frame is white or grey, visibility on the climb is gone at this milepost whatever the forecast said. 511 Virginia carries VDOT's own word on closures and restrictions."
       : "The agency feed currently lists this camera's image as unavailable, so this page shows the camera by name with an unavailable notice instead of a frame. The feed restores the image address when the camera streams again, and this snapshot picks it up on the next refresh. The segment status banner on this page carries the live verdict from the state event feed in the meantime.";
     c.about = [about1, about2];
     const neigh = prev && next
@@ -116,7 +116,7 @@ async function main() {
         : `This is the northernmost camera in the snapshot. South (toward the North Carolina line) is the ${prev.name} camera, linked at the bottom of this page.`;
     c.faqs = [
       { q: `What does the ${c.name} camera show?`, a: `The current VDOT via 511 Virginia still at ${c.name} on Interstate 77, on the ${c.segmentName} segment near milepost marker ${mpLabel}. Most corridor cameras also stream live video on 511 Virginia; this page carries the still, refreshed by the agency.` },
-      { q: "Is this camera image live?", a: "It is the agency's current published still, served from the agency feed on every view. Refresh timing is the agency's; on Fancy Gap, read the frame for fog first, then read the segment verdict, which comes from the live event feed." },
+      { q: "Is this camera image live?", a: "It is the agency's current published still, served from the agency feed on every view. Refresh timing is the agency's; on Fancy Gap, read the frame for fog first, then check 511 Virginia for closures and restrictions." },
       { q: "Where are the cameras on either side of this one?", a: neigh },
     ];
   });

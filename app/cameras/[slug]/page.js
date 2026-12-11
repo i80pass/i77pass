@@ -1,3 +1,8 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live status read. The Check current conditions card takes the status
+// banner's place; the still and the camera facts stay. Saved and
+// revalidated every 30 minutes. Notes below describe the original build.
+//
 // One page per camera, generated from the bundled camera
 // registry snapshot (lib/cameras.json): the live still, its
 // segment's live status banner, the camera's real facts (nearest
@@ -13,19 +18,17 @@
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import VerdictBar from "@/components/VerdictBar";
+import CheckConditions from "@/components/CheckConditions";
 import { cameraSrc } from "@/components/CameraCard";
 import CamImg from "@/components/CamImg";
 import FaqBlock from "@/components/FaqBlock";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
 import { CAMERAS, getCamera } from "@/lib/cameras";
 import { getSegment } from "@/lib/segments";
-import { liveStatusSentence } from "@/lib/verdict";
 import { webPageSchema, faqSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -67,10 +70,7 @@ export default async function CameraPage({ params }) {
   const cam = getCamera(slug);
   if (!cam) notFound();
   const segMeta = getSegment(cam.segmentSlug);
-  const corridor = await getCorridor();
-  const seg = corridor.segments[cam.segment];
-  const sentence = liveStatusSentence(seg);
-  const faqs = (cam.faqs || []).map((f, i) => (i === 0 ? { q: f.q, a: `${sentence} ${f.a}` } : f));
+  const faqs = cam.faqs || [];
   const mapUrl = `https://www.google.com/maps?q=${cam.latitude},${cam.longitude}`;
   const credit = "VDOT via 511 Virginia";
 
@@ -86,7 +86,7 @@ export default async function CameraPage({ params }) {
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: `/cameras/${cam.slug}`, title: cameraTitle(cam), description: cam.caption, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: `/cameras/${cam.slug}`, title: cameraTitle(cam), description: cam.caption }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Cameras", path: "/cameras" },
@@ -113,7 +113,7 @@ export default async function CameraPage({ params }) {
         {cameraPlace(cam)} Webcam on I-77
       </h1>
       <div className="mt-4">
-        <VerdictBar seg={seg} fetchedAt={corridor.fetchedAt} label={`${cam.segmentName} current status`} />
+        <CheckConditions road={segMeta ? segMeta.roadName : "I-77"} />
       </div>
 
       <figure className="mt-6 rounded-2xl overflow-hidden border border-outline-variant/40 bg-white shadow-sm">
@@ -135,8 +135,6 @@ export default async function CameraPage({ params }) {
         )}
         <figcaption className="px-4 py-3 text-sm text-secondary">{cam.caption}</figcaption>
       </figure>
-
-      <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-6">{sentence}</p>
 
       <section aria-label="Camera facts" className="mt-8">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
@@ -162,7 +160,7 @@ export default async function CameraPage({ params }) {
           <p key={i} className="text-body-md text-secondary leading-relaxed">{p}</p>
         ))}
         <p className="text-body-md text-secondary leading-relaxed">
-          Full conditions for this part of the interstate are on the{" "}
+          More on this part of the interstate is on the{" "}
           <Link href={`/segments/${cam.segmentSlug}`} className="text-primary font-semibold hover:underline">
             {cam.segmentName} segment page
           </Link>

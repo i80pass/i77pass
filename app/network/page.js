@@ -21,8 +21,7 @@ export default function NetworkPage() {
       <div className="text-[15px] leading-relaxed text-slate-700">
         <p className="mb-4">
           {THIS_SITE} is one of {NETWORK.length} road status sites from the same publisher. Each covers its own
-          roads with the same rules: live agency data, the time of each report, and STATUS UNAVAILABLE when the
-          data cannot be trusted. For this road, stay on the{" "}
+          roads. For this road, stay on the{" "}
           <Link href="/" className="font-semibold text-blue-700 underline">{THIS_SITE} homepage</Link>.
         </p>
         <ul className="space-y-2.5">

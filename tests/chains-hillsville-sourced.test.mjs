@@ -12,7 +12,9 @@ const check = (n, ok, d = "") => { console.log(`${ok ? "PASS" : "FAIL"} ${n}${ok
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), "utf8").replace(/\s+/g, " ");
 const chains = read("app/chains/page.js");
 check("/chains: no statewide chain law claim", !/anywhere else in the state|no chain laws|No chain controls exist|never adopted that system|some other state's road|Virginia runs no chain control program/.test(chains), "claim present");
-check("/chains: answer points to the live VDOT list", /Check the live list on this page/.test(chains), "missing");
+// Dormant mode (Tracy, Dec 11, 2026): the live list is gone; the answer
+// points to VDOT's official report instead.
+check("/chains: answer points to the official VDOT report", /Check 511 Virginia, VDOT's official report, before you leave/.test(chains), "missing");
 check("/chains: unsourced freeze line out", !/freeze first and hold snow longest/.test(chains), "present");
 for (const p of ["lib/towns.js", "app/i-77/page.js"]) {
   check(`${p}: no unsourced Hillsville 2,506 ft copy`, !/2,506 feet|published town elevation[^s]/.test(read(p)), "present");

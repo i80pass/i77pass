@@ -12,7 +12,7 @@ import { TOWNS } from "@/lib/towns";
 
 const STATIC_ITEMS = [
   { label: "I-77 Road Conditions", description: "The full North Carolina line to Hillsville corridor", href: "/i-77", icon: "route", type: "Highway" },
-  { label: "Fancy Gap", description: "The flagship corridor page: verdict, cameras, fog, restrictions", href: "/fancy-gap", icon: "route", type: "Corridor" },
+  { label: "Fancy Gap", description: "The flagship corridor page: cameras, fog, restrictions", href: "/fancy-gap", icon: "route", type: "Corridor" },
   { label: "Mount Airy to Hillsville", description: "The full drive, segment by segment", href: "/mount-airy-to-hillsville", icon: "directions_car", type: "Route" },
   { label: "All I-77 Cameras", description: "VDOT cameras in driving order", href: "/cameras", icon: "camera_outdoor", type: "Cameras" },
   { label: "Live Feed", description: "Camera stills across the corridor", href: "/live-feed", icon: "videocam", type: "Cameras" },

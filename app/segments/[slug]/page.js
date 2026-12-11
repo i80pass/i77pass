@@ -1,3 +1,10 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live status reads. The Check current conditions card takes the
+// verdict box's place, segment rows are plain links, the live events,
+// road weather stations and road conditions report are gone, and our
+// record stays as dated history. Saved and revalidated every 30
+// minutes. Notes below describe the original build.
+//
 // One page per I-77 segment, each its own mini site in the
 // master's corridor page pattern, in the master's block order:
 // H1, the verdict box, then the segment's cameras directly
@@ -11,29 +18,24 @@
 
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import VerdictBar from "@/components/VerdictBar";
-import SegmentRow from "@/components/SegmentRow";
-import EventsList from "@/components/EventsList";
+import CheckConditions from "@/components/CheckConditions";
+import SegmentList from "@/components/SegmentList";
 import CameraStrip from "@/components/CameraStrip";
 import CameraTour from "@/components/CameraTour";
 import { cameraSrc } from "@/components/CameraCard";
-import RoadConditionsCheck from "@/components/RoadConditionsCheck";
 import WeatherBlock from "@/components/WeatherBlock";
 import FaqBlock from "@/components/FaqBlock";
-import StormAlerts from "@/components/StormAlerts";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
 import { getBlockWeather } from "@/lib/weather";
 import { SEGMENTS, getSegment } from "@/lib/segments";
 import { camerasForSegment } from "@/lib/cameras";
-import { liveStatusSentence } from "@/lib/verdict";
 import { getHistoryEntries } from "@/lib/history";
-import { segmentSpells, segmentRecordSentences, formatSpellTime } from "@/lib/segment-record";
-import { webPageSchema, faqSchema, roadConditionSchema, cameraListSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
+import { segmentSpells, segmentRecordSentences, spellLabel, spellSpan } from "@/lib/segment-record";
+import { webPageSchema, faqSchema, cameraListSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 export const dynamicParams = false;
 
 export function generateStaticParams() {
@@ -88,22 +90,17 @@ export default async function SegmentPage({ params }) {
   const meta = getSegment(slug);
   if (!meta) notFound();
 
-  const corridor = await getCorridor();
-  const seg = corridor.segments[meta.key];
-  const sentence = liveStatusSentence(seg);
   const cameras = camerasForSegment(meta.key);
   const weather = await getBlockWeather(WEATHER_POINTS);
-  const stations = corridor.stations.filter((s) => s.segmentKey === meta.key);
-  const allSegments = SEGMENTS.map((s) => corridor.segments[s.key]);
   const log = getHistoryEntries(1000);
   const spells = log.enabled ? segmentSpells(log.entries, meta.slug) : [];
   const recordLines = log.enabled ? segmentRecordSentences(log.entries, meta.name, meta.slug) : [];
   const recentSpells = spells.slice(-8).reverse();
   const recordFaq = recordLines.length
-    ? [{ q: `What does our log show for ${meta.name}?`, a: `${recordLines.join(" ")} This is history from our own hourly log of the VDOT feed, not the status right now; the bar at the top of this page carries the live answer.` }]
+    ? [{ q: `What does our log show for ${meta.name}?`, a: `${recordLines.join(" ")} This is history from our own hourly log of the VDOT feed, which ended on December 11, 2026. For current conditions, check 511 Virginia, linked at the top of this page.` }]
     : [];
   const faqs = [
-    ...meta.faqs.map((f, i) => (i === 0 ? { q: f.q, a: `${sentence} ${f.a}` } : f)),
+    ...meta.faqs,
     ...recordFaq,
   ];
   const [midLat, midLon] = MIDPOINTS[meta.key] || [35.85, -83.0];
@@ -121,8 +118,7 @@ export default async function SegmentPage({ params }) {
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: `/segments/${meta.slug}`, title: pageTitle(meta), description: meta.intro, dateModified: corridor.fetchedAt.toISOString() }),
-          roadConditionSchema({ path: `/segments/${meta.slug}`, name: `Interstate 77 Road Conditions, ${meta.name}`, seg, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: `/segments/${meta.slug}`, title: pageTitle(meta), description: meta.intro }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "I-77", path: "/i-77" },
@@ -137,7 +133,7 @@ export default async function SegmentPage({ params }) {
         {H1S[meta.slug] || `I-77 Road Conditions: ${meta.name}`}
       </h1>
       <div className="mt-4">
-        <VerdictBar seg={seg} fetchedAt={corridor.fetchedAt} />
+        <CheckConditions road={meta.roadName} />
       </div>
       <CameraStrip
         cameras={cameras}
@@ -155,28 +151,13 @@ export default async function SegmentPage({ params }) {
           the grid's own URL. */}
       <CameraTour cameras={tourCameras} />
 
-      <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-10">{sentence}</p>
-      <p className="text-body-md text-secondary leading-relaxed mt-3">{meta.intro}</p>
+      <p className="text-body-md text-secondary leading-relaxed mt-10">{meta.intro}</p>
 
       <AdSlot slot="belowCameras" />
 
-      <section aria-label="Segment status" className="mt-10">
+      <section aria-label="I-77 segments" className="mt-10">
         <h2 className="text-headline-sm text-on-surface mb-3">I-77 segment by segment</h2>
-        <div className="space-y-3">
-          {allSegments.map((s) => (
-            <SegmentRow key={s.key} seg={s} />
-          ))}
-        </div>
-        <div className="mt-4">
-          <EventsList
-            events={seg.events}
-            emptyText={
-              seg.ok
-                ? `VDOT posts no events on the ${meta.name} segment right now.`
-                : "No VDOT events can be shown right now, because the live feed for this segment is not answering. Nothing is posted here in the meantime."
-            }
-          />
-        </div>
+        <SegmentList segments={SEGMENTS} />
         <p className="text-sm text-secondary mt-3">
           Driving the whole route? See the{" "}
           <Link href="/mount-airy-to-hillsville" className="text-primary font-semibold hover:underline">Mount Airy to Hillsville route page</Link>.
@@ -191,46 +172,19 @@ export default async function SegmentPage({ params }) {
             <ul className="mt-3 space-y-2">
               {recentSpells.map((s) => (
                 <li key={s.from} className="rounded-2xl border border-outline-variant/40 bg-white p-3 text-sm text-secondary">
-                  <span className="font-bold text-on-surface">{s.status}</span>{" "}
-                  {s.until
-                    ? `from ${formatSpellTime(s.from)} until ${formatSpellTime(s.until)}`
-                    : `from ${formatSpellTime(s.from)}, still the last logged state`}
+                  <span className="font-bold text-on-surface">{spellLabel(s.status)}</span>{" "}
+                  {spellSpan(s)}
                 </li>
               ))}
             </ul>
           )}
           <p className="text-xs text-secondary mt-2">
-            History from our hourly log of the VDOT feed, newest first, the last {recentSpells.length} shown. It is not the status right now: the bar at the top is. The full corridor record is on the <Link href="/alerts" className="text-primary font-semibold hover:underline">I-77 alerts page</Link>.
+            History from our hourly log of the VDOT feed, newest first, the last {recentSpells.length} shown. This record ends on December 11, 2026; for current conditions, check 511 Virginia. The full corridor record is on the <Link href="/alerts" className="text-primary font-semibold hover:underline">I-77 alerts page</Link>.
           </p>
         </section>
       )}
 
-      <RoadConditionsCheck corridor={corridor} />
-
-      {stations.length > 0 && (
-        <section aria-label="Road weather stations" className="mt-10">
-          <h2 className="text-headline-sm text-on-surface mb-3">Road weather on this segment</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {stations.map((s) => (
-              <div key={s.id} className="rounded-2xl border border-outline-variant/40 bg-white p-4">
-                <p className="font-bold text-on-surface">{s.name}</p>
-                <p className="text-sm text-secondary mt-1">
-                  {s.airTempF != null ? `Air ${s.airTempF}°F` : "Air temperature not reported"}
-                  {s.surfaceTempF != null ? ` · Road surface ${s.surfaceTempF}°F` : ""}
-                  {s.windMph != null ? ` · Wind ${s.windMph} mph` : ""}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs text-secondary mt-2">Road weather stations: VDOT via 511 Virginia. Temperatures are Fahrenheit, as the platform reports them.</p>
-        </section>
-      )}
-
       <WeatherBlock towns={weather} initialSlug={SEGMENT_TOWN[meta.key]} />
-
-      <div className="mt-10">
-        <StormAlerts />
-      </div>
 
       <section aria-label="About this segment" className="mt-10 space-y-6">
         {meta.sections.map((s) => (

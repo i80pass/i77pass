@@ -1,3 +1,9 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live status reads. The Check current conditions card takes the
+// verdict's place, the climb segments are plain links, the live events
+// list is gone, and our record stays as dated history. Saved and
+// revalidated every 30 minutes. Notes below describe the original build.
+//
 // The Fancy Gap page: the flagship place page for the mountain
 // itself, owning the "Fancy Gap road conditions" and "Fancy Gap
 // fog" query cluster (Dec 4, 2026 build out: our log, sourced copy). Verdict first, built from the two climb
@@ -6,29 +12,25 @@
 // corridor), events, weather, storm alerts, and FAQs.
 
 import Link from "next/link";
-import VerdictBar from "@/components/VerdictBar";
-import SegmentRow from "@/components/SegmentRow";
-import EventsList from "@/components/EventsList";
+import CheckConditions from "@/components/CheckConditions";
+import SegmentList from "@/components/SegmentList";
 import CameraStrip from "@/components/CameraStrip";
 import CameraTour from "@/components/CameraTour";
 import { cameraSrc } from "@/components/CameraCard";
 import WeatherStrip from "@/components/WeatherStrip";
 import FaqBlock from "@/components/FaqBlock";
-import StormAlerts from "@/components/StormAlerts";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
 import { getPointWeather } from "@/lib/weather";
 import { SEGMENTS } from "@/lib/segments";
 import { camerasForSegment, CAMERAS } from "@/lib/cameras";
 import { fancyGapGuide } from "@/lib/fancy-gap-guide";
-import { liveStatusSentence } from "@/lib/verdict";
 import { getHistoryEntries } from "@/lib/history";
-import { segmentSpells, segmentRecordSentences, formatSpellTime } from "@/lib/segment-record";
-import { webPageSchema, faqSchema, roadConditionSchema, cameraListSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
+import { segmentSpells, segmentRecordSentences, spellLabel, spellSpan } from "@/lib/segment-record";
+import { webPageSchema, faqSchema, cameraListSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 export const metadata = {
   title: "Fancy Gap Road Conditions on I-77 Today | i77pass.com",
   description:
@@ -43,34 +45,9 @@ const WEATHER_POINTS = [
   { name: "Hillsville", slug: "hillsville", lat: 36.7622, lon: -80.7345 },
 ];
 
-function mountainRead(corridor) {
-  const foot = corridor.segments[1];
-  const climb = corridor.segments[2];
-  if (!foot.ok || !climb.ok) {
-    const bad = !climb.ok ? climb : foot;
-    return { ...bad, name: "Fancy Gap" };
-  }
-  const worst = climb.rank >= foot.rank ? climb : foot;
-  return {
-    ...worst,
-    name: "Fancy Gap",
-    roadName: "Interstate 77 over Fancy Gap",
-    statusLine:
-      worst.rank === 3
-        ? "I-77 is closed over Fancy Gap."
-        : worst.rank === 2
-          ? "Restrictions or events are posted on the Fancy Gap climb. Drive with care, and read the cameras for fog."
-          : "I-77 is open over Fancy Gap with no closures or restrictions posted. Read the summit cameras for fog before you climb.",
-    events: [...foot.events, ...climb.events],
-  };
-}
-
 export default async function FancyGapPage() {
-  const [corridor, weather] = await Promise.all([getCorridor(), getPointWeather(WEATHER_POINTS)]);
-  const mountain = mountainRead(corridor);
-  const climbSegments = SEGMENTS.filter((s) => s.key === 1 || s.key === 2).map((s) => corridor.segments[s.key]);
+  const weather = await getPointWeather(WEATHER_POINTS);
   const climbCameras = [...camerasForSegment(1), ...camerasForSegment(2)];
-  const sentence = liveStatusSentence({ ...mountain, name: "Fancy Gap" });
   const climbMeta = SEGMENTS.filter((s) => s.key === 1 || s.key === 2);
   const log = getHistoryEntries(1000);
   const climbRecord = log.enabled
@@ -83,7 +60,7 @@ export default async function FancyGapPage() {
   const faqs = [
     {
       q: "Is I-77 open over Fancy Gap today?",
-      a: `${sentence} Open is only half the question on this mountain. The other half is whether you can see: check the summit cameras near mileposts 7 to 9 for fog before you start the climb.`,
+      a: `This site no longer shows a live status. For whether I-77 is open over Fancy Gap, check 511 Virginia, VDOT's official report, linked at the top of this page. Open is only half the question on this mountain. The other half is whether you can see: check the summit cameras near mileposts 7 to 9 for fog before you start the climb.`,
     },
     {
       q: "How do I know if Fancy Gap is foggy right now?",
@@ -95,14 +72,14 @@ export default async function FancyGapPage() {
     },
     {
       q: "What is the detour if Fancy Gap closes?",
-      a: "VDOT posts a detour with each full closure, and it appears in the event text on this page when the feed carries it. Follow the posted detour rather than improvising on mountain roads in the weather that closed the interstate. US 52 runs parallel between Cana, Fancy Gap and Hillsville, but it is a two lane road.",
+      a: "VDOT posts a detour with each full closure on 511 Virginia. Follow the posted detour rather than improvising on mountain roads in the weather that closed the interstate. US 52 runs parallel between Cana, Fancy Gap and Hillsville, but it is a two lane road.",
     },
     {
       q: "Are there chain requirements at Fancy Gap?",
-      a: "Check the live status on this page before you leave. In winter, VDOT posts advisories, treats and plows the climb, lowers speeds, and restricts or closes the road when conditions require it. The restrictions page on this site explains the postings in plain language.",
+      a: "Check 511 Virginia, VDOT's official report, before you leave. In winter, VDOT posts advisories, treats and plows the climb, lowers speeds, and restricts or closes the road when conditions require it. The restrictions page on this site explains the postings in plain language.",
     },
     ...(climbRecord.length
-      ? [{ q: "How often is the Fancy Gap climb restricted or closed?", a: `${climbRecord.map((r) => r.lines.join(" ")).join(" ")} This is history from our own log of the VDOT feed, not the status right now.` }]
+      ? [{ q: "How often is the Fancy Gap climb restricted or closed?", a: `${climbRecord.map((r) => r.lines.join(" ")).join(" ")} This is history from our own log of the VDOT feed, which ended on December 11, 2026.` }]
       : []),
     ...guide.faqs,
   ];
@@ -113,7 +90,7 @@ export default async function FancyGapPage() {
       paras: [
         "Fancy Gap is in Carroll County, Virginia, where Interstate 77 climbs the Blue Ridge escarpment north of the North Carolina line. Virginia numbers its I-77 exits by milepost from that line, so Exit 1 is Lambsburg, Exit 8 is Fancy Gap and Exit 14 is Hillsville.",
         "Our segment records put the road near 1,400 feet at the state line and near 2,800 feet at Exit 8. At Exit 8, I-77 meets US 52 and crosses the Blue Ridge Parkway near Parkway milepost 199.5.",
-        `VDOT lists ${climbCameras.length} cameras on the climb from the state line to Exit 8${cameraMileposts.length ? `, from milepost ${cameraMileposts[0]} to milepost ${cameraMileposts[cameraMileposts.length - 1]}` : ""}. They are the strip under the status bar on this page, in driving order.`,
+        `VDOT lists ${climbCameras.length} cameras on the climb from the state line to Exit 8${cameraMileposts.length ? `, from milepost ${cameraMileposts[0]} to milepost ${cameraMileposts[cameraMileposts.length - 1]}` : ""}. They are the strip near the top of this page, in driving order.`,
       ],
     },
     {
@@ -127,7 +104,7 @@ export default async function FancyGapPage() {
       h: "Trucks on the grade",
       paras: [
         "Northbound, loaded trucks slow on the climb while cars hold interstate speed, so expect slow trucks ahead and do not sit beside one in poor visibility. Southbound, trucks descend on their brakes from Exit 8 to the state line.",
-        "When VDOT posts a high profile vehicle advisory for wind on this corridor, it shows in the events list on this page with VDOT's own wording and time.",
+        "When VDOT posts a high profile vehicle advisory for wind on this corridor, it shows on 511 Virginia with VDOT's own wording and time.",
       ],
     },
     {
@@ -141,7 +118,7 @@ export default async function FancyGapPage() {
     {
       h: "Winter at Fancy Gap",
       paras: [
-        "In winter VDOT plows and treats the climb, posts advisories and lowered speeds, and restricts or closes the road when it decides conditions require it. Each of those postings appears on this page as VDOT writes it, and the restrictions page explains what each one means for your drive.",
+        "In winter VDOT plows and treats the climb, posts advisories and lowered speeds, and restricts or closes the road when it decides conditions require it. Each of those postings appears on 511 Virginia as VDOT writes it, and the restrictions page explains what each one means for your drive.",
       ],
     },
   ];
@@ -159,8 +136,7 @@ export default async function FancyGapPage() {
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: "/fancy-gap", title: metadata.title, description: metadata.description, dateModified: corridor.fetchedAt.toISOString() }),
-          roadConditionSchema({ path: "/fancy-gap", name: "Fancy Gap Road Conditions, Interstate 77", seg: mountain, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: "/fancy-gap", title: metadata.title, description: metadata.description }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Fancy Gap", path: "/fancy-gap" },
@@ -173,7 +149,7 @@ export default async function FancyGapPage() {
       <h1 className="text-xl md:text-2xl font-black text-on-surface mb-4 tracking-wide uppercase">
         Fancy Gap Road Conditions
       </h1>
-      <VerdictBar seg={mountain} fetchedAt={corridor.fetchedAt} label="Fancy Gap current status" />
+      <CheckConditions road="I-77 over Fancy Gap" />
 
       <CameraStrip
         cameras={climbCameras}
@@ -181,7 +157,7 @@ export default async function FancyGapPage() {
         heading="Fancy Gap webcams, the climb"
         sub="VDOT cameras from the state line to Exit 8, in driving order. The last frames are the top of the climb. Still images from 511 Virginia, credited to VDOT."
         seeAllHref="/cameras"
-        emptyText="No cameras are listed for the climb yet. The verdict above comes from the VDOT event feed and does not depend on the cameras."
+        emptyText="No cameras are listed for the climb yet. For road conditions, check 511 Virginia, linked above."
       />
 
       {/* Camera Tour like the i80pass homepage: every camera in the
@@ -191,27 +167,9 @@ export default async function FancyGapPage() {
 
       <AdSlot slot="belowCameras" />
 
-      <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-10">{sentence}</p>
-
       <section aria-label="Climb segments" className="mt-10">
         <h2 className="text-headline-sm text-on-surface mb-3">The climb, segment by segment</h2>
-        <div className="space-y-3">
-          {climbSegments.map((seg) => (
-            <SegmentRow key={seg.key} seg={seg} />
-          ))}
-        </div>
-      </section>
-
-      <section aria-label="Events on the climb" className="mt-10">
-        <h2 className="text-headline-sm text-on-surface mb-3">Closures, restrictions, and events on the climb</h2>
-        <EventsList
-          events={mountain.events}
-          emptyText={
-            corridor.ok
-              ? "VDOT posts no events on the climb right now. Check the cameras for visibility before you climb."
-              : "No VDOT events can be shown right now, because the live feed is not answering."
-          }
-        />
+        <SegmentList segments={climbMeta} />
       </section>
 
       {climbRecord.length > 0 && (
@@ -224,8 +182,8 @@ export default async function FancyGapPage() {
                 <ul className="mt-2 space-y-2">
                   {r.spells.map((s) => (
                     <li key={s.from} className="rounded-2xl border border-outline-variant/40 bg-white p-3 text-sm text-secondary">
-                      <span className="font-bold text-on-surface">{s.status}</span>{" "}
-                      {s.until ? `from ${formatSpellTime(s.from)} until ${formatSpellTime(s.until)}` : `from ${formatSpellTime(s.from)}, still the last logged state`}
+                      <span className="font-bold text-on-surface">{spellLabel(s.status)}</span>{" "}
+                      {spellSpan(s)}
                     </li>
                   ))}
                 </ul>
@@ -233,7 +191,7 @@ export default async function FancyGapPage() {
             </div>
           ))}
           <p className="text-xs text-secondary mt-2">
-            History from our hourly log of the VDOT feed, newest first. It is not the status right now: the bar at the top is. Each segment&apos;s full record is on its page:{" "}
+            History from our hourly log of the VDOT feed, newest first. This record ends on December 11, 2026; for current conditions, check 511 Virginia. Each segment&apos;s full record is on its page:{" "}
             <Link href="/segments/state-line-to-lambsburg" className="text-primary font-semibold hover:underline">state line to Lambsburg</Link> and{" "}
             <Link href="/segments/lambsburg-to-fancy-gap" className="text-primary font-semibold hover:underline">Lambsburg to Fancy Gap</Link>.
           </p>
@@ -252,10 +210,6 @@ export default async function FancyGapPage() {
           </div>
         ))}
       </section>
-
-      <div className="mt-10">
-        <StormAlerts />
-      </div>
 
       <FaqBlock faqs={faqs} />
 

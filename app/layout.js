@@ -98,9 +98,9 @@ export default function RootLayout({ children }) {
           <Header />
           <CorridorNav />
           {/* Top padding matches the master: the fixed h-28 header
-              plus the fixed navy corridor bar under it. Nothing sits
-              between the corridor bar and the verdict bar on any
-              page; page content starts with the H1 and the verdict. */}
+              plus the fixed navy corridor bar under it. Page content
+              starts with the H1 and, since dormant mode (Dec 11, 2026),
+              the Check current conditions card. */}
           <div className="pt-40 md:pt-44 flex-1">{children}</div>
           <Footer />
           <BottomNav />

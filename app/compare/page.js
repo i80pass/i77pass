@@ -1,3 +1,9 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live status read. The Check current conditions card takes the
+// verdict's place; each card keeps its facts and drops the status chip,
+// status line and posted event count. Saved and revalidated every 30
+// minutes. Notes below describe the original build.
+//
 // Comparison page: the three segments side by side with a computed
 // live verdict line, mirroring the master's comparison pattern.
 // One card per segment with its live status, mileposts, elevation
@@ -5,17 +11,15 @@
 // under a corridor verdict computed from the same read.
 
 import Link from "next/link";
-import VerdictBar from "@/components/VerdictBar";
+import CheckConditions from "@/components/CheckConditions";
 import FaqBlock from "@/components/FaqBlock";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
 import { SEGMENTS } from "@/lib/segments";
 import { camerasForSegment, CAMERA_COUNT } from "@/lib/cameras";
-import { corridorStatusSentence } from "@/lib/verdict";
-import { webPageSchema, faqSchema, roadConditionSchema, breadcrumbSchema } from "@/lib/schema";
+import { webPageSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 import { siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 export const metadata = {
   title: "I-77 Segments Compared: Fancy Gap Side by Side | i77pass.com",
   description:
@@ -24,25 +28,7 @@ export const metadata = {
   openGraph: { title: "I-77 Segments Compared | i77pass.com", description: "The three I-77 Fancy Gap segments side by side with live status.", images: ["/og-image.png"] },
 };
 
-const CHIP = {
-  3: "bg-red-700 text-white",
-  2: "bg-amber-500 text-white",
-  0: "bg-emerald-600 text-white",
-  "-1": "bg-slate-500 text-white",
-};
-
-export default async function ComparePage() {
-  const corridor = await getCorridor();
-  const segments = SEGMENTS.map((s) => corridor.segments[s.key]);
-  const combined = {
-    ...corridor.combined,
-    name: "North Carolina Line to Hillsville",
-    statusLine:
-      corridor.combined.statusWord === "STATUS UNAVAILABLE"
-        ? segments[0].statusLine
-        : `Interstate 77, North Carolina line to Hillsville: ${corridor.combined.statusWord.toLowerCase()} based on the worst segment right now.`,
-  };
-  const sentence = corridorStatusSentence(corridor, segments);
+export default function ComparePage() {
   const busiest = SEGMENTS.reduce((a, b) => (camerasForSegment(b.key).length > camerasForSegment(a.key).length ? b : a), SEGMENTS[0]);
 
   const faqs = [
@@ -66,8 +52,7 @@ export default async function ComparePage() {
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: "/compare", title: metadata.title, description: metadata.description, dateModified: corridor.fetchedAt.toISOString() }),
-          roadConditionSchema({ path: "/compare", name: "I-77 Segment Comparison", seg: combined, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: "/compare", title: metadata.title, description: metadata.description }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Compare the Segments", path: "/compare" },
@@ -79,22 +64,16 @@ export default async function ComparePage() {
         I-77 Segments Compared
       </h1>
       <div className="mt-4">
-        <VerdictBar seg={combined} fetchedAt={corridor.fetchedAt} label="Interstate 77 current status" />
+        <CheckConditions road="I-77 over Fancy Gap" />
       </div>
-      <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-5">{sentence}</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mt-10">
         {SEGMENTS.map((meta) => {
-          const seg = corridor.segments[meta.key];
           const cams = camerasForSegment(meta.key);
           const gain = meta.elevToFt != null && meta.elevFromFt != null ? meta.elevToFt - meta.elevFromFt : null;
           return (
             <article key={meta.key} className="rounded-2xl border border-outline-variant/40 bg-white p-5 flex flex-col">
-              <span className={`self-start px-3 py-1.5 rounded-full text-xs font-black tracking-wide ${CHIP[String(seg.rank)] || CHIP["-1"]}`}>
-                {seg.statusWord}
-              </span>
-              <h2 className="font-black text-on-surface text-lg leading-tight mt-3">{meta.name}</h2>
-              <p className="text-sm text-secondary mt-1">{seg.statusLine}</p>
+              <h2 className="font-black text-on-surface text-lg leading-tight">{meta.name}</h2>
               <dl className="mt-4 space-y-2 text-sm">
                 <div className="flex justify-between gap-3">
                   <dt className="text-secondary">Mileposts</dt>
@@ -111,10 +90,6 @@ export default async function ComparePage() {
                 <div className="flex justify-between gap-3">
                   <dt className="text-secondary">Cameras</dt>
                   <dd className="font-semibold text-on-surface">{cams.length}</dd>
-                </div>
-                <div className="flex justify-between gap-3">
-                  <dt className="text-secondary">Posted events</dt>
-                  <dd className="font-semibold text-on-surface">{seg.ok ? seg.events.length : "Feed not answering"}</dd>
                 </div>
               </dl>
               <p className="text-sm text-secondary leading-relaxed mt-3 flex-1">{meta.intro}</p>
@@ -134,9 +109,10 @@ export default async function ComparePage() {
         <h2 className="text-headline-sm text-on-surface mb-2">How to use this page</h2>
         <p className="text-body-md text-secondary leading-relaxed">
           Read it top to bottom as the drive itself, the state line at the start of your trip and Hillsville at the end.
-          If the red or amber sits in the middle card, the problem is the climb, and no departure time fixes
-          fog, only waiting or rerouting does. If it sits in the first or last card, the problem is an approach or
-          the plateau, and it may clear before you reach it. The elevation change column is the weather story in one
+          When VDOT posts a problem on 511 Virginia, find its milepost in these cards. If it sits in the middle
+          card, the problem is the climb, and no departure time fixes fog, only waiting or rerouting does. If it
+          sits in the first or last card, the problem is an approach or the plateau, and it may clear before you
+          reach it. The elevation change column is the weather story in one
           number: the segments that climb toward Fancy Gap are the ones where fog lives.
         </p>
       </section>

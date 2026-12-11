@@ -1,3 +1,8 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live status read. The Check current conditions card takes the status
+// bar's place and the live segment rows are gone; the guide stays.
+// Saved and revalidated every 30 minutes.
+//
 // Restrictions and winter traction page: the guide page behind
 // the /chains page, which carries the master's chain control
 // slot for this corridor. This page asserts no statewide chain law
@@ -10,18 +15,13 @@
 // published by the state, never inventing limits of its own.
 
 import Link from "next/link";
-import VerdictBar from "@/components/VerdictBar";
-import SegmentRow from "@/components/SegmentRow";
+import CheckConditions from "@/components/CheckConditions";
 import FaqBlock from "@/components/FaqBlock";
-import StormAlerts from "@/components/StormAlerts";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
-import { SEGMENTS } from "@/lib/segments";
-import { corridorStatusSentence } from "@/lib/verdict";
 import { webPageSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 import { siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 export const metadata = {
   title: "I-77 Restrictions and Winter Traction at Fancy Gap | i77pass.com",
   description:
@@ -33,7 +33,7 @@ export const metadata = {
 const FAQS = [
   {
     q: "Will this site show a chain requirement on I-77?",
-    a: "This site shows no chain tier for I-77 and never makes one up. Check the live status before you leave: whatever VDOT posts for this corridor through 511 Virginia, restrictions, advisories, variable speed limits or closures, appears here in VDOT's own words, and a posted sign on the road always outranks this site.",
+    a: "This site shows no chain tier for I-77 and never makes one up. Check 511 Virginia, VDOT's official report, before you leave: whatever VDOT posts for this corridor, restrictions, advisories, variable speed limits or closures, appears there in VDOT's own words, and a posted sign on the road always outranks any website.",
   },
   {
     q: "What is the variable speed limit on the Fancy Gap climb?",
@@ -45,7 +45,7 @@ const FAQS = [
   },
   {
     q: "What are the winter traction rules on I-77 in Virginia?",
-    a: "VDOT's winter postings for I-77 come as advisories and road condition reports. VDOT treats and plows the climb, posts winter weather advisories and travel restrictions as conditions require, and can restrict travel to vehicles with appropriate traction during severe events. The practical rules are the state's: slow down, keep distance, and do not start the climb on worn tires in a posted winter event. This site reports VDOT's postings in the state's own language and never invents a traction tier.",
+    a: "VDOT's winter postings for I-77 come as advisories and road condition reports. VDOT treats and plows the climb, posts winter weather advisories and travel restrictions as conditions require, and can restrict travel to vehicles with appropriate traction during severe events. The practical rules are the state's: slow down, keep distance, and do not start the climb on worn tires in a posted winter event. 511 Virginia carries VDOT's postings in the state's own language, and this site never invents a traction tier.",
   },
   {
     q: "What are the truck rules on the climb?",
@@ -53,11 +53,7 @@ const FAQS = [
   },
 ];
 
-export default async function RestrictionsPage() {
-  const corridor = await getCorridor();
-  const climb = corridor.segments[2];
-  const segments = SEGMENTS.map((s) => corridor.segments[s.key]);
-  const sentence = corridorStatusSentence(corridor, segments);
+export default function RestrictionsPage() {
 
   return (
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
@@ -74,9 +70,8 @@ export default async function RestrictionsPage() {
       <h1 className="text-display-lg-mobile md:text-display-lg text-on-surface pt-6">
         Restrictions and Winter Traction on I-77
       </h1>
-      <p className="speakable-status text-body-md text-secondary leading-relaxed mt-4">{sentence}</p>
       <div className="mt-4">
-        <VerdictBar seg={climb} fetchedAt={corridor.fetchedAt} label="The Fancy Gap climb current status" />
+        <CheckConditions road="I-77 over Fancy Gap" />
       </div>
       <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-5">
         VDOT posts restrictions, advisories, and variable speed limits on I-77 over Fancy Gap, and on this climb VDOT's variable speed limits drop when fog comes down.
@@ -85,13 +80,12 @@ export default async function RestrictionsPage() {
       <section aria-label="How restrictions work on this corridor" className="mt-10 space-y-4">
         <h2 className="text-headline-sm text-on-surface">How restrictions work on this corridor</h2>
         <p className="text-body-md text-secondary leading-relaxed">
-          This site shows no chain tier for I-77 over Fancy Gap and never makes one up. What it reports is
-          what VDOT posts through 511 Virginia, in VDOT's own words, and a posted sign on the road always
-          outranks this page.
+          This site shows no chain tier for I-77 over Fancy Gap and never makes one up. What VDOT posts goes
+          on 511 Virginia, in VDOT's own words, and a posted sign on the road always outranks any website.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
           Instead, Virginia posts restrictions, advisories, and closures through VDOT and 511 Virginia. That is
-          the system this page reports. The postings that matter on this corridor come in a handful of forms,
+          the system this page explains. The postings that matter on this corridor come in a handful of forms,
           and each one asks something different of you.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
@@ -119,52 +113,37 @@ export default async function RestrictionsPage() {
         <p className="text-body-md text-secondary leading-relaxed">
           A closure is a full stop. When VDOT closes the mountain, there is no short detour: through traffic
           waits at Hillsville, Fancy Gap, or Mount Airy, or reroutes on interstate detours that add hours.
-          Closures here have followed fog pileups, winter storms, and major crashes. When this page says
-          closed, it means the through lanes are closed, not merely slow. Shutdowns and closures have their own
+          Closures here have followed fog pileups, winter storms, and major crashes. A closure means the
+          through lanes are closed, not merely slow. Shutdowns and closures have their own
           page: the{" "}
           <Link href="/shutdown" className="text-primary font-semibold hover:underline">I-77 shutdown and closures page</Link>.
         </p>
       </section>
 
-      <section aria-label="The corridor right now" className="mt-10 space-y-4">
-        <h2 className="text-headline-sm text-on-surface">The corridor right now</h2>
-        <div className="space-y-3">
-          {segments.map((seg) => (
-            <SegmentRow key={seg.key} seg={seg} />
-          ))}
-        </div>
-      </section>
-
       <section aria-label="Truck and oversize rules" className="mt-10 space-y-4">
         <h2 className="text-headline-sm text-on-surface">Truck and oversize rules, as published</h2>
         <p className="text-body-md text-secondary leading-relaxed">
-          Truck and oversize rules for this corridor are set and published by VDOT. This site reports those
+          Truck and oversize rules for this corridor are set and published by VDOT. This site describes those
           rules as published and does not create its own limits.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
           As published by the state, truck drivers should expect the variable speed limit to govern the climb in
           fog, high profile vehicle advisories and restrictions in wind, and any temporary truck guidance
           posted during crash clearance, work zones, or winter events. A posted truck restriction on the grade
-          affects every vehicle behind it, so this page
-          states the affected direction and section plainly when a restriction is active.
+          affects every vehicle behind it, so read the affected direction and section on the posting itself.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
           Oversize and overweight loads must follow Virginia's permit and routing rules, and loads that cannot
           meet a posted limit must not enter the section until the restriction lifts or the state issues a
           permitted alternate route. If you run oversize or overweight, confirm your permit and route with VDOT
-          before you leave, and check this page on the day of travel for temporary restrictions posted after
+          before you leave, and check 511 Virginia on the day of travel for temporary restrictions posted after
           your permit was issued.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
-          If no truck or oversize restriction is listed on this page, that means VDOT is not posting one for
-          the corridor at the time shown. It does not change the variable speed limit, which applies to all
-          vehicles whenever the signs are lit.
+          A day with no truck or oversize restriction posted does not change the variable speed limit, which
+          applies to all vehicles whenever the signs are lit.
         </p>
       </section>
-
-      <div className="mt-10">
-        <StormAlerts />
-      </div>
 
       <FaqBlock faqs={FAQS} />
     </main>

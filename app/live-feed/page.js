@@ -1,3 +1,8 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live status read. The Check current conditions card sits at the top
+// where the verdict bar was. Saved and revalidated every 30 minutes.
+// Notes below describe the original build.
+//
 // Live feed hub: the corridor's cameras as a feed, grouped by
 // segment, over the corridor verdict. The master's live feed
 // carries the same title family as its cameras page; here the
@@ -8,18 +13,16 @@
 // the camera count rule.
 
 import Link from "next/link";
-import VerdictBar from "@/components/VerdictBar";
+import CheckConditions from "@/components/CheckConditions";
 import CameraCard from "@/components/CameraCard";
 import FaqBlock from "@/components/FaqBlock";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
 import { SEGMENTS } from "@/lib/segments";
 import { camerasForSegment, CAMERA_COUNT } from "@/lib/cameras";
-import { corridorStatusSentence } from "@/lib/verdict";
 import { webPageSchema, faqSchema, cameraListSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 export const metadata = {
   title: "I-77 Live Camera Feed: Fancy Gap, Virginia | i77pass.com",
   description:
@@ -31,7 +34,7 @@ export const metadata = {
 const FAQS = [
   {
     q: "Is this feed really live?",
-    a: "The stills are the current VDOT frames served from the 511 Virginia feed, refreshed as the agency updates them, and the status banner is read from the live state event feed. On the camera pages the still is what this site carries; most corridor cameras also stream live video on 511 Virginia itself.",
+    a: "The stills are the current VDOT frames served from the 511 Virginia feed, refreshed as the agency updates them. This page does not show whether the road is open; for that, check 511 Virginia, linked at the top. On the camera pages the still is what this site carries; most corridor cameras also stream live video on 511 Virginia itself.",
   },
   {
     q: "Where are the cameras concentrated?",
@@ -55,23 +58,11 @@ const FAQS = [
   },
 ];
 
-export default async function LiveFeedPage() {
-  const corridor = await getCorridor();
-  const segments = SEGMENTS.map((s) => corridor.segments[s.key]);
-  const combined = {
-    ...corridor.combined,
-    name: "North Carolina Line to Hillsville",
-    statusLine:
-      corridor.combined.statusWord === "STATUS UNAVAILABLE"
-        ? segments[0].statusLine
-        : `Interstate 77, North Carolina line to Hillsville: ${corridor.combined.statusWord.toLowerCase()} based on the worst segment right now.`,
-  };
-  const sentence = corridorStatusSentence(corridor, segments);
-
+export default function LiveFeedPage() {
   // One segment's feed section. The first segment's cameras sit
-  // directly under the verdict bar (the master's hard rule: no
-  // text between the status block and the first camera); the
-  // status sentence and the feed intro follow that first grid.
+  // directly under the conditions card (the master's hard rule: no
+  // text between the top block and the first camera); the feed
+  // intro follows that first grid.
   const feedSection = (meta) => {
     const cams = camerasForSegment(meta.key);
     if (!cams.length) {
@@ -79,7 +70,7 @@ export default async function LiveFeedPage() {
         <section key={meta.key} aria-label={`Feed, ${meta.name}`} className="mt-10">
           <h2 className="text-headline-sm text-on-surface mb-3">{meta.name}</h2>
           <p className="text-body-md text-secondary leading-relaxed rounded-2xl border border-outline-variant/40 bg-white p-5">
-            No cameras listed on this segment yet. Its live status is the segment row on the homepage, built from the VDOT event feed.
+            No cameras listed on this segment yet. For road conditions here, check 511 Virginia, linked at the top of this page.
           </p>
         </section>
       );
@@ -102,7 +93,7 @@ export default async function LiveFeedPage() {
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: "/live-feed", title: metadata.title, description: metadata.description, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: "/live-feed", title: metadata.title, description: metadata.description }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Live Feed", path: "/live-feed" },
@@ -119,13 +110,12 @@ export default async function LiveFeedPage() {
         </h1>
       </div>
       <div className="mt-4">
-        <VerdictBar seg={combined} fetchedAt={corridor.fetchedAt} label="Interstate 77 current status" />
+        <CheckConditions road="I-77 over Fancy Gap" />
       </div>
 
       {feedSection(SEGMENTS[0])}
 
-      <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-10">{sentence}</p>
-      <p className="text-body-md text-secondary leading-relaxed mt-3">
+      <p className="text-body-md text-secondary leading-relaxed mt-10">
         {CAMERA_COUNT ? `${CAMERA_COUNT} VDOT stills in driving order, grouped by segment. The climb run is the dense part, because the climb is where the weather happens.` : "VDOT stills in driving order, grouped by segment. The climb run is the dense part, because the climb is where the weather happens."}
       </p>
 
@@ -145,15 +135,15 @@ export default async function LiveFeedPage() {
           from about 1,900 feet to about 2,800. Southbound drivers start on the plateau, where five of the eight
           frames between mileposts 9.7 and 15 are labeled southbound, then drop through the same climb frames in
           reverse. If the frames near Fancy Gap look white or gray and the ones at the state line look clear,
-          trust the status bar and the posted VDOT events over the clear pictures: a camera shows one spot,
-          and the verdict covers the whole segment.
+          trust what VDOT posts on 511 Virginia over the clear pictures: a camera shows one spot, and
+          VDOT's postings cover the whole road.
         </p>
         <p className="text-body-md text-secondary leading-relaxed">
           Each frame has its own page on the{" "}
           <Link href="/cameras" className="font-bold text-primary hover:underline">camera index</Link>. For the climb in
           detail, see{" "}
-          <Link href="/fancy-gap" className="font-bold text-primary hover:underline">Fancy Gap</Link>; for what VDOT has
-          posted right now, the{" "}
+          <Link href="/fancy-gap" className="font-bold text-primary hover:underline">Fancy Gap</Link>; for how VDOT
+          posts closures, the{" "}
           <Link href="/alerts" className="font-bold text-primary hover:underline">I-77 alerts</Link>; and for how
           postings work, the{" "}
           <Link href="/restrictions" className="font-bold text-primary hover:underline">restrictions page</Link>.

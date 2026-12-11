@@ -1,29 +1,10 @@
-// Status history API, in the master's /api/history shape:
-// { enabled, days } with the master's CDN cache headers. The
-// history logger (scripts/log-status.mjs) starts at launch, so
-// until it has run, enabled is false and days is empty: the honest
-// empty state, never backfilled.
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md):
+// this site no longer reads or serves a live I-77 road status, so this
+// route is retired. It answers 410 Gone with no-store and points to the
+// official VDOT report, 511 Virginia.
 
-import { getHistoryEntries } from "@/lib/history";
+const OFFICIAL = "https://511.vdot.virginia.gov/";
 
-export const dynamic = "force-dynamic";
-
-export async function GET() {
-  const { enabled, entries } = getHistoryEntries(500);
-  const byDay = new Map();
-  for (const e of entries) {
-    const day = String(e.at || "").slice(0, 10);
-    if (!day) continue;
-    if (!byDay.has(day)) byDay.set(day, []);
-    byDay.get(day).push(e);
-  }
-  const days = [...byDay.entries()].map(([date, items]) => ({ date, entries: items }));
-  return Response.json(
-    { enabled, days },
-    {
-      headers: {
-        "Cache-Control": "s-maxage=300, stale-while-revalidate=600",
-      },
-    }
-  );
+export function GET() {
+  return Response.json({ retired: true, official: OFFICIAL }, { status: 410, headers: { "Cache-Control": "no-store" } });
 }

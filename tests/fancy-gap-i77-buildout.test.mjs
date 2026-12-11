@@ -18,16 +18,18 @@ check("/fancy-gap title names the search", titleOf(fg) === "Fancy Gap Road Condi
 check("/fancy-gap title within 60", titleOf(fg).length <= 60);
 check("/fancy-gap description within 155", descOf(fg).length > 0 && descOf(fg).length <= 155, String(descOf(fg).length));
 check("/fancy-gap carries our log section", /Our record for the Fancy Gap climb/.test(fg) && /segmentRecordSentences\(log\.entries/.test(fg));
-check("/fancy-gap log FAQ labeled as history", /not the status right now/.test(fg));
+// Dormant mode (Tracy, Dec 11, 2026): the log is a dated archive and the
+// card takes the verdict bar's place.
+check("/fancy-gap log FAQ labeled as history", /This is history from our own log of the VDOT feed, which ended on December 11, 2026/.test(fg));
 check("/fancy-gap camera count from the registry", /VDOT lists \$\{climbCameras\.length\} cameras/.test(fg));
-check("/fancy-gap verdict before cameras", fg.indexOf("<VerdictBar") > 0 && fg.indexOf("<VerdictBar") < fg.indexOf("<CameraStrip"));
+check("/fancy-gap conditions card before cameras", fg.indexOf("<CheckConditions") > 0 && fg.indexOf("<CheckConditions") < fg.indexOf("<CameraStrip"));
 
 check("/i-77 title names the search", titleOf(i77) === "I-77 Virginia Road Conditions Today | i77pass.com", titleOf(i77));
 check("/i-77 description within 155", descOf(i77).length > 0 && descOf(i77).length <= 155, String(descOf(i77).length));
 check("/i-77 H1 matches", />\s*I-77 Virginia Road Conditions\s*<\/h1>/.test(i77));
 check("/i-77 carries our log section", /Our log for I-77 in Virginia/.test(i77) && /summarizeLog\(log\.entries, SEGMENTS\)/.test(i77));
 check("/i-77 segment table from records and registry", /I-77 in Virginia, mile by mile/.test(i77) && /camerasForSegment\(s\.key\)\.length/.test(i77));
-check("/i-77 verdict before cameras", i77.indexOf("<VerdictBar") > 0 && i77.indexOf("<VerdictBar") < i77.indexOf("<CameraStrip"));
+check("/i-77 conditions card before cameras", i77.indexOf("<CheckConditions") > 0 && i77.indexOf("<CheckConditions") < i77.indexOf("<CameraStrip"));
 
 const both = (fg + " " + i77).replace(/\s+/g, " ");
 for (const re of [/610 miles/i, /fog bank's home territory/i, /hyper local/i, /engineers concluded/i, /snowbird/i, /Michigan/i, /usually the better play/i,

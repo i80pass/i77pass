@@ -3,7 +3,6 @@
 // across the network.
 
 import JsonLd from "@/components/JsonLd";
-import StormAlerts from "@/components/StormAlerts";
 import { webPageSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
@@ -36,17 +35,13 @@ export default function ContactPage() {
       <div className="space-y-5 mt-6 text-body-md text-secondary leading-relaxed">
         <p>
           The mailbox is the contact path for everything on this site: a correction to a segment page, a camera
-          that has moved or retired, a corridor business that wants a status widget, or a question about how a
-          status was read. If you are reporting a road emergency or a dangerous condition, do not email anyone:
+          that has moved or retired, a corridor business that wants a widget, or a question about how the
+          site works. If you are reporting a road emergency or a dangerous condition, do not email anyone:
           call 911, and report road conditions to VDOT through 511 Virginia or the VDOT Customer Service Center at 800-FOR-ROAD, which are staffed for exactly that.
         </p>
         <p>
-          For storm alerts by email instead of a conversation, the signup below is the whole process. i77pass.com
-          is published by Bright Red Design.
+          i77pass.com is published by Bright Red Design.
         </p>
-      </div>
-      <div className="mt-8">
-        <StormAlerts />
       </div>
     </main>
   );

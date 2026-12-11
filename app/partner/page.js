@@ -1,3 +1,7 @@
+// Dormant mode (Tracy, Dec 11, 2026): the widgets no longer carry a
+// live status; each shows the Check current conditions card linking
+// 511 Virginia, with the credit link back to the segment page.
+//
 // Partner page: live previews of every segment widget and the
 // copy paste embed snippet for each, so a hotel, a visitor
 // centre, a ski shop, or a local news site on the corridor can
@@ -32,7 +36,7 @@ export default function PartnerPage() {
         I-77 Status Widgets
       </h1>
       <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-4">
-        Put live I-77 conditions on your own site, free: one widget per segment, updated from VDOT via 511 Virginia, with a credit link back to the segment page.
+        Put an I-77 conditions card on your own site, free: one widget per segment, pointing drivers to VDOT&apos;s official report on 511 Virginia, with a credit link back to the segment page.
       </p>
       <p className="text-body-md text-secondary leading-relaxed mt-3">
         Built for the corridor&apos;s hotels, lodges, rafting outfitters, visitor centres, and newsrooms. Pick the segment
@@ -43,7 +47,7 @@ export default function PartnerPage() {
       <div className="space-y-10 mt-10">
         {SEGMENTS.map((seg) => {
           const src = `${SITE.baseUrl}/widget/${seg.slug}`;
-          const snippet = `<iframe src="${src}" title="I-77 ${seg.name} live status, i77pass.com" width="100%" height="190" style="border:0;max-width:560px" loading="lazy"></iframe>`;
+          const snippet = `<iframe src="${src}" title="I-77 ${seg.name} conditions, i77pass.com" width="100%" height="190" style="border:0;max-width:560px" loading="lazy"></iframe>`;
           return (
             <section key={seg.key} aria-label={`Widget: ${seg.name}`} className="rounded-2xl border border-outline-variant/40 bg-white p-5">
               <h2 className="text-headline-sm text-on-surface">{seg.name}</h2>
@@ -53,7 +57,7 @@ export default function PartnerPage() {
               <div className="mt-4 rounded-xl overflow-hidden border border-outline-variant/30">
                 <iframe
                   src={`/widget/${seg.slug}`}
-                  title={`Live preview: I-77 ${seg.name} status widget`}
+                  title={`Preview: I-77 ${seg.name} widget`}
                   width="100%"
                   height="190"
                   style={{ border: 0 }}

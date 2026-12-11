@@ -1,28 +1,30 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live status reads. The Check current conditions card takes the
+// verdict's place and the segment rows are plain links. Saved and
+// revalidated every 30 minutes.
+//
 // Route page: the Mount Airy to Hillsville drive as one trip.
-// Live status rows for every segment, camera groups per segment
+// Segment rows for every segment, camera groups per segment
 // under the camera count rule, written segments, and FAQs, in
 // the master's route page pattern.
 
 import Link from "next/link";
-import VerdictBar from "@/components/VerdictBar";
-import SegmentRow from "@/components/SegmentRow";
+import CheckConditions from "@/components/CheckConditions";
+import SegmentList from "@/components/SegmentList";
 import CameraStrip from "@/components/CameraStrip";
 import CameraTour from "@/components/CameraTour";
 import { cameraSrc } from "@/components/CameraCard";
 import WeatherStrip from "@/components/WeatherStrip";
 import FaqBlock from "@/components/FaqBlock";
-import StormAlerts from "@/components/StormAlerts";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
 import { getPointWeather } from "@/lib/weather";
 import { SEGMENTS } from "@/lib/segments";
 import { camerasForSegment } from "@/lib/cameras";
-import { corridorStatusSentence } from "@/lib/verdict";
-import { webPageSchema, faqSchema, roadConditionSchema, breadcrumbSchema } from "@/lib/schema";
+import { webPageSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 export const metadata = {
   title: "Mount Airy to Hillsville on I-77: Conditions Today | i77pass.com",
   description:
@@ -45,17 +47,7 @@ const DRIVE_NOTES = {
 };
 
 export default async function RoutePage() {
-  const [corridor, weather] = await Promise.all([getCorridor(), getPointWeather(WEATHER_POINTS)]);
-  const segments = SEGMENTS.map((s) => corridor.segments[s.key]);
-  const combined = {
-    ...corridor.combined,
-    name: "Mount Airy to Hillsville",
-    statusLine:
-      corridor.combined.statusWord === "STATUS UNAVAILABLE"
-        ? segments[0].statusLine
-        : `The Mount Airy to Hillsville drive is ${corridor.combined.statusWord.toLowerCase()} based on the worst segment right now.`,
-  };
-  const sentence = corridorStatusSentence(corridor, segments);
+  const weather = await getPointWeather(WEATHER_POINTS);
 
   const faqs = [
     {
@@ -64,7 +56,7 @@ export default async function RoutePage() {
     },
     {
       q: "Where should I check conditions before starting?",
-      a: "At either end, before the climb. Northbound, check from Mount Airy or at Exit 1; southbound, check from Hillsville before Exit 14. The summit cameras at mileposts 7.5 and 8.7 answer the fog question that neither town's weather can.",
+      a: "At either end, before the climb, on 511 Virginia, VDOT's official report. Northbound, check from Mount Airy or at Exit 1; southbound, check from Hillsville before Exit 14. The summit cameras at mileposts 7.5 and 8.7 answer the fog question that neither town's weather can.",
     },
     {
       q: "Is there a way around the climb if it closes?",
@@ -93,8 +85,7 @@ export default async function RoutePage() {
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: "/mount-airy-to-hillsville", title: metadata.title, description: metadata.description, dateModified: corridor.fetchedAt.toISOString() }),
-          roadConditionSchema({ path: "/mount-airy-to-hillsville", name: "Mount Airy to Hillsville, Interstate 77", seg: combined, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: "/mount-airy-to-hillsville", title: metadata.title, description: metadata.description }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "Mount Airy to Hillsville", path: "/mount-airy-to-hillsville" },
@@ -106,11 +97,11 @@ export default async function RoutePage() {
         Mount Airy to Hillsville: The I-77 Drive
       </h1>
       <div className="mt-4">
-        <VerdictBar seg={combined} fetchedAt={corridor.fetchedAt} label="Mount Airy to Hillsville current status" />
+        <CheckConditions road="I-77 from Mount Airy to Hillsville" />
       </div>
 
-      {/* The first segment's cameras sit directly under the verdict
-          bar (the master's hard rule: no text between the status
+      {/* The first segment's cameras sit directly under the conditions
+          card (the master's hard rule: no text between the status
           block and the first camera). The same strip is skipped
           in the per segment loop below. */}
       <CameraStrip
@@ -118,18 +109,12 @@ export default async function RoutePage() {
         heading={`Cameras: ${SEGMENTS[0].name}`}
         sub={camerasForSegment(1).length ? `${camerasForSegment(1).length} VDOT ${camerasForSegment(1).length === 1 ? "camera" : "cameras"} on this part of the drive.` : undefined}
         seeAllHref="/cameras"
-        emptyText="No cameras are listed on this part of the drive yet. The verdict above, from the VDOT event feed, is the live picture here."
+        emptyText="No cameras are listed on this part of the drive yet. For road conditions, check 511 Virginia, linked above."
       />
 
-      <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-10">{sentence}</p>
-
-      <section aria-label="Live status for every segment" className="mt-10">
-        <h2 className="text-headline-sm text-on-surface mb-3">Live status, segment by segment</h2>
-        <div className="space-y-3">
-          {segments.map((seg) => (
-            <SegmentRow key={seg.key} seg={seg} />
-          ))}
-        </div>
+      <section aria-label="Every segment of the drive" className="mt-10">
+        <h2 className="text-headline-sm text-on-surface mb-3">The drive, segment by segment</h2>
+        <SegmentList segments={SEGMENTS} />
       </section>
 
       <WeatherStrip points={weather} heading="Weather along the drive" />
@@ -154,7 +139,7 @@ export default async function RoutePage() {
                 heading={`Cameras: ${meta.name}`}
                 sub={cams.length ? `${cams.length} VDOT ${cams.length === 1 ? "camera" : "cameras"} on this part of the drive.` : undefined}
                 seeAllHref="/cameras"
-                emptyText="No cameras are listed on this part of the drive yet. The segment status row above, from the VDOT event feed, is the live picture here."
+                emptyText="No cameras are listed on this part of the drive yet. For road conditions, check 511 Virginia, linked above."
               />
             )}
           </div>
@@ -176,8 +161,8 @@ export default async function RoutePage() {
             Andy Griffith fame, full services, and mild weather at about 1,100 feet. I-74 and I-77 bring you to
             the state line, past Cana's produce stands to Lambsburg at Exit 1. Nothing
             about this stretch warns you about the mountain, which is the point of checking before it: the
-            summit can be in a white fog bank while Mount Airy sits in sunshine. Fuel up here, check the
-            verdict and the cameras here, and treat Exit 1 as the last free decision.
+            summit can be in a white fog bank while Mount Airy sits in sunshine. Fuel up here, check 511
+            Virginia and the cameras here, and treat Exit 1 as the last free decision.
           </p>
         </div>
         <div>
@@ -208,19 +193,15 @@ export default async function RoutePage() {
           <h2 className="text-headline-sm text-on-surface mb-2">The return trip is the same road, read backwards</h2>
           <p className="text-body-md text-secondary leading-relaxed">
             Everything on this page reads in reverse for the Hillsville to Mount Airy drive. The segment pages
-            do not change with direction, because VDOT's events carry their own direction when the state posts
-            one, and the segment verdicts cover both directions of the same pavement. Southbound drivers meet
+            do not change with direction, and VDOT's postings on 511 Virginia carry their own direction when
+            the state names one. Southbound drivers meet
             the descent instead of the climb: brakes hot, trucks slow, and the
             fog bank waiting at the top before any of it. The{" "}
             <Link href="/compare" className="text-primary font-semibold hover:underline">segment comparison</Link>{" "}
-            is the fastest way to see where today&apos;s problem sits before you join it.
+            sets the three segments side by side before you join the road.
           </p>
         </div>
       </section>
-
-      <div className="mt-10">
-        <StormAlerts />
-      </div>
 
       <FaqBlock faqs={faqs} />
 

@@ -1,3 +1,9 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md):
+// this page is a dated archive. The logger stopped writing on December
+// 11, 2026; the line at the top says the record ends then and links
+// 511 Virginia for current conditions. Saved and revalidated every 30
+// minutes. Notes below describe the original build.
+//
 // Status history hub. The logger (scripts/log-status.mjs) starts
 // at launch and appends a line whenever a segment's status
 // signature changes. Until entries exist this page renders the
@@ -12,13 +18,13 @@ import FaqBlock from "@/components/FaqBlock";
 import Link from "next/link";
 import { getHistoryEntries } from "@/lib/history";
 import { historySummary, historyLead, hoursLabel } from "@/lib/history-summary";
-import { formatSpellTime } from "@/lib/segment-record";
+import { formatSpellTime, spellLabel } from "@/lib/segment-record";
 import { SEGMENTS } from "@/lib/segments";
-import { formatStamp } from "@/lib/verdict";
+import { recordStamp } from "@/lib/record-stamp";
 import { webPageSchema, faqSchema, breadcrumbSchema } from "@/lib/schema";
-import { siteUrl } from "@/lib/site-config";
+import { SITE, siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 
 export const metadata = {
   title: "I-77 Fancy Gap Closure History, From Our Log | i77pass.com",
@@ -31,15 +37,15 @@ export const metadata = {
 const FAQS = [
   {
     q: "Has I-77 closed at Fancy Gap?",
-    a: "The table on this page answers from our own log: how many times each segment between the North Carolina line and Hillsville was logged CLOSED or RESTRICTED, and for how long. It covers only the days the logger has run. For the road right now, read the verdict on the home page, not this history.",
+    a: "The table on this page answers from our own log: how many times each segment between the North Carolina line and Hillsville was logged CLOSED or RESTRICTED, and for how long. It covers only the days the logger ran, and the record ends on December 11, 2026. For the road right now, check 511 Virginia, VDOT's official report, not this history.",
   },
   {
     q: "How is this history recorded?",
-    a: "Once an hour a logger reads the same VDOT feed layer that drives the verdict and writes a line when any segment's status changes. The first line is the baseline. Nothing before it was recorded, so nothing before it is shown.",
+    a: "Until December 11, 2026, a logger read the VDOT feed once an hour and wrote a line when any segment's status changed. The first line is the baseline. Nothing before it was recorded, so nothing before it is shown, and nothing after December 11, 2026 was recorded either.",
   },
   {
     q: "Why does the log not say what caused each restriction?",
-    a: "The log keeps the status word for each segment and the time, not the VDOT event text. A RESTRICTED line can be a lane closure, a work zone, a speed reduction or an advisory. The alerts page shows the current events with their VDOT wording.",
+    a: "The log keeps the status word for each segment and the time, not the VDOT event text. A restricted line can be a lane closure, a work zone, a speed reduction or an advisory. 511 Virginia shows VDOT's current postings in VDOT's own wording.",
   },
   {
     q: "How exact are the times?",
@@ -65,14 +71,18 @@ export default function StatusHistoryPage() {
       <h1 className="text-display-lg-mobile md:text-display-lg text-on-surface pt-6">
         I-77 Closure History at Fancy Gap
       </h1>
-      <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-4">
-        {summary
-          ? historyLead(summary)
-          : "No status history has been recorded yet. The log fills in from real recorded changes, never from reconstruction."}
+      <p data-record-ends="2026-12-11" className="answer-first text-lg md:text-xl font-semibold leading-snug mt-4">
+        This record ends on December 11, 2026. For current conditions, check{" "}
+        <a href={SITE.officialSourceUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
+          {SITE.officialSourceName}
+        </a>
+        .
       </p>
       <p className="text-body-md text-secondary leading-relaxed mt-3">
-        This is history, not the road today. For the live verdict, see the{" "}
-        <Link href="/" className="text-primary font-semibold hover:underline">home page</Link>; for the current VDOT events, see{" "}
+        {summary
+          ? historyLead(summary)
+          : "No status history was recorded. The log filled in only from real recorded changes, never from reconstruction."}{" "}
+        This is history, not the road today. For how to read VDOT&apos;s postings, see{" "}
         <Link href="/alerts" className="text-primary font-semibold hover:underline">I-77 alerts</Link>.
       </p>
 
@@ -98,10 +108,10 @@ export default function StatusHistoryPage() {
                     </td>
                     <td className="py-2 pr-3">{s.closed}</td>
                     <td className="py-2 pr-3">{s.restricted}</td>
-                    <td className="py-2 pr-3">{s.restrictedMs > 0 ? hoursLabel(s.restrictedMs) : "none ended yet"}</td>
+                    <td className="py-2 pr-3">{s.restrictedMs > 0 ? hoursLabel(s.restrictedMs) : "none ended"}</td>
                     <td className="py-2">
-                      {s.longest ? `${hoursLabel(s.longest.ms)}, from ${formatSpellTime(s.longest.from)} to ${formatSpellTime(s.longest.until)}` : "none ended yet"}
-                      {s.runningStatus ? ` (a ${s.runningStatus} spell was still open at the last log line)` : ""}
+                      {s.longest ? `${hoursLabel(s.longest.ms)}, from ${formatSpellTime(s.longest.from)} to ${formatSpellTime(s.longest.until)}` : "none ended"}
+                      {s.runningStatus ? ` (a ${spellLabel(s.runningStatus).toLowerCase()} spell was still open at the last log line)` : ""}
                     </td>
                   </tr>
                 ))}
@@ -122,7 +132,7 @@ export default function StatusHistoryPage() {
             {entries.map((e, i) => (
               <article key={i} className="rounded-2xl border border-outline-variant/40 bg-white p-4">
                 <p className="text-xs font-bold uppercase tracking-widest text-secondary">
-                  {e.at ? formatStamp(new Date(e.at)) : ""}
+                  {e.at ? recordStamp(e.at) : ""}
                 </p>
                 <div className="mt-2 space-y-1">
                   {SEGMENTS.map((meta) => {
@@ -130,7 +140,7 @@ export default function StatusHistoryPage() {
                     if (!sig) return null;
                     return (
                       <p key={meta.key} className="text-sm text-on-surface">
-                        <span className="font-bold">{meta.name}:</span> {sig}
+                        <span className="font-bold">{meta.name}:</span> {spellLabel(sig)}
                       </p>
                     );
                   })}
@@ -142,7 +152,7 @@ export default function StatusHistoryPage() {
       ) : (
         <section aria-label="How the history works" className="mt-8">
           <p className="text-body-md text-secondary leading-relaxed">
-            The hourly logger has not written a line yet, so there is no history to show.
+            The hourly logger wrote no line before the record ended, so there is no history to show.
           </p>
         </section>
       )}

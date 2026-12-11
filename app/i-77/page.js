@@ -1,3 +1,9 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md): no
+// live status reads. The Check current conditions card takes the
+// verdict's place, the segment stack is plain links, the live events
+// list is gone, and our log stays as dated history. Saved and
+// revalidated every 30 minutes. Notes below describe the original build.
+//
 // The I-77 highway page, the master's highway page pattern: the
 // anchor interstate's own page, owning the "I-77 road conditions"
 // query cluster. Hero heading in the master's heading classes,
@@ -7,29 +13,25 @@
 // facts, editorial, and FAQs.
 
 import Link from "next/link";
-import VerdictBar from "@/components/VerdictBar";
-import SegmentRow from "@/components/SegmentRow";
-import EventsList from "@/components/EventsList";
+import CheckConditions from "@/components/CheckConditions";
+import SegmentList from "@/components/SegmentList";
 import CameraStrip from "@/components/CameraStrip";
 import CameraTour from "@/components/CameraTour";
 import { cameraSrc } from "@/components/CameraCard";
 import WeatherStrip from "@/components/WeatherStrip";
 import FaqBlock from "@/components/FaqBlock";
-import StormAlerts from "@/components/StormAlerts";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
 import { getPointWeather } from "@/lib/weather";
 import { SEGMENTS } from "@/lib/segments";
 import { CAMERAS, CAMERA_COUNT, camerasForSegment } from "@/lib/cameras";
 import { getHistoryEntries } from "@/lib/history";
 import { summarizeLog, recordSentences } from "@/lib/alerts-record";
 import { segmentRecordSentences } from "@/lib/segment-record";
-import { corridorStatusSentence } from "@/lib/verdict";
-import { webPageSchema, faqSchema, roadConditionSchema, cameraListSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
+import { webPageSchema, faqSchema, cameraListSchema, breadcrumbSchema, placeSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 
 export const metadata = {
   title: "I-77 Virginia Road Conditions Today | i77pass.com",
@@ -47,17 +49,7 @@ const WEATHER_POINTS = [
 ];
 
 export default async function HighwayPage() {
-  const [corridor, weather] = await Promise.all([getCorridor(), getPointWeather(WEATHER_POINTS)]);
-  const segments = SEGMENTS.map((s) => corridor.segments[s.key]);
-  const combined = {
-    ...corridor.combined,
-    name: "Interstate 77",
-    statusLine:
-      corridor.combined.statusWord === "STATUS UNAVAILABLE"
-        ? segments[0].statusLine
-        : `Interstate 77, North Carolina line to Hillsville: ${corridor.combined.statusWord.toLowerCase()} based on the worst segment right now.`,
-  };
-  const sentence = corridorStatusSentence(corridor, segments);
+  const weather = await getPointWeather(WEATHER_POINTS);
   const log = getHistoryEntries(1000);
   const logSummary = log.enabled ? summarizeLog(log.entries, SEGMENTS) : null;
   const logLines = recordSentences(logSummary);
@@ -67,7 +59,7 @@ export default async function HighwayPage() {
   const faqs = [
     {
       q: "What are the road conditions on I-77 right now?",
-      a: `${sentence} Segment by segment detail is in the stack on this page, and each segment page carries its own events, cameras, and weather. Read the cameras with the verdict: the cameras show visibility directly.`,
+      a: "This site no longer shows live road conditions. For whether I-77 is open between the North Carolina line and Hillsville, check 511 Virginia, VDOT's official report, linked at the top of this page. Then read the cameras here: they show visibility directly.",
     },
     {
       q: "How long is Interstate 77?",
@@ -79,18 +71,18 @@ export default async function HighwayPage() {
     },
     {
       q: "Does I-77 have chain controls in winter?",
-      a: "This site shows no chain tier for I-77 and never makes one up. On this corridor VDOT posts restrictions, advisories, variable speed limits, and closures, and this site reports those posts in the state's own language.",
+      a: "This site shows no chain tier for I-77 and never makes one up. On this corridor VDOT posts restrictions, advisories, variable speed limits, and closures on 511 Virginia, in the state's own language.",
     },
     {
       q: "Where does I-77 enter Virginia?",
       a: "At milepost 0, the North Carolina line, north of Mount Airy, North Carolina. Exit 1 is Lambsburg, Exit 8 is Fancy Gap and Exit 14 is Hillsville. Virginia numbers its I-77 exits by milepost from that line.",
     },
     ...(logLines.length
-      ? [{ q: "How often is I-77 in Virginia closed or restricted?", a: `${logLines.join(" ")} This is history from our own log of the VDOT feed for the North Carolina line to Hillsville, not the status right now.` }]
+      ? [{ q: "How often is I-77 in Virginia closed or restricted?", a: `${logLines.join(" ")} This is history from our own log of the VDOT feed for the North Carolina line to Hillsville, which ended on December 11, 2026.` }]
       : []),
     {
       q: "Why does this stretch of I-77 close?",
-      a: "Fog crashes first: on March 31, 2013, 95 vehicles were involved in 17 crashes in fog near Fancy Gap. Winter storms close it when the plateau ices, wind advisories stop high profile vehicles, and any serious crash on the grade can close a direction while it clears. Closure and restriction events appear on this page from the VDOT feed as the state posts them.",
+      a: "Fog crashes first: on March 31, 2013, 95 vehicles were involved in 17 crashes in fog near Fancy Gap. Winter storms close it when the plateau ices, wind advisories stop high profile vehicles, and any serious crash on the grade can close a direction while it clears. VDOT posts closure and restriction events on 511 Virginia.",
     },
   ];
 
@@ -107,8 +99,7 @@ export default async function HighwayPage() {
     <main className="max-w-5xl mx-auto px-4 md:px-6 pb-16">
       <JsonLd
         data={[
-          webPageSchema({ path: "/i-77", title: metadata.title, description: metadata.description, dateModified: corridor.fetchedAt.toISOString() }),
-          roadConditionSchema({ path: "/i-77", name: "Interstate 77 Road Conditions", seg: combined, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: "/i-77", title: metadata.title, description: metadata.description }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
             { name: "I-77", path: "/i-77" },
@@ -121,7 +112,7 @@ export default async function HighwayPage() {
       <h1 className="text-xl md:text-2xl font-black text-on-surface mb-4 tracking-wide uppercase">
         I-77 Virginia Road Conditions
       </h1>
-      <VerdictBar seg={combined} fetchedAt={corridor.fetchedAt} label="Interstate 77 current status" />
+      <CheckConditions road="I-77 in Virginia" />
 
       <CameraStrip
         cameras={CAMERAS}
@@ -129,7 +120,7 @@ export default async function HighwayPage() {
         heading="I-77 webcams"
         sub={CAMERA_COUNT ? `${CAMERA_COUNT} VDOT cameras on the corridor, in driving order. The full set, grouped by segment, is on the cameras page.` : "VDOT cameras on the corridor, in driving order. The full set, grouped by segment, is on the cameras page."}
         seeAllHref="/cameras"
-        emptyText="No cameras are listed for this corridor yet. The verdict above comes from the VDOT event feed and does not depend on the cameras."
+        emptyText="No cameras are listed for this corridor yet. For road conditions, check 511 Virginia, linked above."
       />
 
       {/* Camera Tour like the i80pass homepage: every camera in the
@@ -139,27 +130,9 @@ export default async function HighwayPage() {
 
       <AdSlot slot="belowCameras" />
 
-      <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-10">{sentence}</p>
-
-      <section aria-label="Segment status" className="mt-10">
+      <section aria-label="I-77 segments" className="mt-10">
         <h2 className="text-headline-sm text-on-surface mb-3">The corridor in three segments</h2>
-        <div className="space-y-3">
-          {segments.map((seg) => (
-            <SegmentRow key={seg.key} seg={seg} />
-          ))}
-        </div>
-      </section>
-
-      <section aria-label="All VDOT events on I-77" className="mt-10">
-        <h2 className="text-headline-sm text-on-surface mb-3">All events on Interstate 77</h2>
-        <EventsList
-          events={corridor.combined.events}
-          emptyText={
-            corridor.ok
-              ? "VDOT posts no events on Interstate 77 on this corridor right now."
-              : "No VDOT events can be shown right now, because the live feed is not answering."
-          }
-        />
+        <SegmentList segments={SEGMENTS} />
       </section>
 
       <section aria-label="I-77 in Virginia by segment" className="mt-10">
@@ -203,7 +176,7 @@ export default async function HighwayPage() {
             ) : null))}
           </ul>
           <p className="text-xs text-secondary mt-2">
-            History from our hourly log of the VDOT feed. It is not the status right now: the bar at the top is. The full log is on the{" "}
+            History from our hourly log of the VDOT feed. This record ends on December 11, 2026; for current conditions, check 511 Virginia. The full log is on the{" "}
             <Link href="/status-history" className="text-primary font-semibold hover:underline">status history page</Link>.
           </p>
         </section>
@@ -218,8 +191,7 @@ export default async function HighwayPage() {
             Interstate 77 runs from Columbia, South Carolina to Cleveland, Ohio. This page covers its first 15
             miles in Virginia, from the North Carolina line at milepost 0 to Hillsville at Exit 14, where the
             road climbs the Blue Ridge at Fancy Gap. Farther north, I-77 in Virginia runs through the Big Walker
-            Mountain and East River Mountain tunnels; this site does not cover those miles, and its verdict says
-            nothing about them.
+            Mountain and East River Mountain tunnels; this site does not cover those miles.
           </p>
         </div>
         <div>
@@ -228,7 +200,7 @@ export default async function HighwayPage() {
             Our segment records put the road near 1,400 feet at the state line and near 2,800 feet at Exit 8, so one line for the whole
             corridor can hide a restriction at one end. The segments on this site follow the exits: the state
             line to Lambsburg at the foot, Lambsburg up to Fancy Gap, and the plateau run to Hillsville on top.
-            The top status bar shows the worst of the three. The{" "}
+            The{" "}
             <Link href="/compare" className="text-primary font-semibold hover:underline">comparison page</Link>{" "}
             puts the three side by side, and the{" "}
             <Link href="/mount-airy-to-hillsville" className="text-primary font-semibold hover:underline">route page</Link>{" "}
@@ -237,10 +209,6 @@ export default async function HighwayPage() {
           </p>
         </div>
       </section>
-
-      <div className="mt-10">
-        <StormAlerts />
-      </div>
 
       <FaqBlock faqs={faqs} />
 

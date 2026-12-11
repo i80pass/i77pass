@@ -1,3 +1,10 @@
+// Dormant mode (Tracy, Dec 11, 2026; pass-network-ops/DORMANT.md):
+// no live status reads on this page. The Check current conditions
+// card takes the verdict box's place and sends drivers to 511
+// Virginia; the segment stack is plain links; the page is saved and
+// revalidated every 30 minutes. The notes below describe the layout
+// as it was built.
+//
 // Homepage: the whole I-77 Fancy Gap corridor, North Carolina
 // line to Hillsville. Section order follows the i80pass master
 // and the Gold Standard canonical order: hero heading in the
@@ -15,29 +22,25 @@
 // layer beneath it.
 
 import Link from "next/link";
-import VerdictBar from "@/components/VerdictBar";
-import SegmentRow from "@/components/SegmentRow";
+import CheckConditions from "@/components/CheckConditions";
+import SegmentList from "@/components/SegmentList";
 import CameraStrip from "@/components/CameraStrip";
 import CameraTour from "@/components/CameraTour";
 import { cameraSrc } from "@/components/CameraCard";
-import RoadConditionsCheck from "@/components/RoadConditionsCheck";
 import WeatherBlock from "@/components/WeatherBlock";
 import FaqBlock from "@/components/FaqBlock";
-import StormAlerts from "@/components/StormAlerts";
 import AdSlot from "@/components/AdSlot";
 import JsonLd from "@/components/JsonLd";
-import { getCorridor } from "@/lib/feeds";
 import { getBlockWeather } from "@/lib/weather";
 import { SEGMENTS } from "@/lib/segments";
 import { camerasForSegment, CAMERA_COUNT } from "@/lib/cameras";
-import { corridorStatusSentence } from "@/lib/verdict";
-import { directionSummary, camerasByDirection, DIRECTION_NOTES, directionFaqs } from "@/lib/home-direction";
+import { camerasByDirection, DIRECTION_NOTES, directionFaqs } from "@/lib/home-direction";
 import { CAMERAS } from "@/lib/cameras";
-import { webPageSchema, webSiteSchema, organizationSchema, faqSchema, roadConditionSchema, cameraListSchema, breadcrumbSchema } from "@/lib/schema";
+import { webPageSchema, webSiteSchema, organizationSchema, faqSchema, cameraListSchema, breadcrumbSchema } from "@/lib/schema";
 import { SITE, siteUrl } from "@/lib/site-config";
 import { hintLeadStill } from "@/lib/lead-still-hint";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 1800;
 export const metadata = {
   title: "I-77 Road Conditions Today: Fancy Gap, Virginia | i77pass.com",
   description:
@@ -55,12 +58,9 @@ const WEATHER_POINTS = [
 
 export default async function HomePage() {
   // SPEED (Dec 9, 2026): preload the hero strip's lead still before the
-  // live reads (lib/lead-still-hint.js); the strip below is unchanged.
+  // weather read (lib/lead-still-hint.js); the strip below is unchanged.
   hintLeadStill(camerasForSegment(2)[0]);
-  const [corridor, weather] = await Promise.all([getCorridor(), getBlockWeather(WEATHER_POINTS)]);
-  const segments = SEGMENTS.map((s) => corridor.segments[s.key]);
-  const combined = { ...corridor.combined, name: "North Carolina Line to Hillsville", statusLine: corridor.combined.statusWord === "STATUS UNAVAILABLE" ? segments[0].statusLine : `Interstate 77, North Carolina line to Hillsville: ${corridor.combined.statusWord.toLowerCase()} based on the worst segment right now.` };
-  const sentence = corridorStatusSentence(corridor, segments);
+  const weather = await getBlockWeather(WEATHER_POINTS);
   const climbCameras = camerasForSegment(2);
   const tourCameras = [...new Map(climbCameras.map((c) => [c.registryId ?? c.slug, c])).entries()].map(([key, c]) => ({
     key,
@@ -70,18 +70,17 @@ export default async function HomePage() {
     imageUrl: c.imageUrl,
     still: cameraSrc(c),
   }));
-  const dirLine = directionSummary(corridor);
   const camGroups = camerasByDirection(CAMERAS);
 
   const faqs = [
-    ...directionFaqs(dirLine, camGroups),
+    ...directionFaqs(camGroups),
     {
       q: "Is I-77 open over Fancy Gap right now?",
-      a: `${sentence} The verdict box at the top of this page is built from VDOT events on Interstate 77 between the North Carolina line and Hillsville and refreshes every few minutes. On this mountain, open is only half the answer: check the cameras for fog before you climb.`,
+      a: "This site no longer shows a live status for Interstate 77. For whether the road is open between the North Carolina line and Hillsville, check 511 Virginia, VDOT's official report, linked at the top of this page. On this mountain, open is only half the answer: check the cameras for fog before you climb.",
     },
     {
       q: "How do I check for fog on Fancy Gap?",
-      a: "Look at the cameras, not a forecast. VDOT has cameras along the whole climb, from milepost 0.1 at the state line to 8.7 past Fancy Gap, and each one has its own page here. When VDOT signs on the corridor carry a message, it shows in the signs section of this page, word for word from the feed.",
+      a: "Look at the cameras, not a forecast. VDOT has cameras along the whole climb, from milepost 0.1 at the state line to 8.7 past Fancy Gap, and each one has its own page here. 511 Virginia also shows what VDOT's message signs on the corridor say.",
     },
     {
       q: "How long is the Fancy Gap climb?",
@@ -89,7 +88,7 @@ export default async function HomePage() {
     },
     {
       q: "Do I need chains on I-77 in Virginia?",
-      a: "Check the live status at the top of this page before you leave. In winter weather VDOT posts advisories, speed reductions, and restrictions, and closes the road when it has to; each appears here in VDOT's own words, and a posted sign always outranks this site. See the restrictions and winter traction page for how the system works.",
+      a: "Check 511 Virginia, VDOT's official report, before you leave. In winter weather VDOT posts advisories, speed reductions, and restrictions, and closes the road when it has to, and a posted sign always outranks this site. See the restrictions and winter traction page for how the system works.",
     },
     {
       q: "Where are the cameras on I-77 over Fancy Gap?",
@@ -99,7 +98,7 @@ export default async function HomePage() {
     },
     {
       q: "What is the worst thing that has happened on this climb?",
-      a: "A fog pileup. On March 31, 2013, 95 vehicles were involved in 17 separate crashes within about a one mile span of I-77 near Fancy Gap, in fog, as Virginia State Police reported the next day. Three people died. That record is why this page leads with a verdict and cameras instead of a forecast.",
+      a: "A fog pileup. On March 31, 2013, 95 vehicles were involved in 17 separate crashes within about a one mile span of I-77 near Fancy Gap, in fog, as Virginia State Police reported the next day. Three people died. That record is why this page leads with the official report and the cameras instead of a forecast.",
     },
   ];
 
@@ -109,8 +108,7 @@ export default async function HomePage() {
         data={[
           webSiteSchema(),
           organizationSchema(),
-          webPageSchema({ path: "/", title: metadata.title, description: metadata.description, dateModified: corridor.fetchedAt.toISOString() }),
-          roadConditionSchema({ path: "/", name: "Interstate 77 Road Conditions, North Carolina Line to Hillsville", seg: combined, dateModified: corridor.fetchedAt.toISOString() }),
+          webPageSchema({ path: "/", title: metadata.title, description: metadata.description }),
           breadcrumbSchema([{ name: "Home", path: "/" }]),
           faqSchema(faqs),
           ...(climbCameras.length ? [cameraListSchema(climbCameras.slice(0, 3), "I-77 Webcams, the Fancy Gap Climb")] : []),
@@ -119,7 +117,7 @@ export default async function HomePage() {
       <h1 className="text-xl md:text-2xl font-black text-on-surface mb-4 tracking-wide uppercase">
         I-77 Road Conditions: Fancy Gap, Virginia
       </h1>
-      <VerdictBar seg={combined} fetchedAt={corridor.fetchedAt} label="Interstate 77 current status" />
+      <CheckConditions road="I-77 over Fancy Gap" />
 
       <CameraStrip
         cameras={climbCameras}
@@ -127,7 +125,7 @@ export default async function HomePage() {
         heading="Live Webcams"
         sub="VDOT cameras on the Fancy Gap climb, the steepest miles, in driving order. On this mountain the camera is the fog report. Still images from 511 Virginia, credited to VDOT."
         seeAllHref="/cameras"
-        emptyText="No cameras are listed for this part of the corridor yet. The verdict above comes from the VDOT event feed and does not depend on the cameras."
+        emptyText="No cameras are listed for this part of the corridor yet. For road conditions, check 511 Virginia, linked above."
       />
       {/* Camera Tour like i80pass: every homepage camera in driving
           order, deduplicated; the still is the grid's own URL. */}
@@ -137,22 +135,13 @@ export default async function HomePage() {
           AdSense is activated (the AdSlot gate). */}
       <AdSlot slot="belowCameras" />
 
-      <p className="answer-first text-lg md:text-xl font-semibold leading-snug mt-10">{sentence}</p>
-
-      <section aria-label="Segment status" className="mt-10">
+      <section aria-label="I-77 segments" className="mt-10">
         <h2 className="text-headline-sm text-on-surface mb-3">I-77 segment by segment</h2>
-        <div className="space-y-3">
-          {segments.map((seg) => (
-            <SegmentRow key={seg.key} seg={seg} />
-          ))}
-        </div>
+        <SegmentList segments={SEGMENTS} />
       </section>
 
-      <RoadConditionsCheck corridor={corridor} />
-
       <section aria-label="I-77 northbound and southbound" className="mt-10">
-        <h2 className="text-headline-sm text-on-surface mb-2">I-77 north and south: which side is moving</h2>
-        <p className="text-body-md text-on-surface font-semibold leading-relaxed">{dirLine}</p>
+        <h2 className="text-headline-sm text-on-surface mb-2">I-77 north and south: the cameras for each side</h2>
         {DIRECTION_NOTES.map((p, i) => (
           <p key={i} className="text-body-md text-secondary leading-relaxed mt-3">{p}</p>
         ))}
@@ -216,31 +205,11 @@ export default async function HomePage() {
           <Link href="/restrictions" className="text-primary font-semibold hover:underline">restrictions and winter traction page</Link>{" "}
           before a trip to learn how to read each posting, and the{" "}
           <Link href="/chains" className="text-primary font-semibold hover:underline">I-77 chain control page</Link>{" "}
-          for what VDOT has posted on the mountain right now.
+          for how Virginia handles winter traction. What VDOT has posted today is on 511 Virginia.
         </p>
       </section>
 
-      {corridor.signs.length > 0 && (
-        <section aria-label="Message signs" className="mt-10">
-          <h2 className="text-headline-sm text-on-surface mb-3">What the highway signs say</h2>
-          <div className="space-y-3">
-            {corridor.signs.slice(0, 4).map((s) => (
-              <div key={s.id} className="rounded-2xl border border-outline-variant/40 bg-[#0f172a] p-4">
-                <p className="text-xs font-bold uppercase tracking-widest text-amber-400/80">{s.name}</p>
-                {s.messages.map((m, i) => (
-                  <p key={i} className="font-mono font-bold text-amber-300 text-lg leading-snug mt-1">{m}</p>
-                ))}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
       <WeatherBlock towns={weather} />
-
-      <div className="mt-10">
-        <StormAlerts />
-      </div>
 
       <section aria-label="The drive" className="mt-10 space-y-6">
         <div>
@@ -248,10 +217,10 @@ export default async function HomePage() {
           <p className="text-body-md text-secondary leading-relaxed">
             Interstate 77 runs from Cleveland, Ohio, to Columbia, South Carolina, and in Virginia it crosses the
             Blue Ridge at Fancy Gap. The crossing is a climb up the face of the escarpment from the North Carolina line to the plateau at Fancy Gap. This site
-            exists to answer one question in plain language before you leave: is the mountain open, restricted,
-            or closed today, and can you see where you are going when you get there. The verdict at the top of
-            this page is built from the official VDOT feed, with the corridor&apos;s cameras, current
-            restrictions, and weather for the same drive on the same page.
+            puts the cameras, the weather and a guide to the drive on one page. For whether the mountain is
+            open, restricted, or closed today, it sends you to the official report: 511 Virginia, run by VDOT,
+            linked at the top of this page. The cameras then show whether you can see where you are going
+            when you get there.
           </p>
         </div>
         <div>
@@ -259,7 +228,7 @@ export default async function HomePage() {
           <p className="text-body-md text-secondary leading-relaxed">
             Fog is the hazard behind this corridor's best known crash: on March 31, 2013, 95 vehicles were involved in 17 crashes in fog near Fancy Gap.
             VDOT also posts wind advisories for high profile vehicles, winter weather postings and crash closures
-            on this grade, and each appears on this page in VDOT's own words when it is posted. Before every trip: check the verdict, read the summit cameras, then
+            on this grade, on 511 Virginia. Before every trip: check 511 Virginia, read the summit cameras, then
             decide whether to climb, wait at Exit 1 or Exit 8, or plan around the mountain. Driving the whole
             route? The{" "}
             <Link href="/mount-airy-to-hillsville" className="text-primary font-semibold hover:underline">Mount Airy to Hillsville route page</Link>{" "}
