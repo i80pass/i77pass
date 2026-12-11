@@ -8,6 +8,7 @@
 // state in slate. Server rendered.
 
 import { formatStamp } from "@/lib/verdict";
+import { SITE } from "@/lib/site-config";
 
 const TONES = {
   3: "bg-red-700",
@@ -33,6 +34,9 @@ export function I77Shield({ className = "shrink-0 w-16 h-[4.5rem] drop-shadow-lg
 
 export default function VerdictBar({ seg, fetchedAt, label }) {
   const tone = TONES[String(seg.rank)] || TONES["-1"];
+  // STATUS UNAVAILABLE only: hand the driver the official agency
+  // page (Tracy's stale data safety plan, Dec 10, 2026).
+  const unavailable = seg.statusWord === "STATUS UNAVAILABLE";
   return (
     <section aria-label={label || `${seg.name} current status`}>
       <div className={`flex items-center gap-5 p-5 rounded-2xl aura-shadow ${tone}`}>
@@ -40,6 +44,13 @@ export default function VerdictBar({ seg, fetchedAt, label }) {
         <div>
           <p className="text-3xl md:text-4xl font-black text-white leading-tight">{seg.statusWord}</p>
           <p className="speakable-status text-white/80 font-semibold text-sm mt-1">{seg.statusLine}</p>
+          {unavailable && (
+            <p className="text-white/80 font-semibold text-sm mt-1">
+              <a href={SITE.officialSourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
+                Check {SITE.officialSourceName} for the official status
+              </a>
+            </p>
+          )}
         </div>
       </div>
       <p className="text-[11px] text-secondary mt-2 font-mono uppercase tracking-wide">
