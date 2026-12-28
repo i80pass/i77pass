@@ -22,6 +22,6 @@ check("every cross-spawn 7 copy is 7.1.2 or later", copies("cross-spawn").every(
 check("every minimatch 7 to 11 copy is 11.0.8 or later", copies("minimatch").every(([, v]) => !v.version || parse(v.version)[0] < 7 || ge(v.version, "11.0.8")));
 check("every typescript-eslint package is 8.72.3 or later", copies("typescript-eslint").every(([, v]) => !v.version || ge(v.version, "8.72.3")));
 const pin = (name, ver) => check(`${name} stays ${ver}`, lock.packages?.[`node_modules/${name}`]?.version === ver);
-pin("next", "16.5.1"); pin("react", "19.2.9"); pin("react-dom", "19.2.9");
+pin("next", "16.5.3"); pin("react", "19.2.9"); pin("react-dom", "19.2.9");
 console.log(failures ? `\n${failures} FAILED` : "\nALL PASS");
 process.exit(failures ? 1 : 0);
